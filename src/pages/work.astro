@@ -65,15 +65,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 /* left column: heading, description, animation */
 .intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px)}
 .intro h1{margin:0;font-family:'EB Garamond',serif;font-weight:700;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--plum);letter-spacing:-.005em}
-.intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink);max-width:26em}
+.intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:#8a7880;max-width:26em}
 .intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* the animation sits centred under the heading */
 /* 26px between the description and the caption, and the same between the doodle and the buttons */
 .vid{margin:26px 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
-/* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right above the drawing */
+/* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right below the drawing */
 .vid .ink{margin:-18% 0;clip-path:inset(18% 4px)}
-/* caption: small grey Garamond, just above the animation */
-.vid .cap{margin:0 0 6px;font-family:'EB Garamond',serif;font-size:16px;line-height:1.3;color:#8a7880;white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
+/* caption: small grey Garamond, just below the animation */
+/* a click on the animation pauses or plays it */
+.vid .ink{cursor:pointer}
+/* the animation plays once on every visit; when it ends, a replay button sits in its middle */
+.vbox{position:relative;display:block}
+.replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid rgba(90,22,38,.25);background:rgba(252,249,250,.92);color:var(--plum);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(90,22,38,.15);opacity:0;transition:opacity .4s ease,transform .2s ease}
+.replay[hidden]{display:none}
+.replay.show{opacity:1}
+.replay:hover{transform:translate(-50%,-50%) scale(1.06)}
+/* "Replay" label under the button on hover or keyboard focus */
+.replay::after{content:"Replay";position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);background:rgba(252,249,250,.95);color:var(--plum);border:1px solid rgba(90,22,38,.25);box-shadow:0 4px 12px rgba(90,22,38,.15);font-family:'EB Garamond',serif;font-size:15px;line-height:1;padding:5px 12px 6px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
+.replay:hover::after,.replay:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.vid .cap{margin:6px 0 0;font-family:'EB Garamond',serif;font-size:16px;line-height:1.3;color:#8a7880;white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
 
 /* ink: black-on-white art becomes burgundy on the page. The white disappears into the background. */
 .ink{display:block;background:#6E1E2B;mix-blend-mode:multiply;overflow:hidden;clip-path:inset(4px)}
@@ -98,7 +109,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .tabs .ind{position:absolute;top:0;left:0;height:1px;background:var(--plum);pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
 
 /* the stops */
-.stops{position:absolute;left:0;top:0;width:100%;transition:opacity .25s ease}
+/* the stops layer spans the page, so it lets clicks through; only the stops themselves take them */
+.stops{position:absolute;left:0;top:0;width:100%;transition:opacity .25s ease;pointer-events:none}
+.stops>*{pointer-events:auto}
 .stops.swap{opacity:0}
 /* the doodle sits on top of the river, like a crossing: a sticker cut to the drawing's own outline */
 /* hovering a stop zooms its doodle, name and line together, around the stop */
@@ -108,7 +121,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .dd .art{display:block}
 .tx{position:absolute;display:inline-grid}
 .tx.l{text-align:right}
-.tx .lbl{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:var(--plum);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
+.tx .lbl{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:#8a7880;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
 .tx.hot .lbl{text-decoration-color:var(--plum)}
 /* one hover area per stop: the doodle, the gap and the text together */
 .hit{position:absolute;z-index:2;display:block}
@@ -145,7 +158,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   <section class="intro">
     <h1>See what<br>all I did</h1>
     <p class="desc">Pick a skill to see the work behind it. Switch tabs to filter by role.</p>
-    <div class="vid"><p class="cap">One idea and zero chills about it!</p><span class="ink"><video src={VIDEO} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></span></div>
+    <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
     <div class="btns">
       <a class="kbtn kbtn-primary" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
       <a class="li" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
@@ -362,7 +375,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   tabBtns.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.tab!==cur)setTab(b.dataset.tab);});});
 
   video.addEventListener('loadedmetadata',layout);
-  // the clip itself ends on the box full of scribbles (trimmed before the "FIN." card), so the browser's own loop is enough
+  // click (or Enter / Space) on the animation pauses it; again plays it
+  function toggle(){if(video.ended){again();return;}if(video.paused)video.play();else video.pause();}
+  function sync(){vidBox.setAttribute('aria-label',video.paused?'Play the animation':'Pause the animation');}
+  vidBox.addEventListener('click',toggle);
+  vidBox.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+  video.addEventListener('play',sync);video.addEventListener('pause',sync);
+  // no loop: it plays once on every visit (also when the page comes back from the back button), then offers a replay
+  var replay=document.querySelector('.replay');
+  function again(){replay.classList.remove('show');replay.hidden=true;video.currentTime=0;var p=video.play();if(p&&p.catch)p.catch(function(){});}
+  video.addEventListener('ended',function(){replay.hidden=false;requestAnimationFrame(function(){replay.classList.add('show')});vidBox.setAttribute('aria-label','Play the animation again');});
+  replay.addEventListener('click',again);
+  addEventListener('pageshow',function(e){if(e.persisted)again();});
 
   // hovering (or focusing) any part of a stop zooms the whole stop
   function hot(k,on){[].forEach.call(stops.querySelectorAll('[data-k="'+k+'"]'),function(e){e.classList.toggle('hot',on);});}

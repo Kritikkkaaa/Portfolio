@@ -1,11 +1,18 @@
-// How I launched a pricing plan on Twitter. Words and pictures from the page that was live at /work/plane-one-campaign/.
+// How I launched a pricing plan on X. Words and pictures from the page that was live at /work/plane-one-campaign/.
 import type { CaseStudy } from './types';
 
 const IMG = '/work/plane-one-campaign/img/';
 
 const c: CaseStudy = {
   slug: 'plane-one-campaign',
-  title: 'How I launched a pricing plan on Twitter',
+  title: 'How I launched a pricing plan on X',
+  cover: {
+    art: IMG + 'cover-rocket.jpg',
+    did: 'Ran a B2B SaaS pricing launch on X. Solo.',
+    thinking: '“Self-hosters hate setup more than they love features. So I talked about the 3-min setup.”',
+    number: '27/68',
+    numberLabel: 'paid through this campaign'
+  },
   tldr: [
     { h: 'Context', p: 'Plane already had a free Community edition. Plane One asked those teams to pay once for easier, more secure self-hosting. I ran the launch solo.' },
     { h: 'What I changed', p: 'I turned the CLI demo, the engineering blog and the founders’ letter into the campaign, then brought the stories together in one thread.' },

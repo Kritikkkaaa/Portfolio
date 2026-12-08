@@ -1,0 +1,212 @@
+---
+// The case study page with the new first fold (agreed as a wireframe with Kritika, Dec 2026).
+// First fold, always one laptop screen tall:
+//  - the cover band: the launch photo filling it edge to edge, "← All work" top left
+//  - below it on the mauve page: the title with the read time and the video space on the left, and
+//    What I did / Thinking / Numbers stepping down to the right, joined by two faded grey arrows
+//  - "Read the full story ↓" centred at the bottom
+// Everything is sized in --u, which is 1px on a 1440x900 screen and shrinks with the window, so the fold always fits.
+// Second fold onwards: the story (for now the existing story blocks, until the second fold is redesigned).
+import Analytics from './Analytics.astro';
+import CaseBlocks from './CaseBlocks.astro';
+import type { CaseStudy } from '../data/cases/types';
+interface Props { c: CaseStudy }
+const { c } = Astro.props as Props;
+const cv = c.cover!;
+const WORK = '/work';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{c.title} · Kritika Upadhyay</title>
+<meta name="description" content={c.tldr[0].p}>
+<link rel="stylesheet" href="/buttons.css">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Marcellus&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+<style is:inline>
+:root{--ink:#5a1626;--grey:#8a7880;--line:#d9c7cf;--mono:Menlo,ui-monospace,'SF Mono',Consolas,monospace;--u:min(1px,calc(100vw / 1440),calc(100vh / 900))}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:linear-gradient(180deg,#fcf9fa 0%,#f3e8ee 100%) fixed;color:#3d2430}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
+
+/* the first fold: exactly one screen */
+.f1{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+/* the cover band: the launch photo fills it edge to edge, cropped to the rocket's middle and its fire */
+.cover{flex:none;position:relative;height:calc(298*var(--u));background:#F3E8DC;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%}
+.back{position:absolute;z-index:1;left:calc(28*var(--u));top:calc(16*var(--u));font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u));color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);transition:opacity .2s}
+/* white with a soft shadow so it reads on the sky */
+.back u{text-underline-offset:4px;text-decoration-thickness:1px}
+.back:hover,.back:focus-visible{opacity:.8}
+.meta{font-family:var(--mono);font-size:calc(18*var(--u));color:var(--grey);line-height:1.3;margin:0}
+/* below the band: the heading, the read time and the video stacked on the left;
+   What I did / Thinking / Numbers step down and to the right in the right half, joined by two faded grey arrows */
+.under{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:calc(34*var(--u) + 4px) 0 0 calc(44*var(--u))}
+.steps{position:absolute;left:calc(880*var(--u));top:calc(54*var(--u));width:calc(520*var(--u))}
+.step{position:relative;margin-bottom:calc(28*var(--u))}
+.step h2{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:calc(15*var(--u));letter-spacing:.18em;color:#000;margin:0 0 calc(10*var(--u))}
+.step p.say{font-family:'EB Garamond',Georgia,serif;line-height:1.28;color:var(--ink);margin:0}
+.s1{width:calc(330*var(--u))}
+.s1 p.say{font-size:calc(24*var(--u))}
+.s2{margin-left:calc(70*var(--u));width:calc(400*var(--u))}
+.s2 p.say{font-size:calc(30*var(--u))}
+.s3{margin-left:calc(140*var(--u))}
+.big{font-family:Georgia,serif;font-size:calc(96*var(--u));line-height:1;color:var(--ink)}
+.s3 .meta{margin-top:calc(10*var(--u))}
+.arr{position:absolute;left:0;top:0;width:calc(520*var(--u));height:calc(460*var(--u));overflow:visible;pointer-events:none}
+.arr path{fill:none;stroke:var(--grey);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.4}
+.ttl{flex:none;width:calc(590*var(--u))}
+.ttl h1{font-family:Georgia,serif;font-weight:400;font-size:calc(76*var(--u));line-height:1.12;color:var(--ink);margin:0}
+.ttl .meta{margin-top:calc(22*var(--u))}
+.media{flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start;padding:calc(24*var(--u)) 0 calc(34*var(--u))}
+/* the video space: an outline until the Loom video or tweet is chosen. As wide as the heading (--tw, measured below);
+   it takes the height that is left on the screen, up to 16:9 */
+.shot{flex:1 1 0;min-height:0;width:var(--tw,calc(560*var(--u)));max-height:calc(var(--tw,calc(560*var(--u))) * 9 / 16);position:relative;box-sizing:border-box;border:2px dashed var(--line);border-radius:calc(14*var(--u));background:#fbf4f7;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:calc(16*var(--u));color:var(--grey)}
+/* the caption hangs under the video, centred */
+.cap{position:absolute;left:0;right:0;top:100%;white-space:nowrap;text-align:center;font-family:var(--mono);font-size:calc(14*var(--u));color:var(--grey);margin:calc(8*var(--u)) 0 0}
+.more{flex:none;align-self:center;margin:0 0 calc(20*var(--u));padding:calc(8*var(--u)) calc(12*var(--u));font-family:Georgia,serif;font-size:calc(20*var(--u));color:var(--ink)}
+/* "See how I did it": the link hops twice, rests, and hops again, to pull the eye down (no hop for reduced motion; it pauses under the pointer) */
+@media (prefers-reduced-motion: no-preference){
+  .more{animation:hop 2.4s ease-in-out 1s infinite}
+  .more:hover,.more:focus-visible{animation-play-state:paused}
+  @keyframes hop{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-7px)}20%{transform:translateY(0)}28%{transform:translateY(-4px)}}
+}
+
+/* second fold onwards: the story (existing blocks, until the second fold is redesigned) */
+.story{max-width:680px;margin:0 auto;box-sizing:border-box;padding:clamp(40px,8vh,84px) 24px 40px}
+.story p,.story li{font-family:Marcellus,Georgia,serif;font-size:clamp(17px,1.35vw,20px);line-height:1.7;color:#3d2430}
+.story p{margin:0 0 18px}
+.lead p{font-size:clamp(18px,1.5vw,22px)}
+.hero{margin:0 0 clamp(28px,5vh,48px)}
+.hero img{display:block;width:100%;height:auto;border:1px solid rgba(90,22,38,.18)}
+.story section{margin:clamp(44px,8vh,84px) 0 0}
+.story h3{margin:0 0 16px;font-family:Marcellus,Georgia,serif;font-weight:700;font-size:clamp(25px,2.3vw,34px);line-height:1.2;color:var(--ink)}
+.figs{display:grid;gap:16px;margin:30px 0 0}
+.figs.two{grid-template-columns:1fr 1fr}
+.figs figure{margin:0}
+.figs img{display:block;width:100%;height:auto;border:1px solid rgba(90,22,38,.18);background:#fff}
+.figs figcaption,.hero figcaption,.vid figcaption{margin:0 0 8px;font-size:14px;line-height:1.45;color:#6b5a5a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nl{margin:0 0 8px;padding:0;list-style:none;counter-reset:n}
+.nl li{position:relative;margin:0 0 20px;padding-left:44px;counter-increment:n}
+.nl li::before{content:counter(n);position:absolute;left:0;top:2px;font-family:Cinzel,serif;font-weight:600;font-size:22px;color:var(--ink)}
+.bl{margin:0 0 18px;padding:0 0 0 22px}
+.bl li{margin:0 0 10px}
+.cb-label{margin:30px 0 10px !important;font-family:Cinzel,serif !important;font-weight:600;font-size:14px !important;letter-spacing:.16em;text-transform:uppercase;color:var(--ink) !important;line-height:1.4 !important}
+.cb-fact{margin:26px 0 !important;padding:4px 0 4px 22px;border-left:3px solid var(--ink);font-size:clamp(22px,1.9vw,28px) !important;line-height:1.35 !important;color:var(--ink) !important}
+.vid{margin:30px 0 0}
+.vid video{display:block;width:100%;height:auto;border:1px solid rgba(90,22,38,.18);background:#fff}
+.closing{margin:clamp(40px,7vh,72px) 0 0 !important;padding-top:26px;border-top:1px solid rgba(90,22,38,.25);font-size:clamp(20px,1.7vw,25px) !important;line-height:1.5 !important;color:var(--ink) !important}
+.end{display:flex;justify-content:center;margin-top:clamp(52px,9vh,96px);padding-bottom:40px}
+
+/* phones and narrow windows: one normal page, everything stacked */
+@media (max-width: 767px){
+  :root{--u:.8px}
+  .f1{height:auto;overflow:visible}
+  .cover{height:220px}
+  .back{left:20px;top:max(16px,env(safe-area-inset-top));font-size:18px}
+  .meta{font-size:15px}
+  .under{padding:36px 20px 0}
+  .ttl{width:auto}
+  .ttl h1{font-size:40px}
+  .steps{position:static;width:auto;margin-top:32px}
+  .arr{display:none}
+  .s1,.s2,.s3{width:auto;margin-left:0}
+  .step{margin-bottom:24px}
+  .s1 p.say,.s2 p.say{font-size:22px}
+  .big{font-size:60px}
+  .media{padding:24px 0 26px;align-items:stretch}
+  .shot{flex:none;width:100%;max-height:none;aspect-ratio:16/9;font-size:14px}
+  .cap{font-size:12px}
+  .more{margin:28px 0 8px;font-size:18px}
+  .story{padding:40px 20px 24px}
+  .story p,.story li{font-size:17px}
+  .figs.two{grid-template-columns:1fr}
+  .figs figcaption,.hero figcaption,.vid figcaption{font-size:11.5px}
+}
+.cb-yes,.cb-no{min-height:40px;padding:0 20px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer}
+.cb-yes{border:0;background:#E8EBF0;color:#0B0A0F;font-weight:600}
+.cb-no{background:none;border:1px solid #3A3842;color:#E8EBF0}
+</style>
+<Analytics />
+</head>
+<body>
+<main>
+<section class="f1" aria-label="Overview">
+  <header class="cover">
+    <a class="back" id="back" href={WORK}>← <u>All work</u></a>
+    <img src={cv.art} alt="" width="2400" height="1600">
+  </header>
+  <div class="under">
+    <div class="ttl">
+      <h1>{c.title}</h1>
+      <p class="meta">{c.card.mins} min read</p>
+    </div>
+    <div class="steps">
+      <svg class="arr" viewBox="0 0 520 460" aria-hidden="true">
+        <path d="M14 104 C 8 140, 10 176, 22 186 C 32 194, 44 192, 56 190"/><path d="M46 182 L 57 190 L 46 198"/>
+        <path d="M478 214 C 516 240, 520 300, 500 336 C 486 360, 462 372, 440 374"/><path d="M452 364 L 439 374 L 452 383"/>
+      </svg>
+      <div class="step s1"><h2>WHAT I DID</h2><p class="say">{cv.did}</p></div>
+      <div class="step s2"><h2>THINKING</h2><p class="say">{cv.thinking}</p></div>
+      <div class="step s3"><h2>NUMBERS</h2><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>
+    </div>
+    <div class="media">
+      <div class="shot">Loom video or the most fun tweet<p class="cap">[small caption]</p></div>
+    </div>
+  </div>
+  <a class="more" href="#story">See how I did it <span aria-hidden="true">↓</span></a>
+</section>
+
+<article class="story" id="story" aria-label="The full story">
+<figure class="hero"><figcaption>{c.hero.cap}</figcaption><img src={c.hero.src} alt={c.hero.alt}></figure>
+<div class="lead"><CaseBlocks blocks={c.lead} /></div>
+{c.sections.map((s) => (
+  <section>
+    <h3>{s.h}</h3>
+    <CaseBlocks blocks={s.blocks} />
+  </section>
+))}
+{c.closing && <p class="closing">{c.closing}</p>}
+<div class="end"><a class="kbtn" id="back2" href={WORK}>See other work</a></div>
+</article>
+</main>
+
+<div id="consent" role="dialog" aria-label="Cookie choice" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; max-width: 360px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #141319; border: 1px solid #3A3842; box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: #C9CDD5">
+<p style="margin: 0 0 14px">Allow cookies on your visit so I know what you resonate with. No ads, I promise.</p>
+<div style="display: flex; gap: 10px">
+<button class="cb-yes" type="button" data-consent="yes">Yes!</button>
+<button class="cb-no" type="button" data-consent="no">No thanks</button>
+</div>
+</div>
+
+<script is:inline>
+// "All work" and "See other work" go back through history when the reader came from the work page, so its state comes back
+['back','back2'].forEach(function(id){
+  var a=document.getElementById(id);if(!a)return;
+  a.addEventListener('click',function(e){
+    if(/^\/work\/?$/.test((function(){try{return new URL(document.referrer).pathname}catch(e){return ''}})())&&history.length>1&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back();}
+  });
+});
+// the video space is as wide as the heading's longest line: measure it and hand it to the CSS as --tw
+(function(){
+  var h=document.querySelector('.ttl h1'),u=document.querySelector('.under');if(!h||!u)return;
+  function fit(){var r=document.createRange();r.selectNodeContents(h);u.style.setProperty('--tw',Math.round(r.getBoundingClientRect().width)+'px');}
+  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+// story videos play quietly (muted, looping) only while they are on screen; with reduced motion they wait for a press
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('.vid video'));if(!vs.length)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){vs.forEach(function(v){v.controls=true});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();});},{threshold:.4});
+  vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+<script is:inline src="/kritikal-cursor.js" defer></script>
+</body>
+</html>

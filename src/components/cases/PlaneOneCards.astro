@@ -1,0 +1,221 @@
+---
+// Plane One case study, second fold onwards: Kritika's card stack (from her artifact "Plane One case study", Dec 2026).
+// Story, Proof and Takeaways each fill the screen and slide up over the one before as you scroll;
+// the first fold (CaseStudyCover) is the bottom card of the stack. Her motion is kept as she built it:
+//  - Story: tiles tilt towards the pointer and a dark ink circle spreads from where the pointer came in
+//  - Proof: a sideways scroll of cards that grow on hover and show their caption (empty for now)
+//  - Takeaways: the lines light up on hover with a letter-by-letter roll, and a small "Hover" label follows the mouse
+// Our fonts only: Marcellus for headings and text. Phones and narrow windows: plain sections, no stacking.
+---
+<style is:inline>
+/* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
+.k{position:sticky;top:calc(var(--i)*14px);min-height:max(100vh,700px);box-sizing:border-box;border-radius:24px 24px 0 0;padding:clamp(32px,6vh,64px) 24px;display:flex;flex-direction:column;align-items:center;font-family:Marcellus,Georgia,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.k *{box-sizing:border-box}
+.k h2,.k h3,.k p{margin:0}
+.k h2{text-wrap:balance}
+.k .ktl{font-size:clamp(34px,min(6vw,8vh),72px);font-weight:400;letter-spacing:-.01em;margin-bottom:clamp(18px,3.5vh,40px);text-align:center;line-height:1.05}
+.k .in{width:100%;max-width:min(1000px,100%);flex:1;display:flex;flex-direction:column}
+.k :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.k .hint{margin:clamp(12px,2vh,22px) 0 0;font:inherit;font-size:clamp(14px,1.9vh,17px);color:var(--hc,#808080);background:none;border:0;padding:0;text-align:center}
+.k button.hint{cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.4em}
+.k button.hint svg{width:1em;height:1em;flex:none}
+.dwell{height:90vh}
+@media (prefers-reduced-motion:reduce){.k *,.k *::before,.k *::after{animation:none!important;transition:none!important}}
+
+/* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
+/* it takes its own strip at the top of every card (same gap on all three), and holds 16px from the top of the screen
+   while its card is on screen, so it is never cut off when a tall card scrolls up */
+.kback{position:sticky;z-index:2;top:16px;align-self:flex-start;margin:calc(16px - clamp(32px,6vh,64px)) 0 8px 4px;font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u,1px));color:inherit;opacity:.7;transition:opacity .2s}
+.kback u{text-underline-offset:4px;text-decoration-thickness:1px}
+.kback:hover,.kback:focus-visible{opacity:1}
+
+/* Story: warm launch colours, taken from the rocket photo's flame and smoke */
+#story{--sg:#F3E8DC;--sd:#4A1E24;--sm:#C9845F;background:var(--sg);color:var(--sd);z-index:1}
+.sg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,20px)}
+.sb:nth-child(2){background:#F6D9BF}
+.sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
+.sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
+.sb.wide{grid-column:1/-1;background:#EFC4A2;display:flex;flex-direction:column;justify-content:center}
+.sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
+.cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+.cal h3{font-size:clamp(22px,3.4vh,34px);font-weight:700;flex:1;min-width:160px}
+.cal .st{text-align:center}
+.cal .num{font-size:clamp(40px,min(7vw,9vh),84px);font-weight:400;line-height:1.02;font-variant-numeric:tabular-nums}
+.cal .lb{font-size:clamp(13px,1.9vh,18px);color:#E7B99A}
+.sb,.cal{--mx:50%;--my:50%;position:relative;overflow:hidden;transform:perspective(700px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) scale(var(--s,1));transition:transform 1.6s cubic-bezier(.25,.6,.25,1),box-shadow 1.6s ease,color 1.4s ease}
+.sb::before,.cal::before{content:"";position:absolute;inset:0;background:#6E2A30;opacity:.82;mix-blend-mode:multiply;clip-path:circle(0px at var(--mx) var(--my));transition:clip-path 3.2s cubic-bezier(.45,0,.25,1);pointer-events:none}
+.cal::before{background:#7A3440;opacity:.7;mix-blend-mode:normal}
+.sb:hover::before,.cal:hover::before{clip-path:circle(160% at var(--mx) var(--my))}
+.sb>*,.cal>*{position:relative;z-index:1}
+.sb:hover,.cal:hover{--s:1.015;color:#FBF2E8;box-shadow:0 20px 44px rgba(74,30,36,.28)}
+@media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px}}
+
+/* Proof */
+#proof{--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
+.ev{flex:1;width:calc(100% + 48px);margin:0 -24px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:clamp(28px,7vh,64px) max(24px,calc(50vw - var(--cw)/2));scrollbar-width:none;--cw:clamp(280px,36vw,480px)}
+.ev::-webkit-scrollbar{display:none}
+.ev .m{flex:none;width:var(--cw);height:clamp(300px,64vh,700px);position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
+.ev .m:hover,.ev .m:focus-visible{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pc);color:var(--pm);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.ev .m:hover .cp,.ev .m:focus-visible .cp{opacity:1;transform:none}
+@media (hover:none){.ev .m .cp{opacity:1;transform:none}}
+
+/* Takeaways */
+#take{--tm:#5C1F2E;--tu:#B795A5;background:#DCC7D2;color:var(--tm);border-top:1px solid #C7A9B8;z-index:3}
+#take .in{max-width:1000px;justify-content:stretch}
+.half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vh,32px) 0}
+.half+.half{border-top:1px solid rgba(92,31,46,.25)}
+.half .g{font-size:clamp(20px,3.4vh,32px);font-weight:400;letter-spacing:-.01em;margin-bottom:clamp(10px,2vh,20px)}
+.wall{margin:0;font-size:max(calc(clamp(20px,3.4vh,32px) + 4px),clamp(22px,min(3.3vw,4.2vh),46px));line-height:1.18;font-weight:400;letter-spacing:-.01em}
+.wall .s{display:inline;margin-right:.75em;color:var(--tu);cursor:pointer;transition:color .7s ease}
+.wall .s.on,.wall .s:focus-visible{color:var(--tm);outline:none}
+.wall .w{display:inline-block;white-space:nowrap}
+.wall .w.nn{margin-right:.2em;font-weight:700}
+.wall .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18;font-variant-numeric:tabular-nums}
+.wall .c .r{display:block}
+.wall .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.wall .w.dn .r{transform:translateY(-1.3em)}
+.wall .s.on .r,.wall .s:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.wall .s.on .w.dn .r,.wall .s:focus-visible .w.dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.hl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl .rl{cursor:default}
+.hl .w{display:inline-block;white-space:nowrap}
+.hl .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18}
+.hl .c .r{display:block}
+.hl .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.hl .dn .r{transform:translateY(-1.3em)}
+.hl .rl.on .r,.hl:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.hl .rl.on .dn .r,.hl:focus-visible .dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+#hv{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--tm);color:#F7EAE5;font-family:Marcellus,Georgia,serif;font-size:clamp(13px,1.8vh,16px);padding:4px 12px 5px;border-radius:999px;opacity:0;transition:opacity .2s}
+#hv.show{opacity:1}
+@media (hover:none){#hv{display:none}}
+
+/* phones and narrow windows: plain sections one after another, no stacking */
+@media (max-width:767px){
+  .k{position:relative;top:auto!important;min-height:0;border-radius:24px 24px 0 0}
+  .kback{position:static;margin-left:-4px;font-size:18px}
+  .dwell{display:none}
+  .ev .m{height:clamp(300px,60vh,520px)}
+}
+</style>
+
+<section class="k" id="story" style="--i:1" aria-label="Story">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Story</h2>
+<div class="in"><div class="sg">
+<div class="sb"><h3>The situation</h3><p>Plane had a free Community edition. Plane One asked teams to pay once for easier, more secure self-hosting. I ran the launch alone.</p></div>
+<div class="sb"><h3>What I figured out</h3><p>I mapped the self-hosting setup steps to find the easiest parts to show and the stories worth telling.</p></div>
+<div class="sb wide"><h3>What I did</h3><p>I turned a CLI demo, an engineering blog and a founders' letter into one X campaign. Views came in, but Discord stayed quiet. So I connected features to the team's work and built the May thread around that.</p></div>
+<div class="cal">
+<h3>What happened</h3>
+<div class="st"><div class="num">8.1K</div><div class="lb">April reveal</div></div>
+<div class="st"><div class="num">2.9K</div><div class="lb">May thread</div></div>
+</div>
+</div></div>
+<p class="hint" style="--hc:#9A8577">Scroll to see the proof</p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="proof" style="--i:2" aria-label="Proof">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Proof</h2>
+<div class="ev" role="list">
+<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">Reveal post</span></div>
+<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">CLI demo</span></div>
+<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><span class="cp">Founders' letter</span></div>
+<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><span class="cp">May thread</span></div>
+</div>
+<p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof &nbsp;&bull;&nbsp; Scroll down to read my takeaways</p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="take" style="--i:3" aria-label="Takeaways">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Takeaways</h2>
+<div class="in">
+<div class="half"><div class="g">what i learnt</div><p class="wall">
+<span class="s" tabindex="0">01 a post should answer one question a self-hoster actually has.</span>
+<span class="s" tabindex="0">02 views are not a conversation. discord stayed quiet while the numbers climbed.</span>
+<span class="s" tabindex="0">03 the team's own work is the best story i already have.</span>
+</p></div>
+<div class="half"><div class="g">my failures</div><p class="wall">
+<span class="s" tabindex="0">04 launch without success metrics.</span>
+<span class="s" tabindex="0">05 skip tracked links. views, visits and purchases each get their own.</span>
+<span class="s" tabindex="0">06 fill a calendar without saying what each post is for.</span>
+</p></div>
+</div>
+<button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
+<div id="hv" aria-hidden="true">Hover</div>
+</section>
+
+<script is:inline>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.k'));
+var take=document.getElementById('take'),hv=document.getElementById('hv');
+// a card taller than the screen sticks by its bottom edge, so all of it can be read
+function fit(){
+var vh=window.innerHeight;
+cards.forEach(function(c){
+var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.offsetHeight;
+c.style.top=(h+base>vh?vh-h:base)+'px';
+});
+}
+// each takeaway line is split into letters so it can roll on hover (screen readers get the plain sentence)
+function split(el){
+var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
+el.setAttribute('aria-label',t);
+el.innerHTML=t.split(' ').map(function(w,wi){
+return '<span class="w'+(wi===0?' nn':'')+(wi%2?' dn':'')+'" aria-hidden="true">'+w.split('').map(function(ch){
+return '<span class="c"><span class="r" style="--d:'+(k++)+'"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
+}).join('')+'</span>';
+}).join(' ');
+}
+var lines=[].slice.call(document.querySelectorAll('.wall .s'));
+lines.forEach(split);
+// the Takeaways title rolls alternate letters; "what i learnt" and "my failures" roll alternate words.
+// The text is wrapped in an inline span so the hover area is the words, not the whole row; screen readers get the plain text.
+function splitHead(el,byChar){
+var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
+el.classList.add('hl');
+el.innerHTML='<span class="sr">'+t+'</span><span class="rl" aria-hidden="true">'+t.split(' ').map(function(w,wi){
+return '<span class="w'+(!byChar&&wi%2?' dn':'')+'">'+w.split('').map(function(ch){
+var odd=byChar&&(k++%2);
+return '<span class="c'+(odd?' dn':'')+'"><span class="r"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
+}).join('')+'</span>';
+}).join(' ')+'</span>';
+return el.querySelector('.rl');
+}
+var heads=[splitHead(take.querySelector('.ktl'),true)].concat([].slice.call(take.querySelectorAll('.half .g')).map(function(g){return splitHead(g,false)}));
+lines=lines.concat(heads);
+// a line lights up once when the pointer enters it, and stays lit until the pointer is really outside the line.
+// (Plain :hover flickered: the rolling letters slide in and out under a pointer resting on a line's edge,
+// so the hover kept dropping and the roll kept restarting.)
+function inside(el,x,y){var rs=el.classList.contains('rl')?el.querySelectorAll('.c'):el.getClientRects();if(rs[0]&&rs[0].getBoundingClientRect)rs=[].map.call(rs,function(c){return c.getBoundingClientRect()});for(var i=0;i<rs.length;i++){var r=rs[i];if(x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2)return true;}return false;}
+lines.forEach(function(s){s.addEventListener('mouseenter',function(){s.classList.add('on')});});
+take.addEventListener('mousemove',function(e){lines.forEach(function(s){if(s.classList.contains('on')&&!inside(s,e.clientX,e.clientY))s.classList.remove('on');});});
+take.addEventListener('mouseleave',function(){lines.forEach(function(s){s.classList.remove('on')});});
+document.getElementById('top').addEventListener('click',function(){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+// Story tiles tilt towards the pointer, deeply but slowly; the ink circle spreads slowly from where it came in (calm, not snappy)
+var tiles=[].slice.call(document.querySelectorAll('#story .sb,#story .cal'));
+var rmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pos(e){var t=e.currentTarget,r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')}
+if(!rmo)tiles.forEach(function(t){
+t.addEventListener('pointerenter',pos);
+t.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=t.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ry',(x*24).toFixed(2));t.style.setProperty('--rx',(-y*24).toFixed(2));});
+t.addEventListener('pointerleave',function(e){pos(e);t.style.setProperty('--rx',0);t.style.setProperty('--ry',0)});
+});
+// the "Hover" label follows the mouse in Takeaways only, and hides over the lines, buttons and headings
+var over=false;
+function move(e){
+hv.style.transform='translate('+(e.clientX+16)+'px,'+(e.clientY+18)+'px)';
+over=!!(e.target.closest&&e.target.closest('.s,button,.ktl,.g'));
+hv.classList.toggle('show',!over);
+}
+take.addEventListener('mousemove',move);
+take.addEventListener('mouseleave',function(){hv.classList.remove('show')});
+window.addEventListener('resize',fit);
+window.addEventListener('load',fit);
+fit();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>

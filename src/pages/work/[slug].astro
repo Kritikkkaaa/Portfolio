@@ -1,10 +1,16 @@
 ---
 // /work/<slug>: one page per case study, built from src/data/cases.
+// A case with a `cover` uses the new first fold (CaseStudyCover); the others keep the older spread (CaseStudy).
+// Plane One's second fold onwards is its own card stack (PlaneOneCards).
 import CaseStudy from '../../components/CaseStudy.astro';
+import CaseStudyCover from '../../components/CaseStudyCover.astro';
+import PlaneOneCards from '../../components/cases/PlaneOneCards.astro';
 import { cases } from '../../data/cases';
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
 ---
-<CaseStudy c={c} />
+{c.cover
+  ? <CaseStudyCover c={c}>{c.slug === 'plane-one-campaign' && <PlaneOneCards />}</CaseStudyCover>
+  : <CaseStudy c={c} />}

@@ -26,4 +26,7 @@ export type CaseStudy = {
   sections: { h: string; blocks: Block[] }[];
   closing?: string;                              // an optional last line after the final section
   card: { line: string; img: string; mins: number };   // how it shows on the work page
+  // the new first fold (warm cover with a doodle and three tiles). A case with a cover uses CaseStudyCover.astro;
+  // one without keeps the older spread layout in CaseStudy.astro.
+  cover?: { art: string; did: string; thinking: string; number: string; numberLabel: string };
 };
