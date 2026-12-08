@@ -37,7 +37,7 @@
 .sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
 .sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
 .sb p+p{margin-top:.6em}
-.sb.wide{background:#EFC4A2;display:flex;flex-direction:column;justify-content:center}
+.sb.wide{background:#EFC4A2;display:flex;flex-direction:column;justify-content:flex-start}
 .sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
 .cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
 .cal .cw{flex:1;min-width:160px}
@@ -60,6 +60,8 @@
 .ev::-webkit-scrollbar{display:none}
 /* the proof cards take the height left between the title and the hint (was a fixed 64% of the screen, which overflowed) */
 .ev .m{flex:none;width:var(--cw);height:100%;max-height:700px;position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
+/* each proof card shows the post itself, from its top */
+.ev .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
 .ev .m:hover,.ev .m:focus-visible{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pc);color:var(--pm);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .ev .m:hover .cp,.ev .m:focus-visible .cp{opacity:1;transform:none}
@@ -133,13 +135,13 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <a class="kback" href="/work">← <u>All work</u></a>
 <h2 class="ktl">Proof</h2>
 <div class="ev" role="list">
-<!-- the six proof cards, in order; each opens its post. Penned notes come later -->
-<a class="m" role="listitem" href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">The blog</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">Blog on X</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><span class="cp">First demo</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><span class="cp">Feature demo</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">Founders' letter</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">Self-hosted updates</span></a>
+<!-- the six proof cards, in order: each shows its post and opens it. Penned notes come later -->
+<a class="m" role="listitem" href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-blog.jpg" alt="The blog: the post" loading="lazy"><span class="cp">The blog</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-blog-x.jpg" alt="Blog on X: the post" loading="lazy"><span class="cp">Blog on X</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><img src="/work/plane-one-campaign/img/proof-first-demo.jpg" alt="First demo: the post" loading="lazy"><span class="cp">First demo</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-feature-demo.jpg" alt="Feature demo: the post" loading="lazy"><span class="cp">Feature demo</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" alt="Founders' letter: the post" loading="lazy"><span class="cp">Founders' letter</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-updates.jpg" alt="Self-hosted updates: the post" loading="lazy"><span class="cp">Self-hosted updates</span></a>
 </div>
 <p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof &nbsp;&bull;&nbsp; Scroll down to read my takeaways</p>
 </section>
