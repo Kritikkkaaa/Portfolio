@@ -11,8 +11,7 @@ const c: CaseStudy = {
     did: 'Ran a month-long solo pricing campaign for Plane',
     thinking: '“Self-hosters hate setup more than they love features. So I talked about the 3-min setup.”',
     number: '27',
-    numberLabel: 'users subscribed to One. Aim was 50.',
-    company: 'Plane'
+    numberLabel: 'users subscribed to One. Aim was 50.'
   },
   tldr: [
     { h: 'Context', p: 'Plane already had a free Community edition. Plane One asked those teams to pay once for easier, more secure self-hosting. I ran the launch solo.' },
