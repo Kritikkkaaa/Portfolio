@@ -24,10 +24,12 @@ const WORK = '/work';
 <title>{c.title} · Kritika Upadhyay</title>
 <meta name="description" content={c.tldr[0].p}>
 <link rel="stylesheet" href="/buttons.css">
+{['plane-one-campaign', 'feature-adoption-through-copy'].includes(c.slug) && <link rel="preload" href="/fonts/MyHandwriting2.ttf" as="font" type="font/ttf" crossorigin>}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+{c.slug === 'feature-adoption-through-copy' && <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&amp;display=swap" rel="stylesheet">}
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Marcellus&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
 <style is:inline>
 :root{--ink:#5a1626;--grey:#8a7880;--line:#d9c7cf;--mono:Menlo,ui-monospace,'SF Mono',Consolas,monospace;--u:min(1px,calc(100vw / 1440),calc(100vh / 900))}
@@ -58,6 +60,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .s2{margin-left:calc(70*var(--u));width:calc(400*var(--u))}
 .s2 p.say{font-size:calc(30*var(--u))}
 .s3{margin-left:calc(140*var(--u))}
+/* a Decision in words instead of a number: narrow enough to clear the second arrow. An unwritten Thinking keeps its space */
+.s3.dec{width:calc(280*var(--u))}
+.s3.dec p.say{font-size:calc(24*var(--u))}
+.s2.wait p.say{min-height:calc(115*var(--u))}
+/* the Problem runs to three lines, so the arrows move down one line with the blocks */
+.steps.dec .arr{top:calc(30*var(--u))}
 .big{font-family:Georgia,serif;font-size:calc(96*var(--u));line-height:1;color:var(--ink)}
 .s3 .meta{margin-top:calc(10*var(--u));font-family:Georgia,serif}
 .arr{position:absolute;left:0;top:0;width:calc(520*var(--u));height:calc(460*var(--u));overflow:visible;pointer-events:none}
@@ -94,7 +102,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   .ttl h1{font-size:40px}
   .steps{position:static;width:auto;margin-top:32px}
   .arr{display:none}
-  .s1,.s2,.s3{width:auto;margin-left:0}
+  .s1,.s2,.s3,.s3.dec{width:auto;margin-left:0}
+  .s3.dec p.say{font-size:22px}
+  .s2.wait{display:none}
   .step{margin-bottom:24px}
   .s1 p.say,.s2 p.say{font-size:22px}
   .big{font-size:60px}
@@ -114,20 +124,22 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 <section class="f1" aria-label="Overview">
   <header class="cover">
     <a class="back" id="back" href={WORK}>← <u>All work</u></a>
-    <img src={cv.art} alt="" width="2400" height="1600">
+    <img src={cv.art} alt="" width="2400" height="1600" style={cv.pos && `object-position:${cv.pos}`}>
   </header>
   <div class="under">
     <div class="ttl">
       <h1>{c.title}</h1>
     </div>
-    <div class="steps">
+    <div class:list={['steps', cv.decision && 'dec']}>
       <svg class="arr" viewBox="0 0 520 460" aria-hidden="true">
         <path d="M14 104 C 8 140, 10 176, 22 186 C 32 194, 44 192, 56 190"/><path d="M46 182 L 57 190 L 46 198"/>
         <path d="M478 214 C 516 240, 520 300, 500 336 C 486 360, 462 372, 440 374"/><path d="M452 364 L 439 374 L 452 383"/>
       </svg>
-      <div class="step s1"><h2>WHAT I DID</h2><p class="say">{cv.did}</p></div>
-      <div class="step s2"><h2>THINKING</h2><p class="say">{cv.thinking}</p></div>
-      <div class="step s3"><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>
+      <div class="step s1"><h2>{cv.didLabel ?? 'WHAT I DID'}</h2><p class="say">{cv.did}</p></div>
+      <div class:list={['step s2', !cv.thinking && 'wait']}><h2>THINKING</h2><p class="say">{cv.thinking}</p></div>
+      {cv.decision
+        ? <div class="step s3 dec"><h2>DECISION</h2><p class="say">{cv.decision}</p></div>
+        : <div class="step s3"><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>}
     </div>
     <div class="media">
       <!-- the video space: kept empty (no outline, no text) until there is a Loom video to put in it -->

@@ -5,6 +5,7 @@
 import CaseStudy from '../../components/CaseStudy.astro';
 import CaseStudyCover from '../../components/CaseStudyCover.astro';
 import PlaneOneCards from '../../components/cases/PlaneOneCards.astro';
+import FeatureAdoptionCards from '../../components/cases/FeatureAdoptionCards.astro';
 import { cases } from '../../data/cases';
 export function getStaticPaths() {
   return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -12,5 +13,5 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 ---
 {c.cover
-  ? <CaseStudyCover c={c}>{c.slug === 'plane-one-campaign' && <PlaneOneCards />}</CaseStudyCover>
+  ? <CaseStudyCover c={c}>{c.slug === 'plane-one-campaign' && <PlaneOneCards />}{c.slug === 'feature-adoption-through-copy' && <FeatureAdoptionCards />}</CaseStudyCover>
   : <CaseStudy c={c} />}

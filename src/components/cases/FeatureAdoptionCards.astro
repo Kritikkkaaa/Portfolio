@@ -1,0 +1,378 @@
+---
+// DRAFT, local only: "Feature adoption through copy". A clone of PlaneOneCards.astro with new copy on the second fold.
+// Proof is its own: a tab for each day of the week plus WhatsApp. The third card, Thinking, is its own too.
+// Plane One case study, second fold onwards: Kritika's card stack (from her artifact "Plane One case study", Dec 2026).
+// Story, Proof and Takeaways each fill the screen and slide up over the one before as you scroll;
+// the first fold (CaseStudyCover) is the bottom card of the stack. The motion:
+//  - Story: a tile lifts a little under the pointer (the earlier tilt and ink circle were removed, Dec 2026)
+//  - Proof: vertical tabs, left-middle, behaving like the ones on /work; the screens are images exported from her designs
+//  - Thinking: three drawn cards scrolled sideways, each with its penned note
+// Our fonts only: Marcellus for headings and text. Phones and narrow windows: plain sections, no stacking.
+const IMG = '/work/feature-adoption-through-copy/img/';
+const MORNING = ['Rahul, your daily business insight is ready!', 'A 60 second look on how you did yesterday.'];
+// [tab, file prefix, morning headline, afternoon push title, push line, afternoon headline]
+const DAYS = [
+  ['Tue', 'tue', 'Everything looks great', 'Which regulars stopped coming?', 'See your repeat guests, in 60 seconds.', "5 customers haven't visited in 2 weeks"],
+  ['Wed', 'wed', 'Everything is going steady', 'Did your last campaign work?', 'It brought back Rs 1278. See who came.', "9 high-value customers haven't come back"],
+  ['Thu', 'thu', 'We can improve today', 'Rahul, your weekly review is here.', 'Compare how you did this week, with last.', 'A steady week so far'],
+  ['Fri', 'fri', 'Everything looks great', 'What are guests saying about you?', "This week's reviews, in 60 seconds.", 'What guests said this week'],
+  ['Sat', 'sat', 'Everything is going steady', 'Paying for new guests again?', 'See what your regulars spend, in 60 seconds.', '21 regulars this week'],
+  ['Sun', 'sun', 'We can improve today', 'Which outlet is quieter this week?', 'See where you need to be.', 'Check in on your outlet'],
+];
+const WHATSAPP = [
+  ['For owners who open it regularly, but missed it.', 'Rahul, did you see how yesterday went? Reelo has your numbers ready. They just need your eye. Button: Take a 60-second look'],
+  ['For owners who are irregular.', 'Walk into tomorrow ready! You missed your daily round-up. Take a quick look before wrapping your day. Button: See how yesterday went'],
+  ['For owners who have missed every Round-up for more than 4 days.', 'Long day, Rahul? You can see how you did today. A 60-second look. Promise! Button: Take a 60-second look'],
+];
+// Thinking: [image, tag, penned note (a list of lines), what the drawing says]
+const THINK = [
+  ['think-1.png', 'Who’s my audience?', ['Always the first step!'],
+    'A pie chart of owners. Regular openers, 410 of 1,100, the strongest. Irregular openers, stopped because of something. Do not open: never opened, or opened then stopped.'],
+  ['think-2.png', 'How do I know it’s working?', ['They were curious once. If it holds', 'at day 30, we’re going strong.'],
+    'Owners who open it irregularly. Day 14: are 10% back, opening the morning card 4 or more days a week? If no, stop entirely and re-analyze. If yes, day 30 target 25%. Next step for them: build a second campaign in 30 days.'],
+  ['think-3.png', 'Where will it fail?', ['It will fail at the copy.', 'That means I failed to pull them in.'],
+    'Notification, Round-ups, Campaigns: spot, read, act. Spot is circled. If they don’t spot it, the Round-up calendar will fail. Next step: A/B test by user segment, who opens it and when.'],
+];
+---
+<style is:inline>
+/* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
+/* every card is one screen tall, so none is ever taller than the screen (a taller card sticks by its bottom and its top gets cut off) */
+.k{position:sticky;top:calc(var(--i)*14px);min-height:100vh;min-height:100svh;box-sizing:border-box;border-radius:24px 24px 0 0;padding:clamp(32px,6vh,64px) 24px;display:flex;flex-direction:column;align-items:center;font-family:Marcellus,Georgia,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.k *{box-sizing:border-box}
+.k h2,.k h3,.k p{margin:0}
+.k h2{text-wrap:balance}
+.k .ktl{font-size:clamp(34px,min(6vw,8vh),72px);font-weight:400;letter-spacing:-.01em;margin-bottom:clamp(18px,3.5vh,40px);text-align:center;line-height:1.05}
+.k .in{width:100%;max-width:min(1000px,100%);flex:1;display:flex;flex-direction:column}
+.k :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.k .hint{margin:clamp(12px,2vh,22px) 0 0;font:inherit;font-size:clamp(14px,1.9vh,17px);color:var(--hc,#808080);background:none;border:0;padding:0;text-align:center}
+.k button.hint{cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.4em}
+.k button.hint svg{width:1em;height:1em;flex:none}
+.dwell{height:90vh}
+@media (prefers-reduced-motion:reduce){.k *,.k *::before,.k *::after{animation:none!important;transition:none!important}}
+
+/* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
+/* it takes its own strip at the top of every card (same gap on all three), and holds 16px from the top of the screen
+   while its card is on screen, so it is never cut off when a tall card scrolls up */
+.kback{position:sticky;z-index:2;top:16px;align-self:flex-start;margin:calc(16px - clamp(32px,6vh,64px)) 0 8px 4px;font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u,1px));color:inherit;opacity:.7;transition:opacity .2s}
+.kback u{text-underline-offset:4px;text-decoration-thickness:1px}
+.kback:hover,.kback:focus-visible{opacity:1}
+
+/* Story: warm launch colours, taken from the rocket photo's flame and smoke */
+#story{--sg:#F3E8DC;--sd:#4A1E24;--sm:#C9845F;background:var(--sg);color:var(--sd);z-index:1}
+.sg{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,20px) clamp(28px,3.4vw,48px)}
+/* curvy lines that lead the eye from card to card. They sit behind the cards, so only the stretch in each gap shows */
+.sg .trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--sd);stroke-width:1.6;stroke-linecap:round}
+.sg>.sb,.sg>.cal{position:relative;z-index:1}
+/* with a mouse, the Context cards can be picked up and moved a little; the line stays tied to them */
+@media (hover:hover) and (min-width:768px){
+  #story .sg>.sb,#story .sg>.cal{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+  #story .sg>.held{cursor:grabbing;z-index:3}
+  html.kc-on.kc-plain #story .sg>.sb,html.kc-on.kc-plain #story .sg>.sb *,html.kc-on.kc-plain #story .sg>.cal,html.kc-on.kc-plain #story .sg>.cal *{cursor:grab !important}
+  html.kc-on.kc-plain #story .sg>.held,html.kc-on.kc-plain #story .sg>.held *{cursor:grabbing !important}
+}
+.sb:nth-of-type(2){background:#F6D9BF}
+.sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
+.sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
+.sb p+p{margin-top:.6em}
+.sb ul{margin:0;padding-left:1.1em}
+.sb li+li{margin-top:.45em}
+.sb.wide{background:#EFC4A2;display:flex;flex-direction:column;justify-content:flex-start}
+.sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
+.cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+.cal .cw{flex:1;min-width:160px}
+.cal h3{font-size:clamp(22px,3.4vh,34px);font-weight:700}
+.cal .cw p{margin-top:6px;font-size:clamp(15px,2.2vh,21px);color:#E7B99A}
+.cal .st{text-align:center}
+/* every card heading is the same size */
+#story .sg h3{font-size:clamp(22px,3.4vh,34px);margin-bottom:10px}
+/* the deliverables: heading on the left, a numbered list on the right (under the heading on phones) */
+#story .cal{justify-content:space-between}
+#story .cal h3{margin:0}
+.cal ol{margin:0;padding-left:1.2em;font-size:clamp(17px,2.5vh,25px);line-height:1.4}
+.cal li+li{margin-top:.2em}
+@media (max-width:640px){#story .cal ol{flex:0 0 100%}}
+.cal .num{font-size:clamp(40px,min(7vw,9vh),84px);font-weight:400;line-height:1.02;font-variant-numeric:tabular-nums}
+.cal .lb{font-size:clamp(13px,1.9vh,18px);color:#E7B99A}
+.sb,.cal{transition:transform .3s ease,box-shadow .3s ease}
+.sb:hover,.cal:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,30,36,.16)}
+@media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px 32px;justify-content:flex-start}.cal .cw{flex:0 0 100%}.cal .st{text-align:left}}
+
+/* Proof: a tab for each day. The screens are sized from the room left between the title and the hint (--pw is one phone's width) */
+#proof{height:100vh;height:100svh;--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
+@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:block}
+/* the penned note, just above the Tue tab. The script places it and the tabs beside the cards */
+.pnt{position:absolute;left:20px;bottom:calc(50% + 161px);width:max-content;white-space:nowrap;margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:clamp(20px,2.8vh,25px);line-height:1.3;transform:rotate(-1.5deg)}
+/* the tabs, left middle: the same look and behaviour as the ones on /work */
+.ptabs{position:absolute;z-index:2;left:clamp(20px,3vw,56px);top:calc(50% + 12px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.ptabs button{all:unset;cursor:pointer;font-family:'Courier Prime',monospace;font-size:18px;line-height:1.5;opacity:.7;padding-bottom:8px;transition:opacity .3s}
+.ptabs button:hover,.ptabs button.on{opacity:1}
+.ptabs button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ptabs .ind{position:absolute;height:1px;background:currentColor;transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+/* the cards start a third of the way across the screen (the section has 24px of side padding) */
+.pstage{flex:1 1 0;min-height:0;align-self:flex-start;margin-left:calc(33.25vw - 24px);width:calc(66.75vw - 16px);container-type:size;display:flex;justify-content:flex-start}
+.pd{--pw:min(270px,calc((100cqw - 30px)/3),calc((100cqh - 122px)*.462));--gap:clamp(20px,2.8vw,40px);display:none;justify-content:flex-start;align-items:flex-start}
+.pd.on{display:flex}
+.pc{display:flex;flex-direction:column;align-items:center}
+.pc.am{width:var(--pw)}
+.pc.pmr{width:calc(var(--pw)*2 + var(--gap));margin-left:var(--gap)}
+.pc.pmr .push{position:relative;left:calc((var(--gap) - 11px)/2)}
+.ptime{margin:10px 0 0!important;font-size:17px;line-height:1.3;color:#D9A9B3;text-align:center}
+.push{width:min(calc(var(--pw)*1.36),calc(var(--pw) + 64px));height:74px;margin:0;display:flex;flex-direction:column;justify-content:center;padding:6px 12px;border-radius:16px;background:#F7F5F4;color:#1B1A2E;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(11.5px,calc(var(--pw)*.055),13.5px);line-height:1.3;overflow:hidden}
+.push b{display:block}
+/* on the WhatsApp tab this line says who gets it, so it is plain text and not a notification box */
+.push.who{background:none;color:var(--pc);text-align:center;font-family:Marcellus,Georgia,serif;font-size:16px}
+.scr{display:flex;gap:var(--gap);margin-top:14px}
+.scr img{display:block;width:var(--pw);height:auto;aspect-ratio:390/844;border-radius:calc(var(--pw)*.1)}
+.wrow{display:flex;gap:var(--gap)}
+.wone{display:flex;flex-direction:column;align-items:center;width:var(--pw)}
+.wone .push.who{width:100%;padding:0 6px;font-size:clamp(13px,calc(var(--pw)*.065),16px)}
+
+/* Thinking: three drawn cards side by side, one centred and the next peeking. --cw is a card's width, from the room left */
+#take{height:100vh;height:100svh;--tm:#5C1F2E;background:#DCC7D2;color:var(--tm);border-top:1px solid #C7A9B8;z-index:3}
+.tx{position:relative;flex:1 1 0;min-height:0;align-self:stretch;margin:0 -24px;container-type:size;display:flex;align-items:flex-start;gap:24px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tx::-webkit-scrollbar{display:none}
+.tx>*,.tx::before,.tx::after{--cw:min(576px,80cqw,calc((100cqh - 12px)*.9664))}
+.tx::before,.tx::after{content:"";flex:0 0 calc(50cqw - var(--cw)/2 - 24px)}
+.tw{flex:none;width:var(--cw);scroll-snap-align:center}
+.tc{position:relative;margin:0;aspect-ratio:576/596;background:#fff;border-radius:calc(var(--cw)*.059);overflow:hidden;box-shadow:0 8px 22px rgba(60,20,30,.16)}
+.tc img{display:block;width:100%;height:100%}
+.tc figcaption{position:absolute;left:50%;bottom:calc(var(--cw)*.035);transform:translateX(-50%);white-space:nowrap;background:var(--tm);color:#F7EAE5;border-radius:999px;padding:.82em 1.27em;font-size:calc(var(--cw)*.0382);line-height:1.2}
+/* the penned note of the centred card, to the right of the title */
+.tnt{--tf:clamp(34px,min(6vw,8vh),72px);position:absolute;left:calc(50% + var(--tf)*2.1 + 28px);top:clamp(48px,6vh,64px);margin:0;white-space:nowrap;font-family:'Kritika Hand',Marcellus,cursive;font-size:clamp(17px,min(1.7vw,2.8vh),24px);line-height:1.4;transform:rotate(-1.5deg);visibility:hidden}
+.tnt.on{visibility:visible}
+.tn{display:none}
+.tfoot{display:flex;justify-content:center}
+/* over the cards: the plain system cursor (the plum viewfinder disappears on the dark cards) */
+html.kc-on.kc-plain .kc-box{opacity:0 !important}
+html.kc-on.kc-plain,html.kc-on.kc-plain *{cursor:auto !important}
+html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc-on.kc-plain .tc{cursor:pointer !important}
+
+/* phones and narrow windows: plain sections one after another, no stacking */
+@media (max-width:767px){
+  .k{position:relative;top:auto!important;min-height:0;border-radius:24px 24px 0 0}
+  .kback{display:none}
+  .dwell{display:none}
+  .sg .trail{display:none}
+  /* Proof on phones: note, then the tabs in a swipeable row, then the screens one under another */
+  #proof{height:auto}
+  #proof .pnt{position:static;bottom:auto;width:auto;margin:0 0 26px;text-align:center;font-size:22px}
+  .ptabs{position:relative;left:auto;top:auto;transform:none;flex-direction:row;gap:22px;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:24px}
+  .ptabs button{flex:none}
+  .ptabs .ind{transition:none}
+  .pstage{flex:none;align-self:center;margin:0;width:100%;container-type:normal;justify-content:center}
+  .pd{--pw:min(76vw,320px);--gap:16px;width:100%;justify-content:center}
+  .pd.on{flex-direction:column;align-items:center}
+  .pc.am,.pc.pmr,.pd.wa .pc{width:100%;max-width:360px;margin:0}
+  .wrow{flex-direction:column;gap:32px}
+  .wone{width:100%}
+  .pc.pmr{margin-top:40px}
+  .pc.pmr .push{left:0}
+  .push{width:100%;height:auto;min-height:74px;font-size:14px;padding:10px 14px}
+  .scr{flex-direction:column}
+  /* Thinking on phones: the cards one under another, each with its note */
+  #take{height:auto}
+  .tx{flex:none;align-self:center;margin:0;width:100%;container-type:normal;flex-direction:column;align-items:center;gap:32px;overflow:visible}
+  .tx>*{--cw:min(100%,420px)}
+  .tx::before,.tx::after{content:none}
+  .tw{width:100%;max-width:420px}
+  .tc{border-radius:22px}
+  .tc figcaption{bottom:2.5%;font-size:clamp(12px,3.6vw,16px)}
+  .tnt{display:none}
+  .tn{display:block;text-align:center;margin:12px 0 0!important;font-family:'Kritika Hand',Marcellus,cursive;font-size:21px;line-height:1.35}
+}
+/* phones and touch screens: no motion. Story tiles and takeaways are plain text; the Proof tabs switch without motion */
+@media (hover:none),(max-width:767px){
+  .sb,.cal{transition:none}
+  .sb:hover,.cal:hover{transform:none;box-shadow:none}
+  .ptabs button,.ptabs .ind{transition:none}
+}
+</style>
+
+<section class="k" id="story" style="--i:1" aria-label="Context">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Context</h2>
+<div class="in"><div class="sg">
+<svg class="trail" aria-hidden="true"><path></path></svg>
+<div class="sb"><h3>Problem</h3><ul><li>Daily Round-up sat at 410/1,100 daily users. Push notifications had flatlined.</li><li>Product built the flow and engineering shipped it, yet CS was still explaining it by hand.</li><li>Owners found the 20-card summary contradictory, full of jargon and a dead end.</li></ul></div>
+<div class="sb"><h3>Audience</h3><ul><li>Mobile-first restaurant owners.</li><li>Non-technical and WhatsApp-heavy.</li><li>Only three tight windows of attention in a day.</li><li>Worry about getting new customers, never think about repeat customers.</li></ul></div>
+<div class="sb wide"><h3>Findings</h3><ul><li>20 cards, when the user had 2 minutes to spare.</li><li>“Look at you go! 43% ahead” on Card 2, then “Your Thursday was like the usual” on Card 5.</li><li>Jargon like AOV and growth driver, when the user thinks in average guest spend and repeat customers.</li></ul></div>
+<div class="sb wide"><h3>My plan</h3><ul><li>Cut the 20-card Round-up to 3.</li><li>Send it twice a day, at 8:15 AM and 3:15 PM.</li><li>Give each day of the week one thing to talk about. Sunday, say, nudges owners to check in with their outlet.</li><li>End with a clear next step.</li></ul></div>
+<div class="cal">
+<h3>What I delivered</h3>
+<ol><li>Card copy and design</li><li>Notifications</li><li>Weekly content calendar</li></ol>
+</div>
+</div></div>
+<p class="hint" style="--hc:#9A8577">Scroll to see the proof</p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="proof" style="--i:2" aria-label="Proof">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Proof</h2>
+<p class="pnt">Pick a day. See<br>what the owner sees.</p>
+<nav class="ptabs" aria-label="Day of the week">
+{DAYS.map(([tab, id], n) => <button type="button" class={n === 0 ? 'on' : ''} aria-pressed={n === 0 ? 'true' : 'false'} data-d={id}>{tab}</button>)}
+<button type="button" aria-pressed="false" data-d="wa">WhatsApp</button>
+<span class="ind" aria-hidden="true"></span>
+</nav>
+<div class="pstage">
+{DAYS.map(([tab, id, am, title, line, pm], n) => (
+<div class={n === 0 ? 'pd on' : 'pd'} data-d={id}>
+<div class="pc am"><p class="push"><b>{MORNING[0]}</b>{MORNING[1]}</p>
+<div class="scr"><img src={`${IMG}${id}-1.png`} width="780" height="1688" alt={`Morning card: ${am}`} loading="lazy"></div><p class="ptime">8:15 AM</p></div>
+<div class="pc pmr"><p class="push"><b>{title}</b>{line}</p>
+<div class="scr"><img src={`${IMG}${id}-2.png`} width="780" height="1688" alt={`Afternoon card: ${pm}`} loading="lazy"><img src={`${IMG}${id}-3.png`} width="780" height="1688" alt="Next step card: Got questions? Just ask." loading="lazy"></div><p class="ptime">3:15 PM</p></div>
+</div>
+))}
+<div class="pd wa" data-d="wa">
+<div class="pc">
+<div class="wrow">
+{WHATSAPP.map(([who, alt], n) => (
+<div class="wone"><p class="push who">{who}</p>
+<div class="scr"><img src={`${IMG}whatsapp-${n + 1}.png`} width="780" height="1688" alt={`WhatsApp from Reelo: ${alt}`} loading="lazy"></div></div>
+))}
+</div>
+<p class="ptime">10:30 PM</p></div>
+</div>
+</div>
+<p class="hint" style="--hc:#B49AA3">Scroll to see my thinking</p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="take" style="--i:3" aria-label="Thinking">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Thinking</h2>
+{THINK.map(([, , note], n) => <p class={n === 0 ? 'tnt on' : 'tnt'}>{note.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</p>)}
+<div class="tx" tabindex="0" role="list" aria-label="My thinking, scroll sideways">
+{THINK.map(([file, tag, note, alt]) => (
+<div class="tw" role="listitem"><figure class="tc"><img src={`${IMG}${file}`} width="1152" height="1192" alt={alt} loading="lazy"><figcaption>{tag}</figcaption></figure><p class="tn">{note.join(' ')}</p></div>
+))}
+</div>
+<div class="tfoot"><button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button></div>
+</section>
+
+<script is:inline>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.k'));
+// Proof tabs, as on /work: the underline follows the pointer and goes back to the open day when it leaves
+(function(){
+var nav=document.querySelector('#proof .ptabs');if(!nav)return;
+var ind=nav.querySelector('.ind'),btns=[].slice.call(nav.querySelectorAll('button'));
+function place(b){ind.style.left=b.offsetLeft+'px';ind.style.top=(b.offsetTop+b.offsetHeight-1)+'px';ind.style.width=b.offsetWidth+'px';}
+function open(){return nav.querySelector('button.on');}
+// the note keeps its spot left of where centred cards would be, level with the top of the cards;
+// the tabs are centred under it, and centred top to bottom against the cards
+var sec=document.getElementById('proof'),note=sec.querySelector('.pnt');
+function beside(){
+nav.style.gap=nav.style.left=nav.style.top=note.style.left=note.style.top=note.style.bottom='';
+if(matchMedia('(max-width:767px)').matches)return;
+var k=sec.getBoundingClientRect().width/sec.offsetWidth||1;
+var group=3*sec.querySelector('.pd.on img').getBoundingClientRect().width/k+22;
+var end=(sec.offsetWidth-group)/2-40,centre=end-Math.min(210,end-16)/2;
+var w=note.offsetWidth,left=Math.max(16,centre-w/2);
+note.style.left=left+'px';nav.style.left=(left+w/2-nav.offsetWidth/2)+'px';
+var top=sec.getBoundingClientRect().top,card=sec.querySelector('.pd.on img').getBoundingClientRect();
+// -3px: the handwriting starts a little below the top of its line
+note.style.top=((card.top-top)/k-3)+'px';note.style.bottom='auto';
+nav.style.top=((card.top+card.height/2-top)/k)+'px';
+// on a shorter screen the tabs close up, so they stay centred on the cards without running into the note
+var room=card.height/k-2*(note.offsetHeight+8),tabsH=0;btns.forEach(function(x){tabsH+=x.offsetHeight;});
+nav.style.gap=Math.max(0,Math.min(14,(room-tabsH)/(btns.length-1)))+'px';
+var b=nav.querySelector('button.on');if(b)place(b);
+}
+addEventListener('resize',function(){setTimeout(beside,60);});addEventListener('load',beside);beside();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(beside);
+btns.forEach(function(b){
+b.addEventListener('pointerenter',function(){place(b);});
+b.addEventListener('click',function(){
+btns.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+[].forEach.call(document.querySelectorAll('#proof .pd'),function(d){d.classList.toggle('on',d.dataset.d===b.dataset.d);});
+place(b);
+});
+});
+nav.addEventListener('pointerleave',function(){place(open());});
+addEventListener('resize',function(){place(open());});
+place(open());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(open());});
+// fetch the other days' screens as Proof comes near, so a tab never opens blank
+function load(){[].forEach.call(document.querySelectorAll('#proof img'),function(i){i.loading='eager';});}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect();}},{rootMargin:'100% 0px'});io.observe(document.getElementById('story'));}else load();
+})();
+// Context: one thread runs Problem, Audience, Findings, My plan, What I delivered. Each end is tied to a spot just inside
+// its own card, so it follows when the card is moved and never comes apart
+(function(){
+var g=document.querySelector('#story .sg'),line=g.querySelector('.trail path'),c=[].slice.call(g.querySelectorAll('.sb,.cal'));
+var moved=c.map(function(){return {x:0,y:0};}),REACH=60; // how far a card can be pulled from its place, in px
+function box(e,i){var l=e.offsetLeft+moved[i].x,t=e.offsetTop+moved[i].y,w=e.offsetWidth,h=e.offsetHeight;return {l:l,t:t,r:l+w,b:t+h,w:w,h:h};}
+// across a column gap, from one card into its neighbour
+function across(a,b){var x1=a.r-12,y1=a.t+a.h*.57-14,x2=b.l+12,y2=b.t+b.h*.57+14,m=(x1+x2)/2;return 'M'+x1+' '+y1+'C'+m+' '+(y1-12)+' '+m+' '+(y2+12)+' '+x2+' '+y2;}
+// down through a row gap, from the foot of one card into the head of the next
+function down(x1,y1,x2,y2){var m=(y1+y2)/2,gap=(y2-y1)*.9,dx=x2-x1,x=function(k){return x1+dx*k;};
+return 'M'+x1+' '+(y1-14)+'C'+x1+' '+m+' '+x1+' '+m+' '+x(.08)+' '+m+'C'+x(.36)+' '+(m+gap)+' '+x(.64)+' '+(m-gap)+' '+x(.92)+' '+m+'C'+x2+' '+m+' '+x2+' '+m+' '+x2+' '+(y2+14);}
+function draw(){
+var b=c.map(box),p=b[0],a=b[1],f=b[2],m=b[3],d=b[4];
+line.setAttribute('d',across(p,a)+down(a.l+a.w*.22,a.b,f.r-f.w*.22,f.t)+across(f,m)+down(m.l+m.w*.2,m.b,d.l+d.w*.46,d.t));
+}
+function put(i){c[i].style.translate=moved[i].x||moved[i].y?moved[i].x+'px '+moved[i].y+'px':'';draw();}
+var can=matchMedia('(hover:hover) and (min-width:768px)');
+c.forEach(function(card,i){
+var from=null;
+card.addEventListener('pointerdown',function(e){
+if(!can.matches||e.button!==0||e.pointerType==='touch')return;
+from={x:e.clientX,y:e.clientY,mx:moved[i].x,my:moved[i].y};card.classList.add('held');
+if(card.setPointerCapture)card.setPointerCapture(e.pointerId);e.preventDefault();
+});
+card.addEventListener('pointermove',function(e){
+if(!from)return;
+var z=+document.getElementById('story').dataset.z||1;
+var x=from.mx+(e.clientX-from.x)/z,y=from.my+(e.clientY-from.y)/z,far=Math.sqrt(x*x+y*y);
+if(far>REACH){x*=REACH/far;y*=REACH/far;}
+moved[i]={x:Math.round(x),y:Math.round(y)};put(i);
+});
+function drop(){from=null;card.classList.remove('held');}
+card.addEventListener('pointerup',drop);card.addEventListener('pointercancel',drop);card.addEventListener('lostpointercapture',drop);
+});
+// a new window size puts every card back in its place
+addEventListener('resize',function(){moved.forEach(function(m,i){m.x=m.y=0;c[i].style.translate='';});setTimeout(draw,60);});
+addEventListener('load',draw);draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+})();
+// the viewfinder cursor steps aside over the cards; the normal arrow takes over
+(function(){var px=-1,py=-1;function set(el){document.documentElement.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
+addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
+// a scroll moves a card under a still pointer too
+addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true});})();
+var take=document.getElementById('take');
+// every card must fit in one screen: a card taller than the screen sticks by its bottom edge and its top
+// (title, "All work") gets cut off. If a card's content would be taller than the screen, scale the card down
+// just enough to fit (usually a few percent). Phones skip this: there the cards are plain sections.
+function fit(){
+var vh=window.innerHeight;
+cards.forEach(function(c){
+c.style.zoom='';
+if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
+var kids=[].filter.call(c.children,function(x){return !x.classList.contains('tnt')}),last=kids[kids.length-1];
+var cr=c.getBoundingClientRect(),lr=last.getBoundingClientRect();
+var need=lr.bottom-cr.top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
+var z=need>vh+1?vh/need:1;
+if(z<1)c.style.zoom=z.toFixed(4);
+c.dataset.z=z;
+var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;
+c.style.top=((h+base>vh?vh-h:base)/z)+'px';
+});
+}
+document.getElementById('top').addEventListener('click',function(){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+// Thinking: the note beside the title belongs to whichever card is in the middle; a click brings a card there
+(function(){
+var tx=take.querySelector('.tx'),ws=[].slice.call(tx.querySelectorAll('.tw')),ns=[].slice.call(take.querySelectorAll('.tnt'));
+function mid(w){return w.offsetLeft-(tx.clientWidth-w.offsetWidth)/2;}
+function sync(){var best=0;ws.forEach(function(w,i){if(Math.abs(mid(w)-tx.scrollLeft)<Math.abs(mid(ws[best])-tx.scrollLeft))best=i;});ns.forEach(function(n,i){n.classList.toggle('on',i===best);});}
+tx.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+ws.forEach(function(w){w.addEventListener('click',function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;tx.scrollTo({left:mid(w),behavior:rm?'auto':'smooth'});});});
+})();
+window.addEventListener('resize',fit);
+window.addEventListener('load',fit);
+fit();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
