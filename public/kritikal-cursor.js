@@ -8,7 +8,7 @@
   - always         : a small dot sits exactly on the pointer and follows it with no delay.
   - empty paper    : four brackets around the dot. Still for 2s, they gently "breathe".
   - text           : the brackets soften; the dot stays clear so you never lose the pointer.
-  - clickable      : small things get locked in by the brackets. Links that open a new tab say "Open on a new tab" on an ivory chip.
+  - clickable      : small things get locked in by the brackets. Links that open a new tab show no label.
                      big things (cards, tiles, photos) are not boxed in: the brackets stay on the pointer.
   - typing         : steps away; the normal text cursor returns.
   - clicks         : instant. Only elements tagged data-cur="turn" (page turns) close the aperture first.
@@ -27,7 +27,7 @@
   var PLUM = '#5a1626', IVORY = '#f6f1e8', SOFT = '#7d6b6b';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var muted = true; // sound is opt-in
-  var LABELS = { photo: '', still: '', pin: 'focus', video: 'rec ●', nav: '', ext: 'Open on a new tab', turn: 'turn' };
+  var LABELS = { photo: '', still: '', pin: 'focus', video: 'rec ●', nav: '', ext: '', turn: 'turn' };
   // anything bigger than this is too large to box in; the brackets stay on the pointer instead
   var BIG_W = 320, BIG_H = 240;
 
