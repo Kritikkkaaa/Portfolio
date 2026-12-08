@@ -132,16 +132,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 
 /* phone: the page scrolls. Text, animation, tabs, river, buttons. */
 @media (max-width:767px){
-  html,body{overflow:auto;height:auto}
-  .fold{position:relative;inset:auto;min-height:100vh;overflow:visible;padding:58px 20px 36px;box-sizing:border-box;display:flex;flex-direction:column}
+  /* past the end of the page the background is the page's bottom colour (the gradient used to restart there, a pale band) */
+  html,body{overflow:auto;height:auto;background:var(--bg-bottom)}
+  .fold{position:relative;inset:auto;min-height:100vh;overflow:visible;padding:58px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column}
   .back{left:16px;top:14px}
-  .intro{position:static;width:auto}
+  /* phone: the video and its caption move to the very end of the page, after the river */
+  .intro{position:static;width:auto;display:contents}
+  .intro .vid{order:5;margin-top:28px;margin-bottom:12px}
   .intro h1{font-size:48px}
   .intro .desc{font-size:17px}
   .vid{width:min(280px,76vw);margin-left:auto;margin-right:auto}
-  .tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:36px;gap:18px}
+  /* more room after the buttons; the tabs and the whole river then fill exactly one screen */
+  .tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:72px;gap:18px}
   .tabs button{font-size:16px}
-  .riverbox{height:880px}
+  .riverbox{height:calc(100vh - 54px);height:calc(100svh - 54px);min-height:520px}
   .btns{margin:22px auto 0;gap:10px}
   .tx .lbl{font-size:14px;letter-spacing:.06em}
   .tx .line{font-size:12px;min-width:max(100%,130px)}

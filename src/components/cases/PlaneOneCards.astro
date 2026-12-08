@@ -9,7 +9,8 @@
 ---
 <style is:inline>
 /* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
-.k{position:sticky;top:calc(var(--i)*14px);min-height:max(100vh,700px);box-sizing:border-box;border-radius:24px 24px 0 0;padding:clamp(32px,6vh,64px) 24px;display:flex;flex-direction:column;align-items:center;font-family:Marcellus,Georgia,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+/* every card is one screen tall, so none is ever taller than the screen (a taller card sticks by its bottom and its top gets cut off) */
+.k{position:sticky;top:calc(var(--i)*14px);min-height:100vh;min-height:100svh;box-sizing:border-box;border-radius:24px 24px 0 0;padding:clamp(32px,6vh,64px) 24px;display:flex;flex-direction:column;align-items:center;font-family:Marcellus,Georgia,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .k *{box-sizing:border-box}
 .k h2,.k h3,.k p{margin:0}
 .k h2{text-wrap:balance}
@@ -35,10 +36,13 @@
 .sb:nth-child(2){background:#F6D9BF}
 .sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
 .sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
-.sb.wide{grid-column:1/-1;background:#EFC4A2;display:flex;flex-direction:column;justify-content:center}
+.sb p+p{margin-top:.6em}
+.sb.wide{background:#EFC4A2;display:flex;flex-direction:column;justify-content:center}
 .sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
 .cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
-.cal h3{font-size:clamp(22px,3.4vh,34px);font-weight:700;flex:1;min-width:160px}
+.cal .cw{flex:1;min-width:160px}
+.cal h3{font-size:clamp(22px,3.4vh,34px);font-weight:700}
+.cal .cw p{margin-top:6px;font-size:clamp(15px,2.2vh,21px);color:#E7B99A}
 .cal .st{text-align:center}
 .cal .num{font-size:clamp(40px,min(7vw,9vh),84px);font-weight:400;line-height:1.02;font-variant-numeric:tabular-nums}
 .cal .lb{font-size:clamp(13px,1.9vh,18px);color:#E7B99A}
@@ -48,13 +52,14 @@
 .sb:hover::before,.cal:hover::before{clip-path:circle(160% at var(--mx) var(--my))}
 .sb>*,.cal>*{position:relative;z-index:1}
 .sb:hover,.cal:hover{--s:1.015;color:#FBF2E8;box-shadow:0 20px 44px rgba(74,30,36,.28)}
-@media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px}}
+@media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px 32px;justify-content:flex-start}.cal .cw{flex:0 0 100%}.cal .st{text-align:left}}
 
 /* Proof */
-#proof{--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
-.ev{flex:1;width:calc(100% + 48px);margin:0 -24px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:clamp(28px,7vh,64px) max(24px,calc(50vw - var(--cw)/2));scrollbar-width:none;--cw:clamp(280px,36vw,480px)}
+#proof{height:100vh;height:100svh;--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
+.ev{flex:1 1 0;min-height:0;width:calc(100% + 48px);margin:0 -24px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:clamp(28px,7vh,64px) max(24px,calc(50vw - var(--cw)/2));scrollbar-width:none;--cw:clamp(280px,36vw,480px)}
 .ev::-webkit-scrollbar{display:none}
-.ev .m{flex:none;width:var(--cw);height:clamp(300px,64vh,700px);position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
+/* the proof cards take the height left between the title and the hint (was a fixed 64% of the screen, which overflowed) */
+.ev .m{flex:none;width:var(--cw);height:100%;max-height:700px;position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
 .ev .m:hover,.ev .m:focus-visible{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pc);color:var(--pm);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .ev .m:hover .cp,.ev .m:focus-visible .cp{opacity:1;transform:none}
@@ -88,13 +93,19 @@
 .hl .rl.on .dn .r,.hl:focus-visible .dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
 #hv{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--tm);color:#F7EAE5;font-family:Marcellus,Georgia,serif;font-size:clamp(13px,1.8vh,16px);padding:4px 12px 5px;border-radius:999px;opacity:0;transition:opacity .2s}
 #hv.show{opacity:1}
+/* over the cards: the plain system cursor (the plum viewfinder disappears on the dark cards) */
+html.kc-on.kc-plain .kc-box{opacity:0 !important}
+html.kc-on.kc-plain,html.kc-on.kc-plain *{cursor:auto !important}
+html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc-on.kc-plain .wall .s{cursor:pointer !important}
 @media (hover:none){#hv{display:none}}
 
 /* phones and narrow windows: plain sections one after another, no stacking */
 @media (max-width:767px){
   .k{position:relative;top:auto!important;min-height:0;border-radius:24px 24px 0 0}
-  .kback{position:static;margin-left:-4px;font-size:18px}
+  .kback{display:none}
   .dwell{display:none}
+  #proof{height:auto}
+  .ev{flex:none}
   .ev .m{height:clamp(300px,60vh,520px)}
 }
 </style>
@@ -103,13 +114,15 @@
 <a class="kback" href="/work">← <u>All work</u></a>
 <h2 class="ktl">Story</h2>
 <div class="in"><div class="sg">
-<div class="sb"><h3>The situation</h3><p>Plane had a free Community edition. Plane One asked teams to pay once for easier, more secure self-hosting. I ran the launch alone.</p></div>
-<div class="sb"><h3>What I figured out</h3><p>I mapped the self-hosting setup steps to find the easiest parts to show and the stories worth telling.</p></div>
-<div class="sb wide"><h3>What I did</h3><p>I turned a CLI demo, an engineering blog and a founders' letter into one X campaign. Views came in, but Discord stayed quiet. So I connected features to the team's work and built the May thread around that.</p></div>
+<div class="sb"><h3>The situation</h3><p>Plane has a free Community edition. It runs on the web or can be self-hosted. The Plane One plan asked users to pay a one-time fee.</p></div>
+<div class="sb"><h3>What I figured out</h3><p>I knew the open-source community is opinionated. I also knew I needed clicks, not views. A fixed content calendar can fail.</p></div>
+<div class="sb wide"><h3>What I did</h3><p>I planned for one week, not the whole month. I wanted people to tell me what was working before I locked a calendar.</p><p>I asked self-hosted Plane users what they hate the most, and built the content around it.</p><p>I kept distribution simple. One blog for senior folks. One feature demo. A content calendar on X.</p><p>The launch started a month early. The build-up was for the launch.</p></div>
+<div class="sb wide"><h3>What I improvised</h3><p>After week 1, people were viewing but not clicking. After digging a little more, I attributed it to people not understanding the plan. I needed a strong sentiment, a belief. So I came up with a letter from the founders to the community: Why Plane One.</p></div>
 <div class="cal">
-<h3>What happened</h3>
-<div class="st"><div class="num">8.1K</div><div class="lb">April reveal</div></div>
-<div class="st"><div class="num">2.9K</div><div class="lb">May thread</div></div>
+<div class="cw"><h3>What happened</h3><p>Week 2 doubled week 1.</p></div>
+<div class="st"><div class="num">9</div><div class="lb">conversions in week 1</div></div>
+<div class="st"><div class="num">18</div><div class="lb">conversions in week 2</div></div>
+<div class="st"><div class="num">27</div><div class="lb">in total</div></div>
 </div>
 </div></div>
 <p class="hint" style="--hc:#9A8577">Scroll to see the proof</p>
@@ -120,10 +133,13 @@
 <a class="kback" href="/work">← <u>All work</u></a>
 <h2 class="ktl">Proof</h2>
 <div class="ev" role="list">
-<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">Reveal post</span></div>
-<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">CLI demo</span></div>
-<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><span class="cp">Founders' letter</span></div>
-<div class="m" role="listitem" tabindex="0" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><span class="cp">May thread</span></div>
+<!-- the six proof cards, in order; each opens its post. Penned notes come later -->
+<a class="m" role="listitem" href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">The blog</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">Blog on X</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><span class="cp">First demo</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><span class="cp">Feature demo</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><span class="cp">Founders' letter</span></a>
+<a class="m" role="listitem" href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><span class="cp">Self-hosted updates</span></a>
 </div>
 <p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof &nbsp;&bull;&nbsp; Scroll down to read my takeaways</p>
 </section>
@@ -134,14 +150,13 @@
 <h2 class="ktl">Takeaways</h2>
 <div class="in">
 <div class="half"><div class="g">what i learnt</div><p class="wall">
-<span class="s" tabindex="0">01 a post should answer one question a self-hoster actually has.</span>
-<span class="s" tabindex="0">02 views are not a conversation. discord stayed quiet while the numbers climbed.</span>
-<span class="s" tabindex="0">03 the team's own work is the best story i already have.</span>
+<span class="s" tabindex="0">01 understanding the intent behind each click matters when you are aiming for conversion.</span>
+<span class="s" tabindex="0">02 talk to users before you plan your content. it shapes how you say it.</span>
+<span class="s" tabindex="0">03 when you're unsure, plan and improvise. don't plan and fail.</span>
 </p></div>
 <div class="half"><div class="g">my failures</div><p class="wall">
-<span class="s" tabindex="0">04 launch without success metrics.</span>
-<span class="s" tabindex="0">05 skip tracked links. views, visits and purchases each get their own.</span>
-<span class="s" tabindex="0">06 fill a calendar without saying what each post is for.</span>
+<span class="s" tabindex="0">04 i never tracked how many came through X. no separate UTMs, so i couldn't tell which post helped. i had to count manually after people had upgraded from onboarding.</span>
+<span class="s" tabindex="0">05 i let pictures carry a story. but nothing beats story telling when it's told by a human.</span>
 </p></div>
 </div>
 <button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
@@ -151,13 +166,28 @@
 <script is:inline>
 (function(){
 var cards=[].slice.call(document.querySelectorAll('.k'));
+// the viewfinder cursor steps aside over the cards; the normal arrow takes over
+(function(){var px=-1,py=-1;function set(el){document.documentElement.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
+addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
+// a scroll moves a card under a still pointer too
+addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true});})();
 var take=document.getElementById('take'),hv=document.getElementById('hv');
-// a card taller than the screen sticks by its bottom edge, so all of it can be read
+// every card must fit in one screen: a card taller than the screen sticks by its bottom edge and its top
+// (title, "All work") gets cut off. If a card's content would be taller than the screen, scale the card down
+// just enough to fit (usually a few percent). Phones skip this: there the cards are plain sections.
 function fit(){
 var vh=window.innerHeight;
 cards.forEach(function(c){
-var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.offsetHeight;
-c.style.top=(h+base>vh?vh-h:base)+'px';
+c.style.zoom='';
+if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
+var kids=[].filter.call(c.children,function(x){return x.id!=='hv'}),last=kids[kids.length-1];
+var cr=c.getBoundingClientRect(),lr=last.getBoundingClientRect();
+var need=lr.bottom-cr.top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
+var z=need>vh+1?vh/need:1;
+if(z<1)c.style.zoom=z.toFixed(4);
+c.dataset.z=z;
+var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;
+c.style.top=((h+base>vh?vh-h:base)/z)+'px';
 });
 }
 // each takeaway line is split into letters so it can roll on hover (screen readers get the plain sentence)
@@ -207,7 +237,7 @@ t.addEventListener('pointerleave',function(e){pos(e);t.style.setProperty('--rx',
 // the "Hover" label follows the mouse in Takeaways only, and hides over the lines, buttons and headings
 var over=false;
 function move(e){
-hv.style.transform='translate('+(e.clientX+16)+'px,'+(e.clientY+18)+'px)';
+var z=+take.dataset.z||1;hv.style.transform='translate('+(e.clientX+16)/z+'px,'+(e.clientY+18)/z+'px)';
 over=!!(e.target.closest&&e.target.closest('.s,button,.ktl,.g'));
 hv.classList.toggle('show',!over);
 }

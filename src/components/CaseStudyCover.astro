@@ -118,7 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   <div class="under">
     <div class="ttl">
       <h1>{c.title}</h1>
-      <p class="meta">{c.card.mins} min read</p>
+      <p class="meta">{cv.company ? `Company: ${cv.company}` : `${c.card.mins} min read`}</p>
     </div>
     <div class="steps">
       <svg class="arr" viewBox="0 0 520 460" aria-hidden="true">
@@ -127,7 +127,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
       </svg>
       <div class="step s1"><h2>WHAT I DID</h2><p class="say">{cv.did}</p></div>
       <div class="step s2"><h2>THINKING</h2><p class="say">{cv.thinking}</p></div>
-      <div class="step s3"><h2>NUMBERS</h2><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>
+      <div class="step s3"><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>
     </div>
     <div class="media">
       <div class="shot">Loom video or the most fun tweet<p class="cap">[small caption]</p></div>
