@@ -71,7 +71,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 /* 26px between the description and the caption, and the same between the doodle and the buttons */
 .vid{margin:26px 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
 /* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right below the drawing */
-.vid .ink{margin:-18% 0;clip-path:inset(18% 4px)}
+.vid .ink{margin:-18% 0;clip-path:inset(18% 4px);aspect-ratio:1/1}
+/* blank until the video has a picture: the ink box is solid burgundy on its own */
+.vid .ink:not(.ready){visibility:hidden}
 /* caption: small grey Garamond, just below the animation */
 /* a click on the animation pauses or plays it */
 .vid .ink{cursor:pointer}
@@ -162,7 +164,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   <section class="intro">
     <h1>See what<br>all I did</h1>
     <p class="desc">Pick a skill to see the work behind it. Switch tabs to filter by role.</p>
-    <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
+    <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} width="720" height="720" autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
     <div class="btns">
       <a class="kbtn kbtn-primary" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
       <a class="li" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
@@ -379,6 +381,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   tabBtns.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.tab!==cur)setTab(b.dataset.tab);});});
 
   video.addEventListener('loadedmetadata',layout);
+  function ready(){vidBox.classList.add('ready');}
+  if(video.readyState>=2)ready();else video.addEventListener('loadeddata',ready);
   // click (or Enter / Space) on the animation pauses it; again plays it
   function toggle(){if(video.ended){again();return;}if(video.paused)video.play();else video.pause();}
   function sync(){vidBox.setAttribute('aria-label',video.paused?'Play the animation':'Pause the animation');}
