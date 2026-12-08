@@ -1,29 +1,41 @@
 ---
-// /work: one fold, no title. Nine words sit at the centre and drift with the cursor, Editions-style.
-// Hover (or tap) a word to unfold its description and one CTA (three words or fewer).
-// Bottom centre: View resume (secondary, left) and LinkedIn (right).
-// The old folder layout is kept at /archive/work-folders.
-// To change a word: edit WORDS below. x/y are the word's place on the fold, in percent.
+// /work, "the river". Replaced the word-web page on 8 Dec 2026 (archived in src/archive/work-web.astro;
+// the folder page before it is in src/archive/work-folders.astro).
+//
+// One fold on a laptop. Left column: Home link, heading, description, a looping line animation with its caption,
+// then Read my resume (primary) and Find me on LinkedIn (link) under it.
+// Right: a thick burgundy river comes in from above the page and leaves off the left edge; the tabs sit in the bottom-right corner.
+// The river never changes shape. It has 4 stops, filled from the top in the order of the tab's list; unused stops stay plain river.
+// Each stop: a doodle on one bank, the skill's name (Cinzel, bold capitals) and its line on the other bank.
+// On a phone the page scrolls: text, animation, tabs, the river, then the buttons.
+//
+// The doodles live in /public/work-river/ (the artists gave permission). Each is turned into a sticker in the browser:
+// burgundy lines on a cream fill cut to the drawing's own outline, so it sits on top of the river and stays whole.
+// The looping animation is /work-river/idea-loop.mp4: trimmed to end before the clip's closing "FIN." card, so it loops
+// on its own; no sound track, 720px, about 2 MB.
+
+const RESUME = { label: 'Read my resume', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
+const LINKEDIN = { label: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
+const VIDEO = '/work-river/idea-loop.mp4';
+
+// the skills: label, line, destination, doodle
+const SKILLS = {
+  campaigns:    { label: 'Campaigns',    line: 'How I make campaigns audience-specific and very alive', href: '/work/plane-one-campaign', img: '/work-river/campaigns.jpg', alt: 'Two hands meeting in a high-five' },
+  copywriting:  { label: 'Copywriting',  line: 'I am a chameleon when it comes to writing.', href: '/playground', img: '/work-river/copywriting.jpg', alt: 'A man in headphones, typing' },
+  storytelling: { label: 'Storytelling', line: 'See how I turn a laugh or a scowl into a post.', href: 'https://x.com/planepowers/status/1791479812298817719', img: '/work-river/storytelling.jpg', alt: 'Three people in conversation' },
+  creatives:    { label: 'Creatives',    line: 'As a Visual thinker, most of my ideas are just dreams.', href: '/playground', img: '/work-river/creatives.jpg', alt: 'A pair of hand-drawn eyes' },
+  growingx:     { label: 'Growing X',    line: 'See me building a distribution channel.', href: '/work/grow-planes-twitter', img: '/work-river/growing-x.jpg', alt: 'A sprout growing from a spiral, with roots' },
+  ai:           { label: 'Hands-on AI',  line: 'I care about AI taking my job, so I make it do mine.', href: '/playground', img: '/work-river/hands-on-ai.png', alt: 'A hand reaching up out of a pile of papers' }
+};
+// each tab's stops, from the top of the river
+const TABS = {
+  product:   ['ai'],
+  marketing: ['campaigns', 'copywriting', 'growingx'],
+  content:   ['copywriting', 'storytelling', 'creatives'],
+  all:       ['campaigns', 'copywriting', 'storytelling', 'ai']
+};
+const TAB_NAMES = [['all', 'ALL'], ['marketing', 'Marketing'], ['content', 'Content'], ['product', 'Product']];
 import Analytics from '../components/Analytics.astro';
-
-const RESUME = { label: 'View resume', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
-const LINKEDIN = { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
-
-// what: what it is. why: why it matters. Both are one line each in the tooltip.
-const WORDS = [
-  { label: 'Product Marketing', x: 50, y: 34, depth: 1.0, what: 'Positioning, pricing and launch for a product.', why: 'Why it matters: good products still die unheard.', cta: 'Read the case', href: '/work/plane-one-campaign' },
-  { label: 'Writing', x: 27, y: 28, depth: 0.7, what: 'Words that make a reader stop and reply.', why: 'Why it matters: writing is how trust starts.', cta: 'Read my writing', href: '/substack' },
-  { label: 'Proof of Thinking', x: 73, y: 31, depth: 0.8, what: 'Showing how I reason, not just the result.', why: 'Why it matters: you see how I would work for you.', cta: 'Let’s talk', href: '/contact' },
-  { label: 'Data Analysis', x: 36, y: 50, depth: 0.9, what: 'Turning messy numbers into one clear next step.', why: 'Why it matters: decisions get faster and less guessy.', cta: 'Let’s talk', href: '/contact' },
-  { label: 'Creatives', x: 66, y: 50, depth: 0.6, what: 'Visuals and copy built to stop the scroll.', why: 'Why it matters: attention is the scarce part.', cta: 'Let’s talk', href: '/contact' },
-  { label: 'Campaigns', x: 20, y: 62, depth: 0.8, what: 'A plan from idea to launch to follow-up.', why: 'Why it matters: one-off posts rarely move anything.', cta: 'Read the case', href: '/work/plane-one-campaign' },
-  { label: 'Events', x: 81, y: 60, depth: 0.7, what: 'Launches, talks and moments that bring people in.', why: 'Why it matters: people buy from people they have met.', cta: 'Let’s talk', href: '/contact' },
-  { label: 'Growing X', x: 50, y: 66, depth: 1.0, what: '2.5k followers on X in six months, from zero.', why: 'Why it matters: a real audience is the real moat.', cta: 'Read the case', href: '/work/grow-planes-twitter' },
-  { label: 'Converting conversations to Content', x: 50, y: 80, depth: 0.5, what: 'Turning a customer chat into posts and stories.', why: 'Why it matters: the best content is already being said.', cta: 'Let’s talk', href: '/contact' }
-];
-
-// faint lines that link each word to its neighbours (the Editions web)
-const LINKS = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [2, 4], [3, 5], [4, 6], [3, 7], [4, 7], [5, 7], [6, 7], [7, 8], [5, 8], [6, 8]];
 ---
 <!doctype html>
 <html lang="en">
@@ -31,123 +43,337 @@ const LINKS = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 3], [2, 4], [3, 5], [4, 6], [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kritika · work</title>
-<meta name="description" content="Kritika's work: product marketing, writing, data, creatives, campaigns and events. Hover a word to see the case.">
+<meta name="description" content="Kritika's work: campaigns, copywriting, storytelling and hands-on AI. Pick a skill to see the work behind it.">
 <link rel="stylesheet" href="/buttons.css">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Marcellus&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
 <style is:inline>
-:root{--plum:#5a1626;--deep:#3f0f1a;--ivory:#f6f1e8;--ink:#3d2430}
-html,body{margin:0;height:100%;background:linear-gradient(180deg,#f9f5ed 0%,#f3ede2 100%);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;overflow:hidden}
+:root{--plum:#5a1626;--ink:#3d2430;--bg-top:#fcf9fa;--bg-bottom:#f3e8ee;--pad:clamp(30px,4.5vw,72px)}
+html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;overflow:hidden}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
-.fold{position:fixed;inset:0;overflow:hidden}
-.web{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.web line{stroke:rgba(90,22,38,.16);stroke-width:1}
+/* the background sits on .fold too: the ink blends with it (a fixed element blends only with what is inside it) */
+.fold{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%)}
+.river{position:absolute;left:0;top:0;pointer-events:none}
+.river path{fill:none;stroke:#6E1E2B;stroke-linecap:round;opacity:.92}
 
-/* the words */
-.w{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;will-change:transform}
-.wd{all:unset;cursor:pointer;display:inline-block;font-family:Cinzel,serif;font-weight:500;text-transform:uppercase;letter-spacing:.08em;line-height:1.1;white-space:nowrap;font-size:clamp(20px,2.6vw,42px);color:var(--plum);transition:color .3s ease,letter-spacing .4s ease;padding:6px 4px}
-.w:hover .wd,.w:focus-within .wd,.w.open .wd{color:var(--deep);letter-spacing:.11em}
-.w[data-big="1"] .wd{font-weight:600}
-.w:hover,.w:focus-within,.w.open{z-index:10}
+.back{position:absolute;left:30px;top:26px;z-index:7;padding:6px 0;font-family:'EB Garamond',serif;font-size:19px;color:#6E1E2B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
-/* the tooltip: unfolds downward from the word */
-.tip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(320px,80vw);box-sizing:border-box;padding:18px 20px 18px;background:var(--plum);color:var(--ivory);box-shadow:0 18px 40px rgba(30,6,12,.28);clip-path:inset(0 0 100% 0);opacity:0;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),opacity .35s ease;pointer-events:none;text-align:left}
-.w:hover .tip,.w:focus-within .tip,.w.open .tip{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
-.tip p{margin:0;font-size:14px;line-height:1.45}
-.tip .what{font-size:15px;color:#fffaf0}
-.tip .why{margin-top:8px;color:rgba(246,241,232,.78);font-size:13px}
-.tip .cta{display:inline-flex;margin-top:14px;padding:8px 16px;font-family:Marcellus,Georgia,serif;font-size:16px;letter-spacing:.03em;color:var(--ivory);border:1px solid rgba(246,241,232,.75);transition:background .25s ease,color .25s ease}
-.tip .cta:hover,.tip .cta:focus-visible{background:var(--ivory);color:var(--plum)}
+/* left column: heading, description, animation */
+.intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px)}
+.intro h1{margin:0;font-family:'EB Garamond',serif;font-weight:700;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--plum);letter-spacing:-.005em}
+.intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--ink);max-width:26em}
+.intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* the animation sits centred under the heading */
+/* 26px between the description and the caption, and the same between the doodle and the buttons */
+.vid{margin:26px 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
+/* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right above the drawing */
+.vid .ink{margin:-18% 0;clip-path:inset(18% 4px)}
+/* caption: small grey Garamond, just above the animation */
+.vid .cap{margin:0 0 6px;font-family:'EB Garamond',serif;font-size:16px;line-height:1.3;color:#8a7880;white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
 
-/* bottom: resume (left), LinkedIn (right), dead centre */
-.links{position:absolute;left:50%;bottom:clamp(28px,6vh,56px);transform:translateX(-50%);z-index:5;display:flex;gap:16px;white-space:nowrap}
-.links .kbtn{min-height:48px;padding:12px 28px}
+/* ink: black-on-white art becomes burgundy on the page. The white disappears into the background. */
+.ink{display:block;background:#6E1E2B;mix-blend-mode:multiply;overflow:hidden;clip-path:inset(4px)}
+.ink img,.ink video{display:block;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;filter:grayscale(1) contrast(1.35) brightness(1.08)}
 
-@media (max-width: 767px){
-  .wd{letter-spacing:.05em}
-  .tip{width:min(300px,86vw)}
-  .links{flex-wrap:nowrap}
-  .links .kbtn{padding:12px 18px;font-size:16px}
+/* buttons: bottom left, the river runs into them */
+/* the buttons are centred under the heading too */
+/* the buttons sit right under the animation; the river ends behind them */
+.btns{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;gap:12px;margin-top:26px}
+/* on this page the secondary button has no fill, so the page colour shows through */
+.btns .li{display:inline-flex;align-items:center;gap:7px;font-family:Marcellus,Georgia,serif;font-size:15px;letter-spacing:.03em;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:4px 0}
+.btns .li:hover{color:#3f0f1a}
+.btns .kbtn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.btns .ext{flex:none}
+
+/* tabs: top right */
+/* tabs: a short vertical list on the right, midway down the page */
+/* tabs: a short vertical list in the empty bottom-right corner */
+.tabs{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,64px);z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:14px;white-space:nowrap}
+.tabs button{all:unset;cursor:pointer;font-family:'Courier Prime',ui-monospace,monospace;font-size:18px;color:var(--plum);opacity:.7;padding-bottom:8px;transition:opacity .3s ease}
+.tabs button:hover,.tabs button.on{opacity:1}
+.tabs .ind{position:absolute;top:0;left:0;height:1px;background:var(--plum);pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+
+/* the stops */
+.stops{position:absolute;left:0;top:0;width:100%;transition:opacity .25s ease}
+.stops.swap{opacity:0}
+/* the doodle sits on top of the river, like a crossing: a sticker cut to the drawing's own outline */
+/* hovering a stop zooms its doodle, name and line together, around the stop */
+.dd,.tx{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dd.hot,.tx.hot{transform:scale(1.08)}
+.dd{position:absolute;display:block}
+.dd .art{display:block}
+.tx{position:absolute;display:inline-grid}
+.tx.l{text-align:right}
+.tx .lbl{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:var(--plum);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
+.tx.hot .lbl{text-decoration-color:var(--plum)}
+/* one hover area per stop: the doodle, the gap and the text together */
+.hit{position:absolute;z-index:2;display:block}
+/* the line is never wider than the skill's name */
+/* the line wraps to about two lines: at least as wide as the name, and never narrower than 290px */
+.tx .line{width:0;min-width:max(100%,var(--lw,290px));margin-top:8px;font-size:14px;line-height:1.45;color:var(--ink)}
+.missing{border:1px dashed rgba(90,22,38,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--plum);padding:8px;box-sizing:border-box}
+
+/* phone: the page scrolls. Text, animation, tabs, river, buttons. */
+@media (max-width:767px){
+  html,body{overflow:auto;height:auto}
+  .fold{position:relative;inset:auto;min-height:100vh;overflow:visible;padding:58px 20px 36px;box-sizing:border-box;display:flex;flex-direction:column}
+  .back{left:16px;top:14px}
+  .intro{position:static;width:auto}
+  .intro h1{font-size:48px}
+  .intro .desc{font-size:17px}
+  .vid{width:min(280px,76vw);margin-left:auto;margin-right:auto}
+  .tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:36px;gap:18px}
+  .tabs button{font-size:16px}
+  .riverbox{height:880px}
+  .btns{margin:22px auto 0;gap:10px}
+  .tx .lbl{font-size:14px;letter-spacing:.06em}
+  .tx .line{font-size:12px;min-width:max(100%,130px)}
 }
-@media (prefers-reduced-motion: reduce){
-  .w,.tip,.wd{transition:none !important}
-}
+@media (prefers-reduced-motion:reduce){.stops,.dd,.tx{transition:none}}
 </style>
 <Analytics />
 </head>
 <body>
 <main class="fold" aria-label="Work">
-  <svg class="web" id="web" aria-hidden="true"></svg>
+  <svg class="river" aria-hidden="true"><path></path></svg>
+  <a class="back" href="/home">&larr; Home</a>
 
-  {WORDS.map((w, i) => (
-    <div class="w" data-i={i} data-depth={w.depth} data-big={i === 0 || i === 7 ? '1' : '0'} style={`left:${w.x}%;top:${w.y}%`}>
-      <button class="wd" type="button" aria-describedby={`tip-${i}`} aria-expanded="false">{w.label}</button>
-      <div class="tip" id={`tip-${i}`} role="tooltip">
-        <p class="what">{w.what}</p>
-        <p class="why">{w.why}</p>
-        <a class="cta" href={w.href}>{w.cta} →</a>
-      </div>
+  <section class="intro">
+    <h1>See what<br>all I did</h1>
+    <p class="desc">Pick a skill to see the work behind it. Switch tabs to filter by role.</p>
+    <div class="vid"><p class="cap">One idea and zero chills about it!</p><span class="ink"><video src={VIDEO} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></span></div>
+    <div class="btns">
+      <a class="kbtn kbtn-primary" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
+      <a class="li" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
     </div>
-  ))}
+  </section>
 
-  <div class="links">
-    <a class="kbtn kbtn-soft" href={RESUME.href} target="_blank" rel="noopener">{RESUME.label}</a>
-    <a class="kbtn kbtn-primary" href={LINKEDIN.href} target="_blank" rel="noopener">{LINKEDIN.label}</a>
-  </div>
+  <nav class="tabs" aria-label="Filter skills">
+    {TAB_NAMES.map(([id, name]) => <button type="button" data-tab={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{name}</button>)}
+  </nav>
+
+  <div class="riverbox" aria-hidden="true"></div>
+  <div class="stops" role="list"></div>
 </main>
 
-<script is:inline define:vars={{ LINKS }}>
+<script is:inline define:vars={{ SKILLS, TABS }}>
 (function(){
-  var fold=document.querySelector('.fold'), svg=document.getElementById('web');
-  var words=[].slice.call(document.querySelectorAll('.w'));
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var NS='http://www.w3.org/2000/svg', lines=[];
-  LINKS.forEach(function(p){var l=document.createElementNS(NS,'line');svg.appendChild(l);lines.push({a:p[0],b:p[1],el:l});});
+  var fold=document.querySelector('.fold'), svg=document.querySelector('.river'), path=svg.querySelector('path');
+  var nav=document.querySelector('.tabs'), btns=document.querySelector('.btns'), stops=document.querySelector('.stops');
+  var riverbox=document.querySelector('.riverbox'), vidBox=document.querySelector('.vid .ink'), video=vidBox.querySelector('video');
+  var tabBtns=[].slice.call(nav.querySelectorAll('button'));
+  var cur='all', N=4;
 
-  // the cursor pulls the words gently (more for deeper words); with no cursor they sit still and breathe
-  var mx=.5,my=.5,tx=.5,ty=.5,t0=performance.now();
-  addEventListener('pointermove',function(e){tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;});
-  addEventListener('pointerleave',function(){tx=.5;ty=.5;});
+  // fit art inside a w x h box, keeping its shape; the ink box takes the art's exact size so no colour shows around it
+  function fit(box,nw,nh,w,h){var k=Math.min(w/nw,h/nh);box.style.width=Math.round(nw*k)+'px';box.style.height=Math.round(nh*k)+'px';}
 
-  function centre(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2};}
-  var pos=words.map(function(){return{x:0,y:0}});
-
-  function frame(now){
-    mx+=(tx-mx)*.06; my+=(ty-my)*.06;
-    var t=(now-t0)/1000;
-    words.forEach(function(w,i){
-      var d=parseFloat(w.dataset.depth)||1;
-      var ox=(mx-.5)*40*d, oy=(my-.5)*26*d;
-      var bx=0,by=0;
-      if(!reduce){bx=Math.sin(t*.5+i*1.7)*3;by=Math.cos(t*.4+i*2.3)*3;}
-      pos[i].x=ox+bx; pos[i].y=oy+by;
-      w.style.transform='translate(calc(-50% + '+pos[i].x.toFixed(2)+'px), calc(-50% + '+pos[i].y.toFixed(2)+'px))';
-    });
-    // lines follow the words
-    lines.forEach(function(l){
-      var a=centre(words[l.a]), b=centre(words[l.b]);
-      l.el.setAttribute('x1',a.x);l.el.setAttribute('y1',a.y);l.el.setAttribute('x2',b.x);l.el.setAttribute('y2',b.y);
-    });
-    if(!reduce)requestAnimationFrame(frame);
+  // sticker: read the drawing's pixels, keep the lines (burgundy) and everything they enclose plus a thin margin (cream),
+  // and make the rest transparent. Made once per drawing.
+  var cache={};
+  function sticker(img){
+    var M=420, k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));
+    var w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k);
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);
+    var px=g.getImageData(0,0,w,h).data, n=w*h, lum=new Uint8Array(n), ink=new Uint8Array(n), i;
+    for(i=0;i<n;i++){lum[i]=(px[i*4]*0.3+px[i*4+1]*0.59+px[i*4+2]*0.11)|0;ink[i]=lum[i]<150?1:0;}
+    // thicken the lines by R pixels: closes small gaps and gives the cream margin
+    var R=Math.max(3,Math.round(Math.max(w,h)/70)), tmp=new Uint8Array(n), dil=new Uint8Array(n), x, y2, j;
+    for(y2=0;y2<h;y2++){var run=-1e9;for(x=0;x<w;x++){if(ink[y2*w+x])run=x;tmp[y2*w+x]=x-run<=R?1:0;}run=1e9;for(x=w-1;x>=0;x--){if(ink[y2*w+x])run=x;if(run-x<=R)tmp[y2*w+x]=1;}}
+    for(x=0;x<w;x++){var r2=-1e9;for(y2=0;y2<h;y2++){if(tmp[y2*w+x])r2=y2;dil[y2*w+x]=y2-r2<=R?1:0;}r2=1e9;for(y2=h-1;y2>=0;y2--){if(tmp[y2*w+x])r2=y2;if(r2-y2<=R)dil[y2*w+x]=1;}}
+    // everything the outside can reach without crossing the thickened lines is outside
+    var out=new Uint8Array(n), st=[];
+    for(x=0;x<w;x++){st.push(x,(h-1)*w+x);}for(y2=0;y2<h;y2++){st.push(y2*w,y2*w+w-1);}
+    while(st.length){j=st.pop();if(out[j]||dil[j])continue;out[j]=1;x=j%w;if(x>0)st.push(j-1);if(x<w-1)st.push(j+1);if(j>=w)st.push(j-w);if(j<n-w)st.push(j+w);}
+    // trim to the drawing
+    var x0=w,y0=h,x1=0,y1=0;
+    for(i=0;i<n;i++)if(!out[i]){x=i%w;y2=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y2<y0)y0=y2;if(y2>y1)y1=y2;}
+    if(x1<x0){x0=0;y0=0;x1=w-1;y1=h-1;}
+    var cw=x1-x0+1, ch=y1-y0+1, oc=document.createElement('canvas');oc.width=cw;oc.height=ch;
+    var og=oc.getContext('2d'), od=og.createImageData(cw,ch), cr=[249,243,246], br=[110,30,43];
+    for(y2=0;y2<ch;y2++)for(x=0;x<cw;x++){
+      i=(y2+y0)*w+(x+x0);var o=(y2*cw+x)*4;if(out[i]){od.data[o+3]=0;continue;}
+      var t=Math.max(0,Math.min(1,(225-lum[i])/170));
+      od.data[o]=cr[0]+(br[0]-cr[0])*t;od.data[o+1]=cr[1]+(br[1]-cr[1])*t;od.data[o+2]=cr[2]+(br[2]-cr[2])*t;od.data[o+3]=255;
+    }
+    og.putImageData(od,0,0);
+    return oc.toDataURL('image/png');
   }
-  function size(){svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);svg.setAttribute('width',innerWidth);svg.setAttribute('height',innerHeight);}
-  addEventListener('resize',size);size();
-  requestAnimationFrame(frame);
 
-  // tap on touch screens opens a word's tooltip; a second tap follows its CTA
-  words.forEach(function(w){
-    var btn=w.querySelector('.wd');
-    btn.addEventListener('click',function(){
-      var open=!w.classList.contains('open');
-      words.forEach(function(o){o.classList.remove('open');o.querySelector('.wd').setAttribute('aria-expanded','false');});
-      if(open){w.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  // build the stops for the current tab (positions are set by layout)
+  function build(){
+    stops.innerHTML='';
+    TABS[cur].forEach(function(id,k){
+      var s=SKILLS[id], ext=/^https?:/.test(s.href);
+      var dd=document.createElement('a');dd.className='dd';dd.href=s.href;dd.tabIndex=-1;dd.setAttribute('aria-hidden','true');dd.dataset.k=k;
+      if(ext){dd.target='_blank';dd.rel='noopener';}
+      var art=new Image();art.alt='';art.className='art';
+      art.onload=function(){dd._nw=art.naturalWidth;dd._nh=art.naturalHeight;layout();};
+      dd.appendChild(art);
+      if(cache[s.img])art.src=cache[s.img];
+      else{
+        var src=new Image();
+        src.onload=function(){cache[s.img]=sticker(src);art.src=cache[s.img];};
+        src.onerror=function(){dd.innerHTML='';var m=document.createElement('span');m.className='missing';m.textContent='Doodle missing: save it as '+s.img;dd.appendChild(m);dd._missing=true;layout();};
+        src.src=s.img;
+      }
+      var tx=document.createElement('a');tx.className='tx';tx.href=s.href;tx.dataset.k=k;tx.setAttribute('role','listitem');
+      if(ext){tx.target='_blank';tx.rel='noopener';}
+      tx.innerHTML='<span class="lbl"></span><span class="line"></span>';
+      tx.querySelector('.lbl').textContent=s.label;tx.querySelector('.line').textContent=s.line;
+      var hit=document.createElement('a');hit.className='hit';hit.href=s.href;hit.tabIndex=-1;hit.setAttribute('aria-hidden','true');hit.dataset.k=k;
+      if(ext){hit.target='_blank';hit.rel='noopener';}
+      stops.appendChild(dd);stops.appendChild(tx);stops.appendChild(hit);
     });
-  });
-  document.addEventListener('click',function(e){if(!e.target.closest('.w'))words.forEach(function(o){o.classList.remove('open');});});
+  }
+
+  // a hidden copy of every tab's stop text: the river is placed to fit all of them, so it never moves between tabs
+  var meas=document.createElement('div');meas.setAttribute('aria-hidden','true');
+  meas.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
+  Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id,k){var m=document.createElement('span');m.className='tx';m.dataset.k=k;
+    m.innerHTML='<span class="lbl"></span><span class="line"></span>';m.firstChild.textContent=SKILLS[id].label;m.lastChild.textContent=SKILLS[id].line;meas.appendChild(m);});});
+  fold.appendChild(meas);
+
+  function layout(){
+    // the heading starts 10px under the Back link
+    var back=document.querySelector('.back'), intro=document.querySelector('.intro');
+    if(innerWidth>=768){var bk=back.getBoundingClientRect(), h1r=document.querySelector('.intro h1');
+      var lead=(parseFloat(getComputedStyle(h1r).lineHeight)-parseFloat(getComputedStyle(h1r).fontSize))/2;
+      intro.style.top=Math.round(bk.bottom-fold.getBoundingClientRect().top+10-Math.max(0,lead))+'px';}
+    else intro.style.top='';
+    var phone=innerWidth<768, fr=fold.getBoundingClientRect();
+    function rel(el){var r=el.getBoundingClientRect();return{l:r.left-fr.left,t:r.top-fr.top,r:r.right-fr.left,b:r.bottom-fr.top,w:r.width,h:r.height};}
+    var W=fold.clientWidth, H=phone?fold.scrollHeight:fold.clientHeight;
+    // centre the animation and the buttons on the heading's actual width (its longest line)
+    // (the buttons never come closer than 30px to the left edge, like the Back link)
+    if(!phone){
+      var h1=document.querySelector('.intro h1'), rg=document.createRange();rg.selectNodeContents(h1);
+      var hw=Math.round(rg.getBoundingClientRect().width);fold.style.setProperty('--hw',hw+'px');
+      var il=h1.getBoundingClientRect().left-fr.left, bwid=btns.offsetWidth;
+      btns.style.marginLeft=Math.max(30-il,(hw-bwid)/2)+'px';
+    }else{fold.style.removeProperty('--hw');btns.style.marginLeft='';}
+    var tb=rel(nav), bb=rel(btns);
+    // the river runs between the text column and the tabs
+    var padR=parseFloat(getComputedStyle(nav).right)||30;
+    var L=phone?0:Math.max(380,W*0.4), Rt=phone?W:W-padR, cx=phone?W/2:L+(Rt-L)*0.42;
+    var top,d,y=[];
+    if(phone){var rb=rel(riverbox);top=rb.t;d=rb.h/4.2;for(var i=0;i<N;i++)y.push(top+d*(0.65+i));}
+    else{top=24;d=(H-40-top)/4.25;for(var j=0;j<N;j++)y.push(top+d*(0.72+j)-5);}
+    var A=phone?W*0.07:Math.min(120,(W-L)*0.14), sz=phone?80:Math.min(130,d*0.72), pad=0, gap=phone?10:18, bw=phone?14:Math.max(14,Math.min(22,W/70));
+    // the river comes in from above the page and leaves off the left edge, below the buttons: neither end is seen
+    // keep the stop text clear of both sides: the left column (heading to buttons) and the page's right edge.
+    // On narrower screens the lines wrap tighter first, then the river finds the middle.
+    if(!phone){
+      // what each stop's text must clear, at its own height: the left column's pieces on the left, the tabs on the right
+      var leftObs=[document.querySelector('.intro h1'),document.querySelector('.intro .desc'),document.querySelector('.vid .cap'),vidBox,btns.children[0],btns.children[1]].map(function(el){
+        if(el.tagName==='H1'||el.classList.contains('desc')){var rg2=document.createRange();rg2.selectNodeContents(el);var q2=rg2.getBoundingClientRect();return{t:q2.top-fr.top,b:q2.bottom-fr.top,r:q2.right-fr.left};}
+        return rel(el);});
+      var nb=rel(nav);
+      var lws=[290,250,215,185],lo,hi;
+      for(var q=0;q<lws.length;q++){
+        stops.style.setProperty('--lw',lws[q]+'px');meas.style.setProperty('--lw',lws[q]+'px');
+        lo=-1e9;hi=W-padR-gap-sz/2;
+        [].forEach.call(meas.querySelectorAll('.tx'),function(t){
+          var k2=+t.dataset.k, tt=y[k2]-16-12, tb2=y[k2]-16+t.offsetHeight+12, tw2=t.offsetWidth;
+          if(S(k2)>0){var edge=0;leftObs.forEach(function(o){if(o.b>tt&&o.t<tb2)edge=Math.max(edge,o.r);});lo=Math.max(lo,edge+28+tw2+gap+sz/2);}
+          else{var re=W-padR;if(nb.b>tt&&nb.t<tb2)re=Math.min(re,nb.l-28);hi=Math.min(hi,re-tw2-gap-sz/2);}
+        });
+        if(lo<=hi)break;
+      }
+      // the river section sits 55px further right, so the middle of the page stays open
+      cx=lo<=hi?Math.max(lo,Math.min(hi,cx+55)):(lo+hi)/2;
+    }else stops.style.removeProperty('--lw');
+    var T=phone?{x:W/2,y:tb.b+6}:{x:cx+A*1.9,y:-40};
+    var rbx=phone?rel(riverbox):null;
+    var E=phone?{x:W/2,y:rbx.b}:{x:-60,y:Math.min(H-28,Math.max(y[N-1]+d*0.62,bb.b+40))};
+    function S(k){return k%2===0?-1:1;}
+    function f(n){return n.toFixed(1);}
+    // the river: an S-curve through each stop, bending to alternate sides between stops
+    var p='M'+f(T.x)+' '+f(T.y)+' C'+f(T.x)+' '+f(T.y+d*0.35)+' '+f(cx+A*0.65)+' '+f(y[0]-d*0.125)+' '+f(cx)+' '+f(y[0]);
+    for(var k=0;k<N-1;k++){var s=S(k);p+=' C'+f(cx+s*A*1.3)+' '+f(y[k]+d*0.25)+' '+f(cx+s*A*1.3)+' '+f(y[k+1]-d*0.25)+' '+f(cx)+' '+f(y[k+1]);}
+    var sl=S(N-1);
+    p+=phone?(' C'+f(cx+sl*A*0.65)+' '+f(y[N-1]+d*0.125)+' '+f(E.x)+' '+f(E.y-d*0.45)+' '+f(E.x)+' '+f(E.y))
+            :(' C'+f(cx+sl*A*1.3)+' '+f(y[N-1]+d*0.35)+' '+f(cx+sl*A*0.6)+' '+f(E.y)+' '+f(cx-A*1.5)+' '+f(E.y)+' L'+f(E.x)+' '+f(E.y));
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    path.setAttribute('d',p);path.style.strokeWidth=bw;
+    stops.style.height=H+'px';
+    // each stop: the doodle sits on the river at the stop, like a crossing.
+    // Its name and line sit right beside it, on the bank the river is not bending towards.
+    var half=[];
+    [].forEach.call(stops.children,function(el){
+      var k=+el.dataset.k, s=S(k), yy=y[k];
+      if(el.classList.contains('hit'))return;
+      if(el.classList.contains('dd')){
+        var box=el._missing?el.firstChild:el.querySelector('.art');
+        if(el._missing){box.style.width=sz+'px';box.style.height=sz+'px';}
+        else if(el._nw)fit(box,el._nw,el._nh,sz,sz);
+        var w=box.offsetWidth||sz,h=box.offsetHeight||sz;
+        half[k]=w/2+pad;
+        el.style.left=f(cx-w/2-pad)+'px';
+        el.style.top=f(yy-h/2-pad)+'px';
+        el.style.transformOrigin='50% 50%';
+      }else{
+        var hw=(half[k]||sz/2+pad)+gap;
+        el.classList.toggle('l',s>0);
+        var lx=s>0?cx-hw-el.offsetWidth:cx+hw, ly=yy-16;
+        el.style.left=f(lx)+'px';el.style.top=f(ly)+'px';
+        el.style.transformOrigin=f(cx-lx)+'px '+f(yy-ly)+'px';
+      }
+    });
+    // each hover area covers its doodle and text, with a little room around them
+    [].forEach.call(stops.querySelectorAll('.hit'),function(h){
+      var a=stops.querySelector('.dd[data-k="'+h.dataset.k+'"]'), b=stops.querySelector('.tx[data-k="'+h.dataset.k+'"]');
+      var l=Math.min(a.offsetLeft,b.offsetLeft)-10, t=Math.min(a.offsetTop,b.offsetTop)-10;
+      var r=Math.max(a.offsetLeft+a.offsetWidth,b.offsetLeft+b.offsetWidth)+10, bt=Math.max(a.offsetTop+a.offsetHeight,b.offsetTop+b.offsetHeight)+10;
+      h.style.left=l+'px';h.style.top=t+'px';h.style.width=(r-l)+'px';h.style.height=(bt-t)+'px';
+    });
+    // the animation box
+    if(video.videoWidth){var vw=vidBox.parentNode.clientWidth;fit(vidBox,video.videoWidth,video.videoHeight,vw,vw*1.2);}
+    placeInd(activeBtn());
+  }
+
+  // sliding underline under the tabs
+  var ind=document.createElement('span');ind.className='ind';nav.appendChild(ind);
+  function activeBtn(){return tabBtns.filter(function(b){return b.dataset.tab===cur;})[0];}
+  function placeInd(b){if(!b)return;ind.style.left=b.offsetLeft+'px';ind.style.top=(b.offsetTop+b.offsetHeight-1)+'px';ind.style.width=b.offsetWidth+'px';}
+  tabBtns.forEach(function(b){b.addEventListener('pointerenter',function(){placeInd(b);});});
+  nav.addEventListener('pointerleave',function(){placeInd(activeBtn());});
+
+  // on a tab switch, each stop (doodle and text together) drops into place, top to bottom, landing with a small settle
+  function drop(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+    [].forEach.call(stops.querySelectorAll('.dd,.tx'),function(el){
+      el.animate([{translate:'0 -90px',opacity:0},{translate:'0 6px',opacity:1,offset:.75},{translate:'0 0',opacity:1}],
+        {duration:520,delay:(+el.dataset.k)*120,easing:'cubic-bezier(.25,.6,.3,1)',fill:'backwards'});
+    });
+  }
+  function setTab(t,instant){
+    cur=t;
+    tabBtns.forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    placeInd(activeBtn());
+    if(instant){build();layout();return;}
+    stops.classList.add('swap');
+    setTimeout(function(){build();layout();stops.classList.remove('swap');drop();},250);
+  }
+  tabBtns.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.tab!==cur)setTab(b.dataset.tab);});});
+
+  video.addEventListener('loadedmetadata',layout);
+  // the clip itself ends on the box full of scribbles (trimmed before the "FIN." card), so the browser's own loop is enough
+
+  // hovering (or focusing) any part of a stop zooms the whole stop
+  function hot(k,on){[].forEach.call(stops.querySelectorAll('[data-k="'+k+'"]'),function(e){e.classList.toggle('hot',on);});}
+  stops.addEventListener('pointerover',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,true);});
+  stops.addEventListener('pointerout',function(e){var t=e.target.closest('[data-k]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hot(t.dataset.k,false);});
+  stops.addEventListener('focusin',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,true);});
+  stops.addEventListener('focusout',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,false);});
+  addEventListener('resize',layout);
+  setTab('all',true);
+  ind.style.transition='none';placeInd(activeBtn());void ind.offsetWidth;ind.style.transition='';
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 })();
 </script>
 <script is:inline src="/kritikal-cursor.js" defer></script>

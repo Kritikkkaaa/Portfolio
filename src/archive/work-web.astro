@@ -1,0 +1,427 @@
+---
+// ARCHIVED (8 Dec 2026): the word-web /work page, replaced by the river /work page (src/pages/work.astro).
+// Kept for later use in posts. It is not served; to view it again, move it back under src/pages (imports are written for that place).
+// It uses /fonts/MyHandwriting2.ttf (in public/fonts on the working copy).
+// /work: one fold, no title. Words sit at different sizes, with a tab bar (Product, Marketing, Content, ALL) at the top and the buttons at the bottom.
+// Each tab shows only its own words, centred as a group in the field between the tabs and the buttons. ALL is the default.
+// A word with a redirect is live: hover shows its description, click goes to its destination.
+// A word without a redirect (or disabled) is inert: faded, slightly smaller, still; no hover, no click, no pulse.
+// Move the cursor near a live word and it comes into focus (grows, goes fully opaque); the others shrink and fade.
+// A click on a live word closes its description and drops focus. Hover again to bring it back.
+// On a phone, the words are placed by mx/my; tapping a live word goes to its destination.
+// Bottom buttons (View resume, Read me on LinkedIn) appear while the pointer moves, and hide 3 seconds after it stops.
+// To change a word: edit WORDS below. x/y are the place on a laptop, mx/my on a phone, in percent of the field.
+// depth sets its rest size and strength: 0 is smallest and faintest, 1 is largest and strongest.
+import Analytics from '../components/Analytics.astro';
+
+const RESUME = { label: 'View resume →', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
+const LINKEDIN = { label: 'Read me on LinkedIn →', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
+
+const ALL_TABS = ['product', 'marketing', 'content', 'all'];
+// state: 'live' (has a redirect) or 'inert' (no redirect, or disabled for now).
+// at: optional laptop position per tab, [x, y] in percent; it overrides x and y in that tab.
+// what: the description shown on hover (empty = no hover). cta: optional button text in the hover card.
+const WORDS = [
+  { label: 'Copywriting', state: 'live', what: 'I love writing. Always have always will.', cta: '', href: '/playground', x: 20, y: 30, mx: 28, my: 28, depth: 0.8, at: { all: [12, 20], content: [12.5, 25] }, tabs: ['marketing', 'content', 'all'] },
+  { label: 'Storytelling', state: 'live', what: 'See how I take a random conversation or a moment into a day, into a story about feelings and a post!', cta: '', href: '/substack', x: 52, y: 24, mx: 72, my: 26, depth: 0.9, at: { content: [52.5, 17.5] }, tabs: ['content', 'all'] },
+  { label: 'Campaigns', state: 'live', what: 'Campaigns are a live activity, not a planned one. I will die on this hill.', cta: 'See campaign →', href: '/work/plane-one-campaign', x: 14, y: 56, mx: 26, my: 54, depth: 0.8, at: { all: [8, 58], marketing: [14, 72] }, tabs: ['marketing', 'all'] },
+  { label: 'Hands-on AI', state: 'live', what: 'Do not ask for the moon and go back disappointed. Have the patience to be-wildered.', cta: '', href: '/playground', x: 36, y: 44, mx: 28, my: 40, depth: 0.9, at: { product: [26, 30] }, tabs: ['product', 'all'] },
+  { label: 'Growing x', state: 'live', what: 'Every platform has a growth playbook, but every brand creates one.', cta: 'See mine →', href: '/work/grow-planes-twitter', x: 84, y: 58, mx: 50, my: 66, depth: 1.0, tabs: ['marketing'] },
+  { label: 'Talking to stories', state: 'live', what: 'Give me a chat, a voice note, a stray thought. I’ll hand you back a story.', cta: 'How I do it? →', href: 'https://x.com/planepowers/status/1791479812298817719', x: 46, y: 62, mx: 50, my: 56, depth: 0.9, at: { content: [38, 50] }, tabs: ['content'] },
+  { label: 'Creatives', state: 'live', what: 'As a Visual thinker, most of my ideas are just dreams.', cta: 'I swear! →', href: '/playground', x: 66, y: 58, mx: 72, my: 72, depth: 0.6, at: { content: [80, 46] }, tabs: ['content'] },
+  { label: 'Events', state: 'inert', what: 'A room full of people is my happy place. Making them feel amazing, is my talent.', cta: 'Don’t believe me? →', href: '', x: 82, y: 74, mx: 64, my: 74, depth: 0.7, at: { marketing: [66, 84] }, tabs: ['marketing'] },
+  { label: 'Proof of thinking', state: 'inert', what: 'Before the post, a plan. Before the plan, a question.', cta: 'See my thinking →', href: '', x: 80, y: 30, mx: 70, my: 38, depth: 0.8, tabs: [] },
+  { label: 'Data', state: 'inert', what: '', cta: '', href: '', x: 66, y: 44, mx: 62, my: 46, depth: 0.9, at: { all: [74, 58], marketing: [56, 30] }, tabs: ['product', 'marketing', 'all'] },
+  { label: 'User and research', state: 'inert', what: '', cta: '', href: '', x: 32, y: 74, mx: 30, my: 74, depth: 0.6, at: { all: [32, 88], marketing: [44, 56], content: [15, 80], product: [22, 84] }, tabs: ALL_TABS },
+  { label: 'Ownership', state: 'inert', what: '', cta: '', href: '', x: 52, y: 80, mx: 50, my: 84, depth: 0.5, at: { all: [62, 92], content: [72, 88], product: [62, 90] }, tabs: ['product', 'content', 'all'] }
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kritika · work</title>
+<meta name="description" content="Kritika's work: product marketing, writing, data, creatives, campaigns and events. Hover a word to see the case.">
+<link rel="stylesheet" href="/buttons.css">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/mark-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Marcellus&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<style is:inline>
+:root{--plum:#5a1626;--ivory:#f6f1e8;--ink:#3d2430;--word-red:#5a1626;--bg-top:#fcf9fa;--bg-bottom:#f3e8ee;--fs-hover:clamp(20px,2.6vw,42px);--fs-rest:calc(var(--fs-hover) - 5px);--gap:clamp(28px,5vh,56px)}
+@keyframes pulse{0%{scale:1}40%{scale:1.25}100%{scale:1}}
+@font-face{font-family:'My Handwriting 2';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
+html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;overflow:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
+.fold{position:fixed;inset:0;overflow:hidden}
+.web{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* threads are barely there at rest; the threads of the word in focus come up */
+.web path{fill:none;stroke:rgba(90,22,38,.06);stroke-width:1;transition:stroke .4s ease}
+.web path.hot{stroke:rgba(90,22,38,.2)}
+
+/* Back to the home page: same place and style as the Back link on the other pages (contact, playground) */
+.back{position:absolute;left:30px;top:26px;z-index:7;padding:6px 0;font-family:'EB Garamond',serif;font-size:19px;color:#6E1E2B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* the stage stacks tabs, field and buttons with the same gap between each. The field holds the words. */
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:calc(clamp(96px,14vh,120px) - 4px) 24px clamp(20px,4vh,40px);gap:var(--gap)}
+.field{position:relative;flex:1 1 auto;align-self:stretch;min-height:0}
+
+/* tab bar (placeholder: plain underlined text; to be replaced by the designed tabs) */
+.tabs{flex:none;position:relative;z-index:6;display:flex;gap:26px;white-space:nowrap}
+.tabs button{all:unset;cursor:pointer;font-family:'Courier Prime',ui-monospace,monospace;font-size:18px;color:var(--word-red);opacity:.7;padding-bottom:8px;transition:opacity .3s ease}
+.tabs button:hover{opacity:1}
+.tabs button.on{opacity:1}
+/* one underline that slides to the hovered tab, and back to the active tab when the pointer leaves */
+.tabs .ind{position:absolute;bottom:0;left:0;height:1px;background:var(--word-red);pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+
+/* the words: each has a rest size (from depth). Only live words respond to the cursor and pulse. */
+.w{position:absolute;left:calc(var(--x,50%) + var(--dx,0px));top:calc(var(--y,50%) + var(--dy,0px));transform:translate(-50%,-50%);z-index:2}
+.w.off{display:none}
+.w.inert{pointer-events:none}
+.wd{all:unset;cursor:pointer;display:inline-block;font-family:'My Handwriting 2',Cinzel,serif;font-weight:400;text-transform:none;letter-spacing:.02em;line-height:1.1;white-space:nowrap;font-size:var(--fs-rest);color:var(--word-red);transform:scale(var(--s,1));opacity:var(--o,.8);transition:letter-spacing .4s ease,font-size .3s ease,transform 450ms cubic-bezier(.34,1.56,.64,1),opacity 400ms ease;padding:6px 4px}
+.w.inert .wd{cursor:default}
+.wd.pulse{animation:pulse 900ms ease-in-out}
+.w.live:hover .wd{letter-spacing:.04em;font-size:var(--fs-hover)}
+.w.live:hover{z-index:10}
+/* after a click: no hover growth, no description, until the pointer leaves and comes back */
+.w.live.dismissed .wd,.w.live.dismissed:hover .wd{letter-spacing:.02em;font-size:var(--fs-rest)}
+.w.live.dismissed,.w.live.dismissed:hover{z-index:2}
+
+/* the hover card: unfolds downward from the word */
+.tip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:min(320px,80vw);box-sizing:border-box;padding:18px 20px 18px;background:var(--plum);color:var(--ivory);box-shadow:0 18px 40px rgba(30,6,12,.28);clip-path:inset(0 0 100% 0);opacity:0;transition:clip-path .55s cubic-bezier(.2,.7,.2,1),opacity .35s ease;pointer-events:none;text-align:left}
+.w.live:hover .tip{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
+.w.live.dismissed .tip,.w.live.dismissed:hover .tip{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+.w.nohover .tip{display:none}
+.tip p{margin:0;font-size:14px;line-height:1.45}
+.tip .what{font-size:17px;color:#fffaf0}
+/* CTA: underlined, right-aligned, 2px below the description, same font and size as the description */
+.tip .cta{display:block;margin-top:2px;text-align:right;font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;color:#fffaf0;text-decoration:underline;text-underline-offset:3px;transition:opacity .25s ease}
+.tip .cta:hover,.tip .cta:focus-visible{opacity:.8}
+
+/* bottom buttons: resume (left), LinkedIn (right); they show only while the pointer moves */
+.links{flex:none;position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.links .ask{margin:0;font-family:'Courier Prime',ui-monospace,monospace;font-size:17px;color:var(--word-red)}
+.links .btns{display:flex;gap:16px}
+.links.show{opacity:1;pointer-events:auto}
+.links .kbtn{min-height:48px;padding:12px 28px}
+.links .kbtn-soft{background:#ffffff}
+.links .kbtn-soft:hover,.links .kbtn-soft:focus-visible{background:#f7eef2}
+
+@media (max-width: 767px){
+  /* phone: its own places for the words, smaller type, long labels wrap, tips stay on screen */
+  :root{--fs-hover:16px;--fs-rest:16px;--gap:28px}
+  /* phone: tabs, words and buttons sit together in the middle of the screen; the word area is sized to the words by the script */
+  .stage{padding:64px 16px 24px;justify-content:center}
+  .field{flex:0 0 auto}
+  .w{left:calc(var(--mx,50%) + var(--dx,0px));top:calc(var(--py,var(--my,50%)) + var(--dy,0px))}
+  .wd{white-space:normal;width:max-content;max-width:58vw;text-align:center;line-height:1.2}
+  .w[data-side="l"] .tip{left:0;transform:none}
+  .w[data-side="r"] .tip{left:auto;right:0;transform:none}
+  .tip{width:min(300px,86vw)}
+  .tabs{gap:18px}
+  .back{left:16px;top:14px}
+  /* on a phone the line and buttons are always visible (there is no pointer to move) */
+  .links{gap:10px;opacity:1;pointer-events:auto}
+  .links .btns{flex-direction:column;align-items:center;gap:10px}
+  .links .kbtn{padding:10px 18px;font-size:16px;min-height:44px;width:min(240px,80vw)}
+}
+@media (prefers-reduced-motion: reduce){
+  .wd,.tip{transition:none !important}
+}
+</style>
+<Analytics />
+</head>
+<body>
+<main class="fold" aria-label="Work">
+  <svg class="web" id="web" aria-hidden="true"></svg>
+  <a class="back" href="/home">Back</a>
+
+  <div class="stage">
+    <!-- PLACEHOLDER tab bar: plain underlined text. Replace with the designed tabs when the design arrives. -->
+    <nav class="tabs" aria-label="Filter words">
+      <button type="button" data-tab="product">Product</button>
+      <button type="button" data-tab="marketing">Marketing</button>
+      <button type="button" data-tab="content">Content</button>
+      <button type="button" data-tab="all" class="on">ALL</button>
+    </nav>
+
+    <div class="field">
+      {WORDS.map((w, i) => (
+        <div class={`w ${w.state}${w.what ? '' : ' nohover'}`} data-i={i} data-depth={w.depth} data-x={w.x} data-y={w.y} data-mx={w.mx} data-my={w.my} data-tabs={w.tabs.join(' ')} data-at={JSON.stringify(w.at || {})} data-side={w.mx < 40 ? 'l' : w.mx > 60 ? 'r' : 'c'} style={`--x:${w.x}%;--y:${w.y}%;--mx:${w.mx}%;--my:${w.my}%;--s:${(0.7 + w.depth * 0.6).toFixed(2)};--o:${(0.5 + w.depth * 0.35).toFixed(2)}`}>
+          {w.state === 'live'
+            ? <a class="wd" href={w.href} aria-describedby={w.what ? `tip-${i}` : undefined}>{w.label}</a>
+            : <span class="wd" aria-disabled="true">{w.label}</span>}
+          {w.what && (
+            <div class="tip" id={`tip-${i}`} role="tooltip">
+              <p class="what">{w.what}</p>
+              {w.cta && <a class="cta" href={w.href}>{w.cta}</a>}
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="links">
+      <p class="ask">Are you looking for a marketer?</p>
+      <div class="btns">
+        <a class="kbtn kbtn-soft" href={RESUME.href} target="_blank" rel="noopener">{RESUME.label}</a>
+        <a class="kbtn kbtn-primary" href={LINKEDIN.href} target="_blank" rel="noopener">{LINKEDIN.label}</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script is:inline>
+(function(){
+  var svg=document.getElementById('web');
+  var field=document.querySelector('.field');
+  var fold=document.querySelector('.fold');
+  var words=[].slice.call(document.querySelectorAll('.w'));
+  var tabBtns=[].slice.call(document.querySelectorAll('.tabs [data-tab]'));
+  var NS='http://www.w3.org/2000/svg';
+  var RADIUS=260, pointer=null, pending=false, base=[], rest=[];
+  var PULSE_IDLE=30000, PULSE_EVERY=10000, MAX_OPENS=3, OPEN_KEY='workPageOpens';
+  var lastAct=Date.now(), overWord=false, cycling=false, timers=[];
+  var links=document.querySelector('.links'), hideT=null, overLinks=false;
+  var curTab='all';
+  var lines=[], offs=[], pushT=[], pushC=[], reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isOff(w){return w.classList.contains('off');}
+  function isLive(w){return w.classList.contains('live');}
+  function visibleLive(){return words.filter(function(w){return !isOff(w)&&isLive(w);});}
+
+  // Rest: every word holds its own size (from depth). Inert words are a little smaller and faded.
+  // The visible group of words is centred in the field, so each tab is centred and keeps the same scatter.
+  // Lines join the words in the current tab. Focus: a live word near the cursor grows to full strength.
+  function measure(){
+    var phone=innerWidth<768, NH=420;
+    rest=words.map(function(w){
+      var d=parseFloat(w.dataset.depth)||1;
+      var s=0.7+0.6*d, o=0.5+0.35*d;
+      if(!isLive(w)){s*=0.85;o=0.35;}
+      return{s:s,o:o};
+    });
+    words.forEach(function(w){w.style.setProperty('--dx','0px');w.style.setProperty('--dy','0px');});
+    // laptop: the word area fills the space between tabs and buttons.
+    // phone: the word area is exactly as tall as the words, so tabs, words and buttons sit together in the middle.
+    if(!phone)field.style.height='';
+    var fw=field.getBoundingClientRect().width;
+    var fhN=phone?NH:field.getBoundingClientRect().height;
+    // laptop: a word may have its own position in a tab (at); otherwise it uses x and y.
+    var pos=words.map(function(w){
+      var px=parseFloat(phone?w.dataset.mx:w.dataset.x), py=parseFloat(phone?w.dataset.my:w.dataset.y);
+      if(!phone){
+        var at=JSON.parse(w.dataset.at||'{}')[curTab];
+        if(at){px=at[0];py=at[1];}
+        w.style.setProperty('--x',px.toFixed(1)+'%');w.style.setProperty('--y',py.toFixed(1)+'%');
+      }
+      var y=fhN*py/100;
+      if(phone)w.style.setProperty('--py',y.toFixed(1)+'px');
+      return{x:fw*px/100,y:y};
+    });
+    // open the spacing: each word moves 3px away from the cluster's centre
+    var cx=0,cy=0;pos.forEach(function(b){cx+=b.x;cy+=b.y;});cx/=pos.length;cy/=pos.length;
+    pos=pos.map(function(b){var vx=b.x-cx,vy=b.y-cy,d=Math.hypot(vx,vy)||1;return{x:b.x+vx/d*3,y:b.y+vy/d*3};});
+    // bounds of the visible group, at each word's rest size
+    var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity,any=false;
+    words.forEach(function(w,i){
+      if(isOff(w))return;
+      any=true;
+      var hw=w.offsetWidth*rest[i].s/2,hh=w.offsetHeight*rest[i].s/2;
+      minX=Math.min(minX,pos[i].x-hw);maxX=Math.max(maxX,pos[i].x+hw);
+      minY=Math.min(minY,pos[i].y-hh);maxY=Math.max(maxY,pos[i].y+hh);
+    });
+    if(phone&&any)field.style.height=Math.ceil(maxY-minY)+'px';
+    // centre the visible group in the field
+    var fr=fold.getBoundingClientRect(), f=field.getBoundingClientRect();
+    var ox=f.left-fr.left, oy=f.top-fr.top, fh=f.height;
+    var dx=0,dy=0;
+    if(any){dx=fw/2-(minX+maxX)/2;dy=fh/2-(minY+maxY)/2;}
+    base=words.map(function(w,i){
+      w.style.setProperty('--dx',dx.toFixed(1)+'px');
+      w.style.setProperty('--dy',dy.toFixed(1)+'px');
+      return{x:ox+pos[i].x+dx,y:oy+pos[i].y+dy};
+    });
+    svg.setAttribute('viewBox','0 0 '+innerWidth+' '+innerHeight);
+    svg.setAttribute('width',innerWidth);svg.setAttribute('height',innerHeight);
+    drawLines();
+    update();
+  }
+
+  // each visible word joins its two nearest visible neighbours.
+  // If that leaves separate groups, the shortest threads between groups join them, so the web is always one piece.
+  function drawLines(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    lines=[];
+    var vis=[];words.forEach(function(w,i){if(!isOff(w))vis.push(i);});
+    var seen={},root={};
+    vis.forEach(function(i){root[i]=i;});
+    function find(i){while(root[i]!==i){root[i]=root[root[i]];i=root[i];}return i;}
+    function dist(i,j){return Math.hypot(base[i].x-base[j].x,base[i].y-base[j].y);}
+    function join(a,b){
+      if(a>b){var t=a;a=b;b=t;}
+      var k=a+'-'+b;
+      if(seen[k])return;seen[k]=1;
+      root[find(a)]=find(b);
+      var l=document.createElementNS(NS,'path');
+      svg.appendChild(l);
+      lines.push({el:l,a:a,b:b});
+    }
+    vis.forEach(function(i){
+      vis.filter(function(j){return j!==i;})
+        .sort(function(a,b){return dist(i,a)-dist(i,b);})
+        .slice(0,2)
+        .forEach(function(j){join(i,j);});
+    });
+    for(;;){
+      var best=null;
+      vis.forEach(function(i){vis.forEach(function(j){
+        if(i<j&&find(i)!==find(j)){var d=dist(i,j);if(!best||d<best.d)best={a:i,b:j,d:d};}
+      });});
+      if(!best)break;
+      join(best.a,best.b);
+    }
+  }
+
+  function update(){
+    pending=false;
+    var GROW=innerWidth<768?1.2:1.4, PUSH=10;
+    // the nearest live word (not clicked) is the one in focus: it grows and turns fully opaque.
+    var near=-1,nd=Infinity;
+    if(pointer){
+      words.forEach(function(w,i){
+        if(isOff(w)||!isLive(w)||w.classList.contains('dismissed'))return;
+        var dd=Math.hypot(base[i].x-pointer.x,base[i].y-pointer.y);
+        if(dd<nd){nd=dd;near=i;}
+      });
+      if(nd>RADIUS)near=-1;
+    }
+    lines.forEach(function(l){l.el.classList.toggle('hot',near!==-1&&(l.a===near||l.b===near));});
+    words.forEach(function(w,i){
+      pushT[i]={x:0,y:0};
+      if(isOff(w))return;
+      var r=rest[i],s=r.s,o=r.o;
+      if(pointer&&isLive(w)&&!w.classList.contains('dismissed')){
+        var dist=Math.hypot(base[i].x-pointer.x,base[i].y-pointer.y);
+        if(i===near){
+          var t=Math.max(0,1-dist/RADIUS),f=t*t;
+          s=r.s*(0.88+(GROW-0.88)*f);
+          o=0.4+0.6*f;
+        } else if(dist<RADIUS){
+          // the other live words move slightly away from the cursor; their size and opacity stay at rest
+          var k=1-dist/RADIUS,d=dist||1;
+          pushT[i]={x:(base[i].x-pointer.x)/d*PUSH*k,y:(base[i].y-pointer.y)/d*PUSH*k};
+        }
+      }
+      w.style.setProperty('--s',s.toFixed(3));
+      w.style.setProperty('--o',o.toFixed(3));
+    });
+  }
+  function ask(){if(!pending){pending=true;requestAnimationFrame(update);}}
+
+  addEventListener('pointermove',function(e){pointer={x:e.clientX,y:e.clientY};ask();});
+  document.addEventListener('pointerout',function(e){if(!e.relatedTarget){pointer=null;ask();}});
+  addEventListener('resize',function(){setTab(curTab);});
+
+  // the sliding underline: it sits under the active tab, and slides to the tab under the pointer
+  var nav=document.querySelector('.tabs'), ind=document.createElement('span');
+  ind.className='ind';nav.appendChild(ind);
+  function activeBtn(){return tabBtns.filter(function(b){return b.classList.contains('on');})[0];}
+  function placeInd(b){if(!b)return;ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';}
+  tabBtns.forEach(function(b){b.addEventListener('pointerenter',function(){placeInd(b);});});
+  nav.addEventListener('pointerleave',function(){placeInd(activeBtn());});
+
+  // tabs: show only the words listed for the chosen tab. ALL is the default.
+  function setTab(t){
+    curTab=t;
+    // on a phone, inert words are hidden (they can't be tapped, so they would only confuse)
+    var phone=innerWidth<768;
+    words.forEach(function(w){w.classList.toggle('off',w.dataset.tabs.split(' ').indexOf(t)===-1||(phone&&!isLive(w)));});
+    tabBtns.forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+    stopCycle();
+    measure();
+    placeInd(activeBtn());
+  }
+  tabBtns.forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab);});});
+  setTab('all');
+  // place the underline without sliding in from the left edge on load
+  ind.style.transition='none';placeInd(activeBtn());void ind.offsetWidth;ind.style.transition='';
+
+  // Drift: live words hold a slow, gentle drift of about 3px at rest (as in the first build).
+  // Inert words stay still. The lines follow the words they join. Reduced motion turns the drift off.
+  function drift(now){
+    var t=now/1000;
+    words.forEach(function(w,i){
+      var bx=0,by=0;
+      // floats 2px left and right, slowly (about one swing every 12 seconds); no vertical movement
+      if(!reduce&&isLive(w)){bx=Math.sin(t*.5+i*1.7)*2;}
+      // the push away from the cursor eases in and out
+      var c=pushC[i]||{x:0,y:0},g=pushT[i]||{x:0,y:0};
+      c={x:c.x+(g.x-c.x)*.12,y:c.y+(g.y-c.y)*.12};pushC[i]=c;
+      var ox=bx+c.x,oy=by+c.y;
+      offs[i]={x:ox,y:oy};
+      w.style.translate=ox.toFixed(2)+'px '+oy.toFixed(2)+'px';
+    });
+    // each thread is a loose curve: it sags a little below the straight line between its two words
+    lines.forEach(function(l){
+      var x1=base[l.a].x+offs[l.a].x,y1=base[l.a].y+offs[l.a].y,x2=base[l.b].x+offs[l.b].x,y2=base[l.b].y+offs[l.b].y;
+      var len=Math.hypot(x2-x1,y2-y1),sag=Math.min(len*.08,14);
+      l.el.setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' Q'+((x1+x2)/2).toFixed(1)+' '+((y1+y2)/2+sag).toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1));
+    });
+    requestAnimationFrame(drift);
+  }
+  requestAnimationFrame(drift);
+
+  // the resume and LinkedIn buttons show while the pointer moves or the screen is touched,
+  // and hide 3 seconds after it stops. If the pointer rests on them, they stay.
+  function setShow(on){links.classList.toggle('show',on);}
+  function armHide(){clearTimeout(hideT);hideT=setTimeout(function(){if(!overLinks)setShow(false);},3000);}
+  function moved(){setShow(true);armHide();}
+  ['pointermove','pointerdown','touchstart'].forEach(function(t){addEventListener(t,moved,{passive:true});});
+  links.addEventListener('pointerenter',function(){overLinks=true;clearTimeout(hideT);setShow(true);});
+  links.addEventListener('pointerleave',function(){overLinks=false;armHide();});
+
+  // Invitation: after 30 seconds with no activity (no movement, tap, key press or scroll, and no live word under the cursor),
+  // the live words pulse, and keep pulsing every 10 seconds. They take turns across the 10 seconds.
+  // Inert words never pulse. Any activity stops the pulse. It stops for good after 3 page opens this session.
+  function opens(){try{return parseInt(sessionStorage.getItem(OPEN_KEY),10)||0;}catch(e){return 0;}}
+  function countOpen(){try{sessionStorage.setItem(OPEN_KEY,String(opens()+1));}catch(e){}}
+  function pulse(w){var b=w.querySelector('.wd');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');}
+  function stopCycle(){cycling=false;timers.forEach(clearTimeout);timers=[];}
+  function runCycle(){
+    if(!cycling||opens()>=MAX_OPENS){stopCycle();return;}
+    timers=[];
+    var list=visibleLive();
+    list.forEach(function(w,k){timers.push(setTimeout(function(){pulse(w);},k*PULSE_EVERY/list.length));});
+    timers.push(setTimeout(runCycle,PULSE_EVERY));
+  }
+  function bump(){lastAct=Date.now();if(cycling)stopCycle();}
+  setInterval(function(){
+    if(overWord){if(cycling)stopCycle();return;}
+    if(!cycling&&opens()<MAX_OPENS&&Date.now()-lastAct>=PULSE_IDLE){cycling=true;runCycle();}
+  },1000);
+  ['pointermove','pointerdown','keydown','touchstart','scroll'].forEach(function(t){addEventListener(t,bump,{passive:true});});
+  words.forEach(function(w){
+    if(!isLive(w))return;
+    w.addEventListener('pointerenter',function(){overWord=true;bump();});
+    w.addEventListener('pointerleave',function(){overWord=false;w.classList.remove('dismissed');bump();ask();});
+  });
+
+  // a click on a live word closes its description and takes it out of focus, until the pointer leaves and comes back.
+  // every click on a link on this page counts as one page opened (live words, CTAs, resume, LinkedIn).
+  // Tab clicks do not count.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a');
+    if(!a)return;
+    countOpen();
+    var w=a.closest('.w');
+    if(w&&isLive(w)){w.classList.add('dismissed');if(a.blur)a.blur();ask();}
+  });
+})();
+</script>
+<script is:inline src="/kritikal-cursor.js" defer></script>
+</body>
+</html>
