@@ -5,10 +5,10 @@ const IMG = '/work/plane-one-campaign/img/';
 
 const c: CaseStudy = {
   slug: 'plane-one-campaign',
-  title: 'A solo launch for Plane One: 27 subscribers against a goal of 50',
+  title: 'How I got 27/50 subscribers on a paid plan',
   cover: {
     art: IMG + 'cover-rocket.jpg',
-    did: 'Ran a solo launch campaign for Plane One on X. Goal: 50 paid subscribers in a month.',
+    did: 'Ran a month-long solo pricing campaign for Plane',
     thinking: '“Self-hosters hate setup more than they love features. So I talked about the 3-min setup.”',
     number: '27',
     numberLabel: 'users subscribed to One. Aim was 50.',

@@ -37,6 +37,8 @@
 .sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
 .sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
 .sb p+p{margin-top:.6em}
+.sb ul{margin:0;padding-left:1.1em}
+.sb li+li{margin-top:.45em}
 .sb.wide{background:#EFC4A2;display:flex;flex-direction:column;justify-content:flex-start}
 .sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
 .cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
@@ -63,8 +65,17 @@
 /* each proof card shows the post itself, from its top */
 .ev .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
 .ev .m:hover,.ev .m:focus-visible{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pc);color:var(--pm);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pm);color:var(--pc);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .ev .m:hover .cp,.ev .m:focus-visible .cp{opacity:1;transform:none}
+/* penned notes, in Kritika's handwriting. Each card sits in a .pw with its note under it; on screens with a mouse
+   that note is hidden and the hovered card's note is written in the space top right, beside the title */
+@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
+.ev .pw{flex:none;width:var(--cw);height:100%;max-height:700px;display:flex;flex-direction:column;scroll-snap-align:center}
+.ev .pw .m{width:100%;flex:1 1 auto;min-height:0;max-height:none}
+.pnote{display:none;margin:12px 4px 0;font-family:'Kritika Hand',Marcellus,cursive;font-size:22px;line-height:1.3;color:var(--pc)}
+.pn{position:absolute;right:clamp(24px,4vw,64px);top:clamp(28px,5vh,56px);width:min(30vw,440px);margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:clamp(20px,3vh,30px);line-height:1.3;color:var(--pc);opacity:0;transform:translateY(6px) rotate(-1.5deg);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.pn.show{opacity:1;transform:rotate(-1.5deg)}
+@media (hover:none),(max-width:767px){.pn{display:none}.pnote{display:block}}
 @media (hover:none){.ev .m .cp{opacity:1;transform:none}}
 
 /* Takeaways */
@@ -108,7 +119,8 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
   .dwell{display:none}
   #proof{height:auto}
   .ev{flex:none}
-  .ev .m{height:clamp(300px,60vh,520px)}
+  .ev .pw{height:auto;max-height:none}
+  .ev .pw .m{flex:none;height:clamp(300px,60vh,520px)}
 }
 </style>
 
@@ -116,10 +128,10 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <a class="kback" href="/work">← <u>All work</u></a>
 <h2 class="ktl">Story</h2>
 <div class="in"><div class="sg">
-<div class="sb"><h3>The situation</h3><p>Plane has a free Community edition. It runs on the web or can be self-hosted. The Plane One plan asked users to pay a one-time fee.</p></div>
+<div class="sb"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li><li>It runs on the web or can be self-hosted.</li><li>Plane One asked users for a one-time fee.</li></ul></div>
 <div class="sb"><h3>What I figured out</h3><p>I knew the open-source community is opinionated. I also knew I needed clicks, not views. A fixed content calendar can fail.</p></div>
-<div class="sb wide"><h3>What I did</h3><p>I planned for one week, not the whole month. I wanted people to tell me what was working before I locked a calendar.</p><p>I asked self-hosted Plane users what they hate the most, and built the content around it.</p><p>I kept distribution simple. One blog for senior folks. One feature demo. A content calendar on X.</p><p>The launch started a month early. The build-up was for the launch.</p></div>
-<div class="sb wide"><h3>What I improvised</h3><p>After week 1, people were viewing but not clicking. After digging a little more, I attributed it to people not understanding the plan. I needed a strong sentiment, a belief. So I came up with a letter from the founders to the community: Why Plane One.</p></div>
+<div class="sb wide"><h3>What I did</h3><ul><li>Planned for one week, to learn and improvise the content calendar.</li><li>Asked current self-hosted users what they hate the most.</li><li>Kept distribution simple: a blog for senior folks, a feature demo, a calendar on X.</li><li>Started a month before launch day and built up to it with the blog and demos.</li></ul></div>
+<div class="sb wide"><h3>What I improvised</h3><ul><li>In week 1, views were steady but clicks were irregular.</li><li>I attributed it to people not understanding the plan.</li><li>I needed belief, so I came up with a founders' letter to the community: Why Plane One.</li></ul></div>
 <div class="cal">
 <div class="cw"><h3>What happened</h3><p>Week 2 doubled week 1.</p></div>
 <div class="st"><div class="num">9</div><div class="lb">conversions in week 1</div></div>
@@ -134,14 +146,15 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <section class="k" id="proof" style="--i:2" aria-label="Proof">
 <a class="kback" href="/work">← <u>All work</u></a>
 <h2 class="ktl">Proof</h2>
+<p class="pn" id="pn" aria-hidden="true"></p>
 <div class="ev" role="list">
-<!-- the six proof cards, in order: each shows its post and opens it. Penned notes come later -->
-<a class="m" role="listitem" href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-blog.jpg" alt="The blog: the post" loading="lazy"><span class="cp">The blog</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-blog-x.jpg" alt="Blog on X: the post" loading="lazy"><span class="cp">Blog on X</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><img src="/work/plane-one-campaign/img/proof-first-demo.jpg" alt="First demo: the post" loading="lazy"><span class="cp">First demo</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-feature-demo.jpg" alt="Feature demo: the post" loading="lazy"><span class="cp">Feature demo</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" alt="Founders' letter: the post" loading="lazy"><span class="cp">Founders' letter</span></a>
-<a class="m" role="listitem" href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-updates.jpg" alt="Self-hosted updates: the post" loading="lazy"><span class="cp">Self-hosted updates</span></a>
+<!-- the six proof cards, in order: each shows its post and opens it. Its penned note shows top right on hover (under the card on phones) -->
+<div class="pw" role="listitem"><a class="m" data-note="Helped me break into places like Hacker News and reach actual decision makers in our ICP." href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-blog.jpg" alt="The blog: the post" loading="lazy"><span class="cp">The blog</span></a><p class="pnote">Helped me break into places like Hacker News and reach actual decision makers in our ICP.</p></div>
+<div class="pw" role="listitem"><a class="m" data-note="Attracted a similar audience from X to the blog." href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-blog-x.jpg" alt="Blog on X: the post" loading="lazy"><span class="cp">Blog on X</span></a><p class="pnote">Attracted a similar audience from X to the blog.</p></div>
+<div class="pw" role="listitem"><a class="m" data-note="A picture-only post. It failed far worse than I expected." href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><img src="/work/plane-one-campaign/img/proof-first-demo.jpg" alt="First demo: the post" loading="lazy"><span class="cp">First demo</span></a><p class="pnote">A picture-only post. It failed far worse than I expected.</p></div>
+<div class="pw" role="listitem"><a class="m" data-note="A picture-only feature post." href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-feature-demo.jpg" alt="Feature demo: the post" loading="lazy"><span class="cp">Feature demo</span></a><p class="pnote">A picture-only feature post.</p></div>
+<div class="pw" role="listitem"><a class="m" data-note="Helped people understand Plane One without pushing an agenda." href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" alt="Founders' letter: the post" loading="lazy"><span class="cp">Founders' letter</span></a><p class="pnote">Helped people understand Plane One without pushing an agenda.</p></div>
+<div class="pw" role="listitem"><a class="m" data-note="Kept self-hosters coming back with updates made for them." href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-updates.jpg" alt="Self-hosted updates: the post" loading="lazy"><span class="cp">Self-hosted updates</span></a><p class="pnote">Kept self-hosters coming back with updates made for them.</p></div>
 </div>
 <p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof &nbsp;&bull;&nbsp; Scroll down to read my takeaways</p>
 </section>
@@ -157,8 +170,8 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <span class="s" tabindex="0">03 when you're unsure, plan and improvise. don't plan and fail.</span>
 </p></div>
 <div class="half"><div class="g">my failures</div><p class="wall">
-<span class="s" tabindex="0">04 i never tracked how many came through X. no separate UTMs, so i couldn't tell which post helped. i had to count manually after people had upgraded from onboarding.</span>
-<span class="s" tabindex="0">05 i let pictures carry a story. but nothing beats story telling when it's told by a human.</span>
+<span class="s" tabindex="0">04 i didn't use separate UTMs, so i couldn't tell which post worked. i counted conversions by hand after people upgraded.</span>
+<span class="s" tabindex="0">05 i leaned on picture-only posts, and the first one failed badly. a story lands better when a human tells it.</span>
 </p></div>
 </div>
 <button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
@@ -168,6 +181,11 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <script is:inline>
 (function(){
 var cards=[].slice.call(document.querySelectorAll('.k'));
+// Proof: the hovered (or focused) card's penned note is written top right
+(function(){var pn=document.getElementById('pn');if(!pn)return;
+[].forEach.call(document.querySelectorAll('.ev .m[data-note]'),function(m){
+function on(){pn.textContent=m.dataset.note;pn.classList.add('show');}function off(){pn.classList.remove('show');}
+m.addEventListener('mouseenter',on);m.addEventListener('focus',on);m.addEventListener('mouseleave',off);m.addEventListener('blur',off);});})();
 // the viewfinder cursor steps aside over the cards; the normal arrow takes over
 (function(){var px=-1,py=-1;function set(el){document.documentElement.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
 addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
