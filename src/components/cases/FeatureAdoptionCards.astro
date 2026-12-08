@@ -62,7 +62,7 @@ const THINK = [
 #story{--sg:#F3E8DC;--sd:#4A1E24;--sm:#C9845F;background:var(--sg);color:var(--sd);z-index:1}
 .sg{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,20px) clamp(28px,3.4vw,48px)}
 /* curvy lines that lead the eye from card to card. They sit behind the cards, so only the stretch in each gap shows */
-.sg .trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:var(--sd);stroke-width:1.6;stroke-linecap:round}
+.sg .trail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#8F8986;stroke-width:1.8;stroke-linecap:round}
 .sg>.sb,.sg>.cal{position:relative;z-index:1}
 /* with a mouse, the Context cards can be picked up and moved a little; the line stays tied to them */
 @media (hover:hover) and (min-width:768px){
@@ -194,8 +194,8 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <h2 class="ktl">Context</h2>
 <div class="in"><div class="sg">
 <svg class="trail" aria-hidden="true"><path></path></svg>
-<div class="sb"><h3>Problem</h3><ul><li>Only 410 of 1,100 daily users checked the Daily Round-up. Push notifications had flatlined.</li><li>Product built the flow and engineering shipped it, but CS was still explaining it by hand.</li><li>Owners found its 20 cards contradictory, full of jargon and a dead end.</li></ul></div>
-<div class="sb"><h3>Audience</h3><ul><li>Restaurant owners who work from their phones.</li><li>Not technical, and always on WhatsApp.</li><li>Only three short windows of attention a day.</li><li>They worry about new customers and never think about repeat ones.</li></ul></div>
+<div class="sb"><h3>Problem</h3><ul><li>Only 410 of 1,100 daily users checked the Daily Round-up.</li><li>Owners found its 20 cards contradictory, full of jargon and a dead end.</li></ul></div>
+<div class="sb"><h3>Audience</h3><ul><li>Restaurant owners who work from their phones.</li><li>Not technical, and always on WhatsApp.</li><li>Only three short windows of attention a day.</li></ul></div>
 <div class="sb wide"><h3>Findings</h3><ul><li>20 cards, when an owner had 2 minutes.</li><li>“Look at you go! 43% ahead” on Card 2. “Your Thursday was like the usual” on Card 5.</li><li>It said “AOV” and “growth driver”. Owners think in guest spend and repeat customers.</li></ul></div>
 <div class="sb wide"><h3>My plan</h3><ul><li>Cut 20 cards to 3.</li><li>Send them at 8:15 AM and 3:15 PM.</li><li>Give each day one theme. Sunday, say, nudges owners to check on their outlet.</li><li>End with a clear next step.</li></ul></div>
 <div class="cal">
@@ -305,11 +305,11 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 var g=document.querySelector('#story .sg'),line=g.querySelector('.trail path'),c=[].slice.call(g.querySelectorAll('.sb,.cal'));
 var moved=c.map(function(){return {x:0,y:0};}),REACH=60,anim=[]; // how far from its place a card may come to rest, in px
 function box(e,i){var l=e.offsetLeft+moved[i].x,t=e.offsetTop+moved[i].y,w=e.offsetWidth,h=e.offsetHeight;return {l:l,t:t,r:l+w,b:t+h,w:w,h:h};}
-// across a column gap, from one card into its neighbour
-function across(a,b){var x1=a.r-12,y1=a.t+a.h*.57-14,x2=b.l+12,y2=b.t+b.h*.57+14,m=(x1+x2)/2;return 'M'+x1+' '+y1+'C'+m+' '+(y1-12)+' '+m+' '+(y2+12)+' '+x2+' '+y2;}
-// down through a row gap, from the foot of one card into the head of the next
-function down(x1,y1,x2,y2){var m=(y1+y2)/2,gap=(y2-y1)*.9,dx=x2-x1,x=function(k){return x1+dx*k;};
-return 'M'+x1+' '+(y1-14)+'C'+x1+' '+m+' '+x1+' '+m+' '+x(.08)+' '+m+'C'+x(.36)+' '+(m+gap)+' '+x(.64)+' '+(m-gap)+' '+x(.92)+' '+m+'C'+x2+' '+m+' '+x2+' '+m+' '+x2+' '+(y2+14);}
+// across a column gap, from one card into its neighbour: one even S
+function across(a,b){var x1=a.r-12,y1=a.t+a.h*.57-14,x2=b.l+12,y2=b.t+b.h*.57+14,m=(x1+x2)/2;return 'M'+x1+' '+y1+'C'+m+' '+y1+' '+m+' '+y2+' '+x2+' '+y2;}
+// down through a row gap, from the foot of one card into the head of the next: one shallow curve, no corners
+function down(x1,y1,x2,y2){var gap=y2-y1,dx=x2-x1;
+return 'M'+x1+' '+(y1-gap)+'C'+(x1+dx*.25)+' '+(y1+gap*1.4)+' '+(x2-dx*.25)+' '+(y2-gap*1.4)+' '+x2+' '+(y2+gap);}
 function draw(){
 var b=c.map(box),p=b[0],a=b[1],f=b[2],m=b[3],d=b[4];
 line.setAttribute('d',across(p,a)+down(a.l+a.w*.22,a.b,f.r-f.w*.22,f.t)+across(f,m)+down(m.l+m.w*.2,m.b,d.l+d.w*.46,d.t));

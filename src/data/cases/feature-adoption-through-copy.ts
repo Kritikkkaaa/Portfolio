@@ -13,12 +13,13 @@ const c: CaseStudy = {
     didLabel: 'PROBLEM',
     did: '37% of daily users checked the Daily Round-up. It was 20 cards long, and an owner has only 2 minutes.',
     thinking: 'I split owners into regular openers, irregular openers and never opened. Each needed a different approach.',
+    underline: ['regular openers', 'irregular openers', 'never opened'],
     decision: 'I fixed the message and timing, and pitched a weekly push calendar for habit building.',
     number: '',
     numberLabel: ''
   },
   tldr: [
-    { h: 'Context', p: 'Plane already had a free Community edition. Plane One asked those teams to pay once for easier, more secure self-hosting. I ran the launch solo.' },
+    { h: 'Context', p: '37% of daily users checked the Daily Round-up. It was 20 cards long, and an owner has only 2 minutes.' },
     { h: 'What I changed', p: 'I turned the CLI demo, the engineering blog and the founders’ letter into the campaign, then brought the stories together in one thread.' },
     { h: 'Impact', p: 'The April 11 reveal drew 8.1K views. The May 15 thread drew 2.9K.' }
   ],

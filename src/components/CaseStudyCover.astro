@@ -14,6 +14,9 @@ import type { CaseStudy } from '../data/cases/types';
 interface Props { c: CaseStudy }
 const { c } = Astro.props as Props;
 const cv = c.cover!;
+// the Thinking line, cut at any phrase to be underlined (longest first, so "irregular openers" wins over "regular openers")
+const marks = [...(cv.underline ?? [])].sort((a, b) => b.length - a.length);
+const thinking = marks.length ? cv.thinking.split(new RegExp(`(${marks.join('|')})`)) : [cv.thinking];
 const WORK = '/work';
 ---
 <!doctype html>
@@ -59,6 +62,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .s1 p.say{font-size:calc(24*var(--u))}
 .s2{margin-left:calc(70*var(--u));width:calc(400*var(--u))}
 .s2 p.say{font-size:calc(30*var(--u))}
+.s2 p.say u{text-decoration-thickness:1px;text-underline-offset:4px}
 .s3{margin-left:calc(140*var(--u))}
 /* a Decision in words instead of a number: narrow enough to clear the second arrow. An unwritten Thinking keeps its space */
 .s3.dec{width:calc(280*var(--u))}
@@ -136,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
         <path d="M478 214 C 516 240, 520 300, 500 336 C 486 360, 462 372, 440 374"/><path d="M452 364 L 439 374 L 452 383"/>
       </svg>
       <div class="step s1"><h2>{cv.didLabel ?? 'WHAT I DID'}</h2><p class="say">{cv.did}</p></div>
-      <div class:list={['step s2', !cv.thinking && 'wait']}><h2>THINKING</h2><p class="say">{cv.thinking}</p></div>
+      <div class:list={['step s2', !cv.thinking && 'wait']}><h2>THINKING</h2><p class="say">{thinking.map((t) => (marks.includes(t) ? <u>{t}</u> : t))}</p></div>
       {cv.decision
         ? <div class="step s3 dec"><h2>DECISION</h2><p class="say">{cv.decision}</p></div>
         : <div class="step s3"><div class="big">{cv.number}</div><p class="meta">{cv.numberLabel}</p></div>}
