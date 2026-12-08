@@ -4,7 +4,7 @@
 //  - the cover band: the launch photo filling it edge to edge, "← All work" top left
 //  - below it on the mauve page: the title with the read time and the video space on the left, and
 //    What I did / Thinking / Numbers stepping down to the right, joined by two faded grey arrows
-//  - "See how I did it ↓" centred at the bottom
+//  - "Scroll to read the story ↓" centred at the bottom of the page
 // Everything is sized in --u, which is 1px on a 1440x900 screen and shrinks with the window, so the fold always fits.
 // Second fold onwards: whatever the page passes in (for Plane One, the Story / Proof / Takeaways card stack).
 // The first fold is the bottom card: it stays put while the next card slides up over it.
@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .under{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;padding:calc(34*var(--u) + 4px) 0 0 calc(44*var(--u))}
 .steps{position:absolute;left:calc(880*var(--u));top:calc(54*var(--u));width:calc(520*var(--u))}
 .step{position:relative;margin-bottom:calc(28*var(--u))}
-.step h2{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:calc(15*var(--u));letter-spacing:.18em;color:#000;margin:0 0 calc(10*var(--u))}
+.step h2{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:calc(15*var(--u));letter-spacing:.18em;color:var(--grey);margin:0 0 calc(10*var(--u))}
 .step p.say{font-family:'EB Garamond',Georgia,serif;line-height:1.28;color:var(--ink);margin:0}
 .s1{width:calc(330*var(--u))}
 .s1 p.say{font-size:calc(24*var(--u))}
@@ -72,12 +72,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .shot{flex:1 1 0;min-height:0;width:var(--tw,calc(560*var(--u)));max-height:calc(var(--tw,calc(560*var(--u))) * 9 / 16);position:relative;box-sizing:border-box;border:2px dashed var(--line);border-radius:calc(14*var(--u));background:#fbf4f7;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:calc(16*var(--u));color:var(--grey)}
 /* the caption hangs under the video, centred */
 .cap{position:absolute;left:0;right:0;top:100%;white-space:nowrap;text-align:center;font-family:var(--mono);font-size:calc(14*var(--u));color:var(--grey);margin:calc(8*var(--u)) 0 0}
-.more{flex:none;align-self:center;margin:0 0 calc(20*var(--u));padding:calc(8*var(--u)) calc(12*var(--u));font-family:Georgia,serif;font-size:calc(20*var(--u));color:var(--ink)}
-/* "See how I did it": the link hops twice, rests, and hops again, to pull the eye down (no hop for reduced motion; it pauses under the pointer) */
+/* centred on the page, the same size as the What I did line */
+.more{flex:none;align-self:center;margin:0 0 calc(20*var(--u));padding:calc(8*var(--u)) calc(12*var(--u));font-family:Georgia,serif;font-size:calc(24*var(--u));color:var(--ink)}
+/* "Scroll to read the story": the link hops twice, rests, and hops again, to pull the eye down (no hop for reduced motion; it pauses under the pointer) */
 @media (prefers-reduced-motion: no-preference){
-  .more{animation:hop 2.4s ease-in-out 1s infinite}
+  .more{animation:hop 4.2s cubic-bezier(.45,0,.55,1) 1s infinite}
   .more:hover,.more:focus-visible{animation-play-state:paused}
-  @keyframes hop{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-7px)}20%{transform:translateY(0)}28%{transform:translateY(-4px)}}
+  @keyframes hop{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-14px)}20%{transform:translateY(0)}28%{transform:translateY(-8px)}}
 }
 
 /* phones and narrow windows: one normal page, everything stacked */
@@ -99,7 +100,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   .media{padding:24px 0 26px;align-items:stretch}
   .shot{flex:none;width:100%;max-height:none;aspect-ratio:16/9;font-size:14px}
   .cap{font-size:12px}
-  .more{margin:28px 0 8px;font-size:18px}
+  .more{margin:28px 0 8px;font-size:20px}
 }
 .cb-yes,.cb-no{min-height:40px;padding:0 20px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer}
 .cb-yes{border:0;background:#E8EBF0;color:#0B0A0F;font-weight:600}
@@ -132,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
       <div class="shot">Loom video or the most fun tweet<p class="cap">[small caption]</p></div>
     </div>
   </div>
-  <a class="more" href="#story">See how I did it <span aria-hidden="true">↓</span></a>
+  <a class="more" href="#story">Scroll to read the story <span aria-hidden="true">↓</span></a>
 </section>
 
 <slot />
@@ -155,7 +156,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 });
 // the video space is as wide as the heading's longest line: measure it and hand it to the CSS as --tw
 (function(){
-  var h=document.querySelector('.ttl h1'),u=document.querySelector('.under');if(!h||!u)return;
+  var h=document.querySelector('.ttl h1'),u=document.querySelector('.f1');if(!h||!u)return;
   function fit(){var r=document.createRange();r.selectNodeContents(h);u.style.setProperty('--tw',Math.round(r.getBoundingClientRect().width)+'px');}
   fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
