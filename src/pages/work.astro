@@ -20,12 +20,12 @@ const VIDEO = '/work-river/idea-loop.mp4';
 
 // the skills: label, line, destination, doodle
 const SKILLS = {
-  campaigns:    { label: 'Campaigns',    line: 'How I make campaigns audience-specific and very alive', href: '/work/plane-one-campaign', img: '/work-river/campaigns.jpg', alt: 'Two hands meeting in a high-five' },
-  copywriting:  { label: 'Copywriting',  line: 'I am a chameleon when it comes to writing.', href: '/work/feature-adoption-through-copy', img: '/work-river/copywriting.jpg', alt: 'A man in headphones, typing' },
-  storytelling: { label: 'Storytelling', line: 'See how I turn a laugh or a scowl into a post.', href: '/work/plane-one-storytelling', img: '/work-river/storytelling.jpg', alt: 'Three people in conversation' },
+  campaigns:    { label: 'Campaigns',    line: "Make it specific, make it alive. See how.", href: '/work/plane-one-campaign', img: '/work-river/campaigns.jpg', alt: 'Two hands meeting in a high-five' },
+  copywriting:  { label: 'Copywriting',  line: "See what a few well-placed words did for adoption.", href: '/work/feature-adoption-through-copy', img: '/work-river/copywriting.jpg', alt: 'A man in headphones, typing' },
+  storytelling: { label: 'Storytelling', line: "Storytelling isn't the point, it's how I get to the point.", href: '/work/plane-one-storytelling', img: '/work-river/storytelling.jpg', alt: 'Three people in conversation' },
   creatives:    { label: 'Creatives',    line: 'As a Visual thinker, most of my ideas are just dreams.', href: '/playground', img: '/work-river/creatives.jpg', alt: 'A pair of hand-drawn eyes' },
   growingx:     { label: 'Growing X',    line: 'See me building a distribution channel.', href: '/work/grow-planes-twitter', img: '/work-river/growing-x.jpg', alt: 'A sprout growing from a spiral, with roots' },
-  ai:           { label: 'Hands-on AI',  line: 'I care about AI taking my job, so I make it do mine.', href: '/playground', img: '/work-river/hands-on-ai.png', alt: 'A hand reaching up out of a pile of papers' }
+  ai:           { label: 'Hands-on AI',  line: "You're standing in it. Read how I built this portfolio.", href: '/playground', img: '/work-river/hands-on-ai.png', alt: 'A hand reaching up out of a pile of papers' }
 };
 // each tab's stops, from the top of the river
 const TABS = {
@@ -132,6 +132,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 /* the line is never wider than the skill's name */
 /* the line wraps to about two lines: at least as wide as the name, and never narrower than 290px */
 .tx .line{width:0;min-width:max(100%,var(--lw,290px));margin-top:8px;font-size:14px;line-height:1.45;color:var(--ink)}
+/* with a mouse, a stop shows its line only when you hover it (or tab to it); the space stays reserved so nothing moves. Touch screens always show it */
+@media (hover:hover) and (min-width:768px){.tx .line{opacity:0;transition:opacity .3s ease}.tx.hot .line,.tx:hover .line,.tx:focus-visible .line{opacity:1}}
 .missing{border:1px dashed rgba(90,22,38,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--plum);padding:8px;box-sizing:border-box}
 
 /* phone: the page scrolls. Text, animation, tabs, river, buttons. */
