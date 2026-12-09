@@ -21,8 +21,8 @@
 .k button.hint{cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.4em}
 .k button.hint svg{width:1em;height:1em;flex:none}
 .dwell{height:90vh}
-/* laptops: the cards walk through themselves on a timer, so only a little extra scroll while each one is stuck */
-@media (min-width:768px) and (prefers-reduced-motion:no-preference){#d1{height:60vh}#d2{height:60vh}#d3{height:30vh}}
+/* laptops: each card holds the page until it has shown all its items (see the script), so only a little extra scroll while each one is stuck */
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){#d1{height:30vh}#d2{height:30vh}#d3{height:10vh}}
 @media (prefers-reduced-motion:reduce){.k *,.k *::before,.k *::after{animation:none!important;transition:none!important}}
 
 /* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
@@ -222,39 +222,57 @@ addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.targe
 // a scroll moves a card under a still pointer too
 addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true});})();
 var take=document.getElementById('take'),hv=document.getElementById('hv');
-// ONE LONG SCROLL (laptops): scrolling brings each card up; once a card has settled on screen it walks through itself on a timer.
-//  - Story: after 1.5s the first tile lights up, then the next every 2.5s; at the end everything is bright again
-//  - Proof: after 1.5s the first card zooms in, then the next every 2.5s, the row sliding sideways to bring it to the middle
-//  - Takeaways: after 1s the first line lights up, then the next every 2s (the last stays lit)
-// Scrolling back above a card resets it. Phones and reduced motion keep the plain layout (sideways scroll by hand, hover).
+// ONE LONG SCROLL (laptops): each card holds the page until it has shown all its items, one scroll step per item.
+//  - the card must settle on screen first; after 1.2s the first item lights up (Story tile, Proof card, Takeaways line)
+//  - then every scroll step (wheel, arrow, space, page keys) lights the next one; the page does not move
+//  - after the last item it holds 2s, then scrolling is free and the next card comes up
+//  - scrolling up steps back; above the first item it releases the page. Phones and reduced motion keep the plain layout.
 (function(){
-if(!matchMedia('(min-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var sg=document.querySelector('.sg'),ev=document.querySelector('.ev'),pn=document.getElementById('pn'),story=document.getElementById('story'),proof=document.getElementById('proof');
-if(!sg||!ev||!story||!proof)return;
+if(!matchMedia('(min-width:768px)').matches||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var sg=document.querySelector('.sg'),ev=document.querySelector('.ev'),pn=document.getElementById('pn'),story=document.getElementById('story'),proof=document.getElementById('proof'),take=document.getElementById('take');
+if(!sg||!ev||!story||!proof||!take)return;
 document.documentElement.classList.add('kdrive');
-var tiles=[].slice.call(sg.children),cards2=[].slice.call(ev.querySelectorAll('.m')),wl=[].slice.call(document.querySelectorAll('#take .wall .s'));
+var tiles=[].slice.call(sg.children),cards2=[].slice.call(ev.querySelectorAll('.m')),wl=[].slice.call(take.querySelectorAll('.wall .s'));
 var hint=document.querySelector('#proof .hint');
-if(hint&&hint.firstChild){hint.firstChild.nodeValue='Keep scrolling to read on';var dn=hint.querySelector('.dn');if(dn)dn.innerHTML=' &nbsp;&bull;&nbsp; then my takeaways';}
-// one timed walk-through per card: starts when the card has settled at the top, resets when it leaves
-function walk(card,first,gap,count,show,reset){
-var run=false,t=0;
-return function(vh){
-var settled=card.getBoundingClientRect().top<=0.12*vh;
-if(settled&&!run){run=true;var n=0;(function next(){t=setTimeout(function(){if(!run)return;show(n);n++;if(n<count)next();else t=setTimeout(function(){if(run)show(count);},gap);},n===0?first:gap);})();}
-else if(!settled&&run){run=false;clearTimeout(t);reset();}
-};}
+if(hint&&hint.firstChild){hint.firstChild.nodeValue='Scroll to move through the proof';var dn=hint.querySelector('.dn');if(dn)dn.innerHTML=' &nbsp;&bull;&nbsp; then my takeaways';}
 var curCard=null;
 function setCard(m){if(curCard)curCard.classList.remove('cur');curCard=m;if(!m){if(pn)pn.classList.remove('show');return;}
 m.classList.add('cur');if(pn&&m.dataset.note){pn.textContent=m.dataset.note;pn.classList.add('show');}
 var er=ev.getBoundingClientRect(),r=m.getBoundingClientRect();ev.scrollTo({left:ev.scrollLeft+(r.left+r.width/2)-(er.left+er.width/2),behavior:'smooth'});}
-var steps=[
-walk(story,1500,2500,tiles.length,function(i){var on=i<tiles.length;sg.classList.toggle('spotting',on);tiles.forEach(function(x,k){x.classList.toggle('spot',k===i);});},function(){sg.classList.remove('spotting');tiles.forEach(function(x){x.classList.remove('spot');});}),
-walk(proof,1500,2500,cards2.length,function(i){setCard(cards2[Math.min(i,cards2.length-1)]);},function(){setCard(null);ev.scrollTo({left:0,behavior:'auto'});}),
-walk(document.getElementById('take'),1000,2000,wl.length,function(i){wl.forEach(function(l,k){l.classList.toggle('auto',k===Math.min(i,wl.length-1));});},function(){wl.forEach(function(l){l.classList.remove('auto');});})
+// the three gated cards: how to show item i, how to clear
+var G=[
+{el:story,next:proof,n:tiles.length,show:function(i){var on=i<tiles.length;sg.classList.toggle('spotting',on);tiles.forEach(function(x,k){x.classList.toggle('spot',k===i);});},reset:function(){sg.classList.remove('spotting');tiles.forEach(function(x){x.classList.remove('spot');});}},
+{el:proof,next:take,n:cards2.length,show:function(i){setCard(cards2[Math.min(i,cards2.length-1)]);},reset:function(){setCard(null);ev.scrollTo({left:0,behavior:'auto'});}},
+{el:take,next:null,n:wl.length,show:function(i){wl.forEach(function(l,k){l.classList.toggle('auto',k===i);});},reset:function(){wl.forEach(function(l){l.classList.remove('auto');});}}
 ];
-var raf=0;function tick(){raf=0;var vh=innerHeight;steps.forEach(function(f){f(vh);});}
-function req(){if(!raf)raf=requestAnimationFrame(tick);}
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);req();
+G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;});
+var locked=null,lockY=0,lastStep=0;
+function lock(g){locked=g;lockY=scrollY;}
+function unlock(){locked=null;}
+function settled(g,vh){var z=+g.el.dataset.z||1,st=parseFloat(getComputedStyle(g.el).top)*z||0,r=g.el.getBoundingClientRect().top;
+return {on:r<=st+3&&(!g.next||g.next.getBoundingClientRect().top>=vh*0.9),off:r>st+vh*0.08};}
+function tick(){var vh=innerHeight;
+G.forEach(function(g){var s=settled(g,vh);
+if(g.state==='idle'&&s.on&&!locked){g.state='wait';lock(g);g.t=setTimeout(function(){g.state='active';g.i=0;g.show(0);hold(g);},1200);}
+else if(g.state!=='idle'&&s.off){clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();}
+});}
+// at the last item: hold 2s, then free the page
+function hold(g){clearTimeout(g.t);if(g.i===g.n-1&&g.state==='active'){g.t=setTimeout(function(){if(g.state!=='active')return;g.state='done';if(g.el!==take)g.show(g.n);if(locked===g)unlock();},2000);}}
+function step(dir){
+var g=locked;if(!g)return false;
+if(g.state==='wait')return true;
+var now=Date.now();if(now-lastStep<800)return true;
+if(dir>0){if(g.i<g.n-1){g.i++;g.show(g.i);lastStep=now;hold(g);}return true;}
+if(g.i>0){clearTimeout(g.t);g.i--;g.show(g.i);lastStep=now;return true;}
+// above the first item: let the page go back up
+clearTimeout(g.t);g.state='released';g.reset();unlock();return false;}
+addEventListener('wheel',function(e){if(!locked)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(Math.abs(e.deltaY)<2)return;if(step(e.deltaY>0?1:-1))e.preventDefault();},{passive:false});
+addEventListener('keydown',function(e){if(!locked||e.target.closest&&e.target.closest('input,textarea,select'))return;
+var d=({ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1})[e.key];if(!d)return;if(step(d))e.preventDefault();});
+// momentum or a dragged scrollbar must not move the page while a card holds it
+addEventListener('scroll',function(){if(locked&&Math.abs(scrollY-lockY)>1)scrollTo({top:lockY,behavior:'instant'});else req();},{passive:true});
+var raf=0;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});}
+addEventListener('resize',req);addEventListener('load',req);req();
 })();
 // every card must fit in one screen: a card taller than the screen sticks by its bottom edge and its top
 // (title, "All work") gets cut off. If a card's content would be taller than the screen, scale the card down
