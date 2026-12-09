@@ -22,7 +22,7 @@
 .k button.hint svg{width:1em;height:1em;flex:none}
 .dwell{height:90vh}
 /* laptops: more scroll while Story is on screen (one stop per tile); Proof's length is set by the script from the width of its row */
-@media (min-width:768px) and (prefers-reduced-motion:no-preference){#d1{height:230vh}#d3{height:200vh}}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){#d1{height:230vh}#d3{height:30vh}}
 @media (prefers-reduced-motion:reduce){.k *,.k *::before,.k *::after{animation:none!important;transition:none!important}}
 
 /* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
@@ -225,7 +225,7 @@ var take=document.getElementById('take'),hv=document.getElementById('hv');
 // ONE LONG SCROLL (laptops): vertical scroll alone walks through the whole case.
 //  - Story: each tile lights up in reading order while the card is on screen
 //  - Proof: the row of cards moves sideways as you scroll down; the card in the middle shows its note
-//  - Takeaways: each line lights up in turn, like hovering over them one by one
+//  - Takeaways: once the card has settled, the lines light up one by one on a timer (1s, then 2s apart), like hovering
 // (sideways scrolling with a trackpad still works too). Phones and reduced motion keep the plain layout.
 (function(){
 if(!matchMedia('(min-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -235,15 +235,17 @@ document.documentElement.classList.add('kdrive');
 var tiles=[].slice.call(sg.children),maxX=0,hint=document.querySelector('#proof .hint');
 if(hint&&hint.firstChild){hint.firstChild.nodeValue='Keep scrolling to see more proof';var dn=hint.querySelector('.dn');if(dn)dn.innerHTML=' &nbsp;&bull;&nbsp; then my takeaways';}
 function size(){var vh=innerHeight;maxX=Math.max(0,ev.scrollWidth-ev.clientWidth);d2.style.height=(maxX+0.4*vh)+'px';}
-var raf=0,curTile=-2,curCard=null,curLine=-2,d3=document.getElementById('d3'),wl=[].slice.call(document.querySelectorAll('#take .wall .s'));
+var raf=0,curTile=-2,curCard=null,tRun=false,tTimer=0,wl=[].slice.call(document.querySelectorAll('#take .wall .s'));
 function tick(){raf=0;var vh=innerHeight,sy=scrollY;
 // Story: the card is fully on screen from (d1 top - vh) for the height of d1
 var s0=d1.getBoundingClientRect().top+sy-vh,h1=d1.offsetHeight,p=(sy-s0+0.3*vh)/(h1+0.3*vh);
 var idx=p<0?-1:p>=1?-1:Math.min(tiles.length-1,Math.floor(p*tiles.length));
 if(idx!==curTile){curTile=idx;sg.classList.toggle('spotting',idx>=0);tiles.forEach(function(t,i){t.classList.toggle('spot',i===idx);});}
-// Takeaways: each line rolls and lights up in turn, as if hovered; the last one stays lit at the end
-if(d3&&wl.length){var s3=d3.getBoundingClientRect().top+sy-vh,p3=(sy-s3+0.3*vh)/(d3.offsetHeight+0.3*vh),li=p3<0?-1:Math.min(wl.length-1,Math.floor(p3*wl.length));
-if(li!==curLine){curLine=li;wl.forEach(function(l,i){l.classList.toggle('auto',i===li);});}}
+// Takeaways: once the card has settled on screen, 01 lights up after 1s, then each next line every 2s (the last stays lit).
+// Scrolling back up resets it.
+if(take){var settled=take.getBoundingClientRect().top<=0.12*vh;
+if(settled&&!tRun){tRun=true;var n=0;(function next(){tTimer=setTimeout(function(){if(!tRun)return;wl.forEach(function(l,i){l.classList.toggle('auto',i===n);});n++;if(n<wl.length)next();},n===0?1000:2000);})();}
+else if(!settled&&tRun){tRun=false;clearTimeout(tTimer);wl.forEach(function(l){l.classList.remove('auto');});}}
 // Proof: sideways position follows the scroll
 var s1=d2.getBoundingClientRect().top+sy-vh,q=maxX?Math.max(0,Math.min(1,(sy-s1)/maxX)):0;
 if(maxX&&sy>s1-vh&&sy<s1+d2.offsetHeight+vh){ev.scrollLeft=q*maxX;
