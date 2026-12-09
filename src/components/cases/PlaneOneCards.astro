@@ -65,6 +65,9 @@
 .ev .m{flex:none;width:var(--cw);height:100%;max-height:700px;position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
 /* each proof card shows the post itself, from its top */
 .ev .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+/* driven by scroll: hover zoom would flicker as the row slides under a resting pointer, so only the middle card zooms */
+.kdrive .ev .m:not(.cur):hover,.kdrive .ev .m:not(.cur):focus-visible{transform:none;box-shadow:none}
+.kdrive .ev .m{will-change:transform}
 /* scrolling down moves the proof sideways; the card in the middle shows its caption and note, like a hover */
 .kdrive .ev{scroll-snap-type:none}
 .ev .m.cur{transform:scale(1.08);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -235,42 +238,56 @@ document.documentElement.classList.add('kdrive');
 var tiles=[].slice.call(sg.children),cards2=[].slice.call(ev.querySelectorAll('.m')),wl=[].slice.call(take.querySelectorAll('.wall .s'));
 var hint=document.querySelector('#proof .hint');
 if(hint&&hint.firstChild){hint.firstChild.nodeValue='Scroll to move through the proof';var dn=hint.querySelector('.dn');if(dn)dn.innerHTML=' &nbsp;&bull;&nbsp; then my takeaways';}
+[].forEach.call(ev.querySelectorAll('img'),function(i){i.loading='eager';});
 var curCard=null;
 function setCard(m){if(curCard)curCard.classList.remove('cur');curCard=m;if(!m){if(pn)pn.classList.remove('show');return;}
 m.classList.add('cur');if(pn&&m.dataset.note){pn.textContent=m.dataset.note;pn.classList.add('show');}
-var er=ev.getBoundingClientRect(),r=m.getBoundingClientRect();ev.scrollTo({left:ev.scrollLeft+(r.left+r.width/2)-(er.left+er.width/2),behavior:'smooth'});}
+var er=ev.getBoundingClientRect(),r=m.getBoundingClientRect();slide(ev.scrollLeft+(r.left+r.width/2)-(er.left+er.width/2));}
+// our own eased slide: one steady 650ms move per step (the browser's smooth scroll stuttered next to the zoom)
+var slideRaf=0;function slide(to,instant){cancelAnimationFrame(slideRaf);var from=ev.scrollLeft;if(instant){ev.scrollLeft=to;return;}var t0=performance.now(),d=650;(function f(now){var k=Math.min(1,(now-t0)/d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;ev.scrollLeft=from+(to-from)*e;if(k<1)slideRaf=requestAnimationFrame(f);})(t0);}
 // the three gated cards: how to show item i, how to clear
 var G=[
 {el:story,next:proof,n:tiles.length,show:function(i){var on=i<tiles.length;sg.classList.toggle('spotting',on);tiles.forEach(function(x,k){x.classList.toggle('spot',k===i);});},reset:function(){sg.classList.remove('spotting');tiles.forEach(function(x){x.classList.remove('spot');});}},
-{el:proof,next:take,n:cards2.length,show:function(i){setCard(cards2[Math.min(i,cards2.length-1)]);},reset:function(){setCard(null);ev.scrollTo({left:0,behavior:'auto'});}},
+{el:proof,next:take,n:cards2.length,show:function(i){setCard(cards2[Math.min(i,cards2.length-1)]);},reset:function(){setCard(null);slide(0,true);}},
 {el:take,next:null,n:wl.length,show:function(i){wl.forEach(function(l,k){l.classList.toggle('auto',k===i);});},reset:function(){wl.forEach(function(l){l.classList.remove('auto');});}}
 ];
-G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;});
-var locked=null,lockY=0,lastStep=0;
+G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;g.fwd=true;});
+var locked=null,lockY=0,lastStep=0,dir=1,prevY=scrollY;
 function lock(g){locked=g;lockY=scrollY;}
 function unlock(){locked=null;}
 function settled(g,vh){var z=+g.el.dataset.z||1,st=parseFloat(getComputedStyle(g.el).top)*z||0,r=g.el.getBoundingClientRect().top;
 return {on:r<=st+3&&(!g.next||g.next.getBoundingClientRect().top>=vh*0.9),off:r>st+vh*0.08};}
 function tick(){var vh=innerHeight;
 G.forEach(function(g){var s=settled(g,vh);
-if(g.state==='idle'&&s.on&&!locked){g.state='wait';lock(g);g.t=setTimeout(function(){g.state='active';g.i=0;g.show(0);hold(g);},1200);}
-else if(g.state!=='idle'&&s.off){clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();}
+if(s.on&&!locked){
+ if(g.state==='idle'){
+  if(dir>0){g.state='wait';g.fwd=true;lock(g);g.t=setTimeout(function(){g.state='active';g.i=0;g.show(0);hold(g);},1200);}
+  else{g.state='wait';g.fwd=false;lock(g);g.t=setTimeout(function(){g.state='active';g.i=g.n-1;g.show(g.i);},400);}
+ }else if(g.state==='done'&&dir<0){
+  // coming back up into a finished card: it holds the page again, at its last item, and walks backwards
+  g.state='active';g.fwd=false;g.i=g.n-1;g.show(g.i);lock(g);
+ }
+}else if(g.state!=='idle'&&s.off){clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();}
 });}
-// at the last item: hold 2s, then free the page
-function hold(g){clearTimeout(g.t);if(g.i===g.n-1&&g.state==='active'){g.t=setTimeout(function(){if(g.state!=='active')return;g.state='done';if(g.el!==take)g.show(g.n);if(locked===g)unlock();},2000);}}
-function step(dir){
+// forward: at the last item hold 0.8s, then free the page
+function hold(g){clearTimeout(g.t);if(g.fwd&&g.i===g.n-1&&g.state==='active'){g.t=setTimeout(function(){if(g.state!=='active')return;g.state='done';if(g.el!==take)g.show(g.n);if(locked===g)unlock();},800);}}
+function step(d){
 var g=locked;if(!g)return false;
 if(g.state==='wait')return true;
 var now=Date.now();if(now-lastStep<800)return true;
-if(dir>0){if(g.i<g.n-1){g.i++;g.show(g.i);lastStep=now;hold(g);}return true;}
-if(g.i>0){clearTimeout(g.t);g.i--;g.show(g.i);lastStep=now;return true;}
+if(d>0){
+ if(g.i<g.n-1){g.i++;g.show(g.i);lastStep=now;hold(g);return true;}
+ if(g.fwd)return true;
+ // reverse entry, scrolling down again from the last item: the card is done, let the page go
+ clearTimeout(g.t);g.state='done';if(g.el!==take)g.show(g.n);unlock();return false;}
+if(g.i>0){clearTimeout(g.t);g.fwd=false;g.i--;g.show(g.i);lastStep=now;return true;}
 // above the first item: let the page go back up
 clearTimeout(g.t);g.state='released';g.reset();unlock();return false;}
-addEventListener('wheel',function(e){if(!locked)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(Math.abs(e.deltaY)<2)return;if(step(e.deltaY>0?1:-1))e.preventDefault();},{passive:false});
+addEventListener('wheel',function(e){if(!locked&&e.deltaY<-2&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)){dir=-1;var was=locked;tick();if(locked&&!was){lastStep=Date.now();e.preventDefault();return;}}if(!locked)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(Math.abs(e.deltaY)<2)return;if(step(e.deltaY>0?1:-1))e.preventDefault();},{passive:false});
 addEventListener('keydown',function(e){if(!locked||e.target.closest&&e.target.closest('input,textarea,select'))return;
 var d=({ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1})[e.key];if(!d)return;if(step(d))e.preventDefault();});
 // momentum or a dragged scrollbar must not move the page while a card holds it
-addEventListener('scroll',function(){if(locked&&Math.abs(scrollY-lockY)>1)scrollTo({top:lockY,behavior:'instant'});else req();},{passive:true});
+addEventListener('scroll',function(){if(locked&&Math.abs(scrollY-lockY)>2){scrollTo({top:lockY,behavior:'instant'});return;}if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY;}req();},{passive:true});
 var raf=0;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});}
 addEventListener('resize',req);addEventListener('load',req);req();
 })();
