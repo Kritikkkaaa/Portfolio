@@ -66,6 +66,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px)}
 .intro h1{margin:0;font-family:'EB Garamond',serif;font-weight:700;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--plum);letter-spacing:-.005em}
 .intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:#8a7880;max-width:26em}
+/* laptops: the description sits top right of the heading, in the open space left of the river */
+@media (min-width:768px){.intro .desc{position:absolute;left:calc(37vw - var(--pad));top:calc(clamp(52px,5.6vw,88px) * .95);margin:0;width:13em}}
 .intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* the animation sits centred under the heading */
 /* 26px between the description and the caption, and the same between the doodle and the buttons */
@@ -163,7 +165,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 
   <section class="intro">
     <h1>See what<br>all I did</h1>
-    <p class="desc">Pick a skill to see the work behind it. Switch tabs to filter by role.</p>
+    <p class="desc">Pick a skill to see the work behind it.</p>
     <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} width="720" height="720" autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
     <div class="btns">
       <a class="kbtn kbtn-primary" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
@@ -288,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
     // On narrower screens the lines wrap tighter first, then the river finds the middle.
     if(!phone){
       // what each stop's text must clear, at its own height: the left column's pieces on the left, the tabs on the right
-      var leftObs=[document.querySelector('.intro h1'),document.querySelector('.intro .desc'),document.querySelector('.vid .cap'),vidBox,btns.children[0],btns.children[1]].map(function(el){
+      var leftObs=[document.querySelector('.intro h1'),document.querySelector('.vid .cap'),vidBox,btns.children[0],btns.children[1]].map(function(el){
         if(el.tagName==='H1'||el.classList.contains('desc')){var rg2=document.createRange();rg2.selectNodeContents(el);var q2=rg2.getBoundingClientRect();return{t:q2.top-fr.top,b:q2.bottom-fr.top,r:q2.right-fr.left};}
         return rel(el);});
       var nb=rel(nav);
