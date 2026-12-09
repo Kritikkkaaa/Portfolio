@@ -63,7 +63,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .back{position:absolute;left:30px;top:26px;z-index:7;padding:6px 0;font-family:'EB Garamond',serif;font-size:19px;color:#6E1E2B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* left column: heading, description, animation */
-.intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px)}
+.intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px);--gap:clamp(26px,calc((100vh - 600px) * .25),84px)}
+/* --gap: the same breathing space between the heading and the doodle, and between the doodle and the buttons. Short screens keep 26px; tall ones spread the column down into the empty space */
 .intro h1{margin:0;font-family:'EB Garamond',serif;font-weight:700;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--plum);letter-spacing:-.005em}
 .intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:#8a7880;max-width:26em}
 /* laptops: the description sits top right of the heading, in the open space left of the river */
@@ -72,7 +73,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* the animation sits centred under the heading */
 /* 26px between the description and the caption, and the same between the doodle and the buttons */
-.vid{margin:26px 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
+.vid{margin:var(--gap) 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
 /* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right below the drawing */
 .vid .ink{margin:-18% 0;clip-path:inset(18% 4px);aspect-ratio:1/1}
 /* blank until the video has a picture: the ink box is solid burgundy on its own */
@@ -98,7 +99,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 /* buttons: bottom left, the river runs into them */
 /* the buttons are centred under the heading too */
 /* the buttons sit right under the animation; the river ends behind them */
-.btns{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;gap:12px;margin-top:26px}
+.btns{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;gap:12px;margin-top:var(--gap)}
 /* on this page the secondary button has no fill, so the page colour shows through */
 .btns .li{display:inline-flex;align-items:center;gap:7px;font-family:Marcellus,Georgia,serif;font-size:15px;letter-spacing:.03em;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:4px 0}
 .btns .li:hover{color:#3f0f1a}
