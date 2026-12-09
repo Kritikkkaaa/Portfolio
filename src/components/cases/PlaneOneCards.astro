@@ -1,11 +1,21 @@
 ---
-// Plane One case study, second fold onwards: Kritika's card stack (from her artifact "Plane One case study", Dec 2026).
-// Story, Proof and Takeaways each fill the screen and slide up over the one before as you scroll;
-// the first fold (CaseStudyCover) is the bottom card of the stack. The motion:
-//  - Story: a tile lifts a little under the pointer (the earlier tilt and ink circle were removed, Dec 2026)
-//  - Proof: a sideways scroll of cards that grow on hover and show their caption (empty for now)
-//  - Takeaways: the lines light up on hover with a letter-by-letter roll, and a small "Hover" label follows the mouse
-// Our fonts only: Marcellus for headings and text. Phones and narrow windows: plain sections, no stacking.
+// Plane One case study, second fold onwards: the card stack (from the "Plane One case study" artifact, Dec 2026).
+// Story, Proof and Takeaways each fill the screen and slide up over the one before; the first fold (CaseStudyCover)
+// is the bottom card of the stack. Our fonts only: Marcellus for text, EB Garamond for "All work".
+//
+// Structure of this file: data, styles (Story, Proof, Takeaways, phones), the three sections, then one script.
+// Laptops (mouse, 768px and up, motion allowed): each card holds the page until it has lit all its items, one scroll
+// step per item (see "Walkthrough" in the script). Phones, touch and reduced motion: plain sections, hover only.
+const SHEEN = 'radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%)';
+const proof = [
+  { cap: 'The blog', note: 'Helped me break into places like Hacker News and reach actual decision makers in our ICP.', href: 'https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease', img: '/work/plane-one-campaign/img/proof-blog.jpg', h: 1280, alt: 'The blog: the post', grad: '160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%' },
+  { cap: 'Blog on X', note: 'Attracted a similar audience from X to the blog.', href: 'https://x.com/planepowers/status/1793288227350352345', img: '/work/plane-one-campaign/img/proof-blog-x.jpg', h: 1730, alt: 'Blog on X: the post', grad: '200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%' },
+  { cap: 'First demo', note: 'A picture-only post. It failed far worse than I expected.', href: 'https://x.com/planepowers/status/1783503768690340077', img: '/work/plane-one-campaign/img/proof-first-demo.jpg', h: 2372, alt: 'First demo: the post', grad: '150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%' },
+  { cap: 'Feature demo', note: 'A picture-only feature post.', href: 'https://x.com/planepowers/status/1786365087147847945', img: '/work/plane-one-campaign/img/proof-feature-demo.jpg', h: 2428, alt: 'Feature demo: the post', grad: '190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%' },
+  { cap: 'Founders\' letter', note: 'Helped people understand Plane One without pushing an agenda.', href: 'https://x.com/planepowers/status/1791479812298817719', img: '/work/plane-one-campaign/img/proof-letter.jpg', h: 1604, alt: 'Founders\' letter: the post', grad: '160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%' },
+  { cap: 'Self-hosted updates', note: 'Kept self-hosters coming back with updates made for them.', href: 'https://x.com/planepowers/status/1807803829427020211', img: '/work/plane-one-campaign/img/proof-updates.jpg', h: 1376, alt: 'Self-hosted updates: the post', grad: '200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%' },
+];
+
 ---
 <style is:inline>
 /* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
@@ -58,6 +68,9 @@
 @media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px 32px;justify-content:flex-start}.cal .cw{flex:0 0 100%}.cal .st{text-align:left}}
 
 /* Proof */
+.vz{display:none}
+.kdrive .hz{display:none}
+.kdrive .vz{display:inline}
 #proof{height:100vh;height:100svh;--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
 .ev{flex:1 1 0;min-height:0;width:calc(100% + 48px);margin:0 -24px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:clamp(28px,7vh,64px) max(24px,calc(50vw - var(--cw)/2));scrollbar-width:none;--cw:clamp(280px,36vw,480px)}
 .ev::-webkit-scrollbar{display:none}
@@ -69,6 +82,7 @@
 .kdrive .ev .m:not(.cur):hover,.kdrive .ev .m:not(.cur):focus-visible{transform:none;box-shadow:none}
 .kdrive .ev .m{will-change:transform}
 /* scrolling down moves the proof sideways; the card in the middle shows its caption and note, like a hover */
+.kdrive{scrollbar-gutter:stable}
 .kdrive .ev{scroll-snap-type:none}
 .ev .m.cur{transform:scale(1.08);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .ev .m.cur .cp{opacity:1;transform:none}
@@ -95,23 +109,18 @@
 .wall{margin:0;font-size:max(calc(clamp(20px,3.4vh,32px) + 4px),clamp(22px,min(3.3vw,4.2vh),46px));line-height:1.18;font-weight:400;letter-spacing:-.01em}
 .wall .s{display:inline;margin-right:.75em;color:var(--tu);cursor:pointer;transition:color .7s ease}
 .wall .s.on,.wall .s.auto,.wall .s:focus-visible{color:var(--tm);outline:none}
-.wall .w{display:inline-block;white-space:nowrap}
 .wall .w.nn{margin-right:.2em;font-weight:700;color:var(--tm)}
-.wall .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18;font-variant-numeric:tabular-nums}
-.wall .c .r{display:block}
-.wall .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
-.wall .w.dn .r{transform:translateY(-1.3em)}
-.wall .s.on .r,.wall .s.auto .r,.wall .s:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
-.wall .s.on .w.dn .r,.wall .s.auto .w.dn .r,.wall .s:focus-visible .w.dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+/* the letter roll, shared by the lines (.wall) and the headings (.hl): every letter is a two-high strip that slides up when lit.
+   Lit = hovered (.on), focused, or lit by the scroll walkthrough (.auto). Alternate words or letters (.dn) start on the second row, so they roll back instead. */
+.wall .w,.hl .w{display:inline-block;white-space:nowrap}
+.wall .c,.hl .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18;font-variant-numeric:tabular-nums}
+.wall .r,.hl .r{display:block}
+.wall .r i,.hl .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.wall .dn .r,.hl .dn .r{transform:translateY(-1.3em)}
+.wall .s.on .r,.wall .s.auto .r,.wall .s:focus-visible .r,.hl .rl.on .r,.hl:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.wall .s.on .dn .r,.wall .s.auto .dn .r,.wall .s:focus-visible .dn .r,.hl .rl.on .dn .r,.hl:focus-visible .dn .r{transform:none}
 .hl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .hl .rl{cursor:default}
-.hl .w{display:inline-block;white-space:nowrap}
-.hl .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18}
-.hl .c .r{display:block}
-.hl .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
-.hl .dn .r{transform:translateY(-1.3em)}
-.hl .rl.on .r,.hl:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
-.hl .rl.on .dn .r,.hl:focus-visible .dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
 #hv{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--tm);color:#F7EAE5;font-family:Marcellus,Georgia,serif;font-size:clamp(13px,1.8vh,16px);padding:4px 12px 5px;border-radius:999px;opacity:0;transition:opacity .2s}
 #hv.show{opacity:1}
 /* over the cards: the plain system cursor (the plum viewfinder disappears on the dark cards) */
@@ -178,15 +187,12 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <h2 class="ktl">Proof</h2>
 <p class="pn" id="pn" aria-hidden="true"></p>
 <div class="ev" role="list">
-<!-- the six proof cards, in order: each shows its post and opens it. Its penned note shows top right on hover (under the card on phones) -->
-<div class="pw" role="listitem"><a class="m" data-note="Helped me break into places like Hacker News and reach actual decision makers in our ICP." href="https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-blog.jpg" width="1100" height="1280" alt="The blog: the post" loading="lazy"><span class="cp">The blog</span></a><p class="pnote">Helped me break into places like Hacker News and reach actual decision makers in our ICP.</p></div>
-<div class="pw" role="listitem"><a class="m" data-note="Attracted a similar audience from X to the blog." href="https://x.com/planepowers/status/1793288227350352345" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-blog-x.jpg" width="1100" height="1730" alt="Blog on X: the post" loading="lazy"><span class="cp">Blog on X</span></a><p class="pnote">Attracted a similar audience from X to the blog.</p></div>
-<div class="pw" role="listitem"><a class="m" data-note="A picture-only post. It failed far worse than I expected." href="https://x.com/planepowers/status/1783503768690340077" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%)"><img src="/work/plane-one-campaign/img/proof-first-demo.jpg" width="1100" height="2372" alt="First demo: the post" loading="lazy"><span class="cp">First demo</span></a><p class="pnote">A picture-only post. It failed far worse than I expected.</p></div>
-<div class="pw" role="listitem"><a class="m" data-note="A picture-only feature post." href="https://x.com/planepowers/status/1786365087147847945" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(190deg,#E3B7BE 0%,#A04A5C 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-feature-demo.jpg" width="1100" height="2428" alt="Feature demo: the post" loading="lazy"><span class="cp">Feature demo</span></a><p class="pnote">A picture-only feature post.</p></div>
-<div class="pw" role="listitem"><a class="m" data-note="Helped people understand Plane One without pushing an agenda." href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" width="1100" height="1604" alt="Founders' letter: the post" loading="lazy"><span class="cp">Founders' letter</span></a><p class="pnote">Helped people understand Plane One without pushing an agenda.</p></div>
-<div class="pw" role="listitem"><a class="m" data-note="Kept self-hosters coming back with updates made for them." href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-updates.jpg" width="1100" height="1376" alt="Self-hosted updates: the post" loading="lazy"><span class="cp">Self-hosted updates</span></a><p class="pnote">Kept self-hosters coming back with updates made for them.</p></div>
+<!-- the proof cards (data above), in order: each shows its post and opens it. Its penned note shows top right (under the card on phones) -->
+{proof.map((c) => (
+<div class="pw" role="listitem"><a class="m" data-note={c.note} href={c.href} target="_blank" rel="noopener" style={`background:${SHEEN},linear-gradient(${c.grad})`}><img src={c.img} width="1100" height={c.h} alt={c.alt} loading="lazy"><span class="cp">{c.cap}</span></a><p class="pnote">{c.note}</p></div>
+))}
 </div>
-<p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof<span class="dn"> &nbsp;&bull;&nbsp; Scroll down to read my takeaways</span></p>
+<p class="hint" style="--hc:#B49AA3"><span class="hz">Scroll horizontally to see more proof</span><span class="vz">Scroll to move through the proof</span><span class="dn"> &nbsp;&bull;&nbsp; <span class="hz">Scroll down to read my takeaways</span><span class="vz">then my takeaways</span></span></p>
 </section>
 <div class="dwell" id="d2" aria-hidden="true"></div>
 
@@ -211,155 +217,201 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 
 <script is:inline>
 (function(){
-var cards=[].slice.call(document.querySelectorAll('.k'));
-// have the handwriting ready before the first note is shown (on a laptop no note is on screen until a hover)
-if(document.fonts&&document.fonts.load)document.fonts.load('22px "Kritika Hand"');
-// Proof: the hovered (or focused) card's penned note is written top right
-(function(){var pn=document.getElementById('pn');if(!pn)return;
-[].forEach.call(document.querySelectorAll('.ev .m[data-note]'),function(m){
-function on(){pn.textContent=m.dataset.note;pn.classList.add('show');}function off(){pn.classList.remove('show');}
-m.addEventListener('mouseenter',on);m.addEventListener('focus',on);m.addEventListener('mouseleave',off);m.addEventListener('blur',off);});})();
-// the viewfinder cursor steps aside over the cards; the normal arrow takes over
-(function(){var px=-1,py=-1;function set(el){document.documentElement.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
-addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
-// a scroll moves a card under a still pointer too
-addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true});})();
-var take=document.getElementById('take'),hv=document.getElementById('hv');
-// ONE LONG SCROLL (laptops): each card holds the page until it has shown all its items, one scroll step per item.
-//  - the card must settle on screen first; after 1.2s the first item lights up (Story tile, Proof card, Takeaways line)
-//  - then every scroll step (wheel, arrow, space, page keys) lights the next one; the page does not move
-//  - after the last item it holds 2s, then scrolling is free and the next card comes up
-//  - scrolling up steps back; above the first item it releases the page. Phones and reduced motion keep the plain layout.
-(function(){
-if(!matchMedia('(min-width:768px)').matches||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var sg=document.querySelector('.sg'),ev=document.querySelector('.ev'),pn=document.getElementById('pn'),story=document.getElementById('story'),proof=document.getElementById('proof'),take=document.getElementById('take');
-if(!sg||!ev||!story||!proof||!take)return;
-document.documentElement.classList.add('kdrive');
-var tiles=[].slice.call(sg.children),cards2=[].slice.call(ev.querySelectorAll('.m')),wl=[].slice.call(take.querySelectorAll('.wall .s'));
-var hint=document.querySelector('#proof .hint');
-if(hint&&hint.firstChild){hint.firstChild.nodeValue='Scroll to move through the proof';var dn=hint.querySelector('.dn');if(dn)dn.innerHTML=' &nbsp;&bull;&nbsp; then my takeaways';}
-[].forEach.call(ev.querySelectorAll('img'),function(i){i.loading='eager';});
-var curCard=null;
-function setCard(m){if(curCard)curCard.classList.remove('cur');curCard=m;if(!m){if(pn)pn.classList.remove('show');return;}
-m.classList.add('cur');if(pn&&m.dataset.note){pn.textContent=m.dataset.note;pn.classList.add('show');}
-var er=ev.getBoundingClientRect(),r=m.getBoundingClientRect();slide(ev.scrollLeft+(r.left+r.width/2)-(er.left+er.width/2));}
-// our own eased slide: one steady 650ms move per step (the browser's smooth scroll stuttered next to the zoom)
-var slideRaf=0;function slide(to,instant){cancelAnimationFrame(slideRaf);var from=ev.scrollLeft;if(instant){ev.scrollLeft=to;return;}var t0=performance.now(),d=650;(function f(now){var k=Math.min(1,(now-t0)/d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;ev.scrollLeft=from+(to-from)*e;if(k<1)slideRaf=requestAnimationFrame(f);})(t0);}
-// the three gated cards: how to show item i, how to clear
-var G=[
-{el:story,next:proof,n:tiles.length,show:function(i){var on=i<tiles.length;sg.classList.toggle('spotting',on);tiles.forEach(function(x,k){x.classList.toggle('spot',k===i);});},reset:function(){sg.classList.remove('spotting');tiles.forEach(function(x){x.classList.remove('spot');});}},
-{el:proof,next:take,n:cards2.length,show:function(i){setCard(cards2[Math.min(i,cards2.length-1)]);},reset:function(){setCard(null);slide(0,true);}},
-{el:take,next:null,n:wl.length,show:function(i){wl.forEach(function(l,k){l.classList.toggle('auto',k===i);});},reset:function(){wl.forEach(function(l){l.classList.remove('auto');});}}
-];
-G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;g.fwd=true;});
-var locked=null,lockY=0,lastStep=0,dir=1,prevY=scrollY;
-function lock(g){locked=g;lockY=scrollY;}
-function unlock(){locked=null;}
-function settled(g,vh){var z=+g.el.dataset.z||1,st=parseFloat(getComputedStyle(g.el).top)*z||0,r=g.el.getBoundingClientRect().top;
-return {on:r<=st+3&&(!g.next||g.next.getBoundingClientRect().top>=vh*0.9),off:r>st+vh*0.08};}
-function tick(){var vh=innerHeight;
-G.forEach(function(g){var s=settled(g,vh);
-if(s.on&&!locked){
- if(g.state==='idle'){
-  if(dir>0){g.state='wait';g.fwd=true;lock(g);g.t=setTimeout(function(){g.state='active';g.i=0;g.show(0);hold(g);},1200);}
-  else{g.state='wait';g.fwd=false;lock(g);g.t=setTimeout(function(){g.state='active';g.i=g.n-1;g.show(g.i);},400);}
- }else if(g.state==='done'&&dir<0){
-  // coming back up into a finished card: it holds the page again, at its last item, and walks backwards
-  g.state='active';g.fwd=false;g.i=g.n-1;g.show(g.i);lock(g);
- }
-}else if(g.state!=='idle'&&s.off){clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();}
-});}
-// forward: at the last item hold 0.8s, then free the page
-function hold(g){clearTimeout(g.t);if(g.fwd&&g.i===g.n-1&&g.state==='active'){g.t=setTimeout(function(){if(g.state!=='active')return;g.state='done';if(g.el!==take)g.show(g.n);if(locked===g)unlock();},800);}}
-function step(d){
-var g=locked;if(!g)return false;
-if(g.state==='wait')return true;
-var now=Date.now();if(now-lastStep<800)return true;
-if(d>0){
- if(g.i<g.n-1){g.i++;g.show(g.i);lastStep=now;hold(g);return true;}
- if(g.fwd)return true;
- // reverse entry, scrolling down again from the last item: the card is done, let the page go
- clearTimeout(g.t);g.state='done';if(g.el!==take)g.show(g.n);unlock();return false;}
-if(g.i>0){clearTimeout(g.t);g.fwd=false;g.i--;g.show(g.i);lastStep=now;return true;}
-// above the first item: let the page go back up
-clearTimeout(g.t);g.state='released';g.reset();unlock();return false;}
-addEventListener('wheel',function(e){if(!locked&&e.deltaY<-2&&Math.abs(e.deltaX)<=Math.abs(e.deltaY)){dir=-1;var was=locked;tick();if(locked&&!was){lastStep=Date.now();e.preventDefault();return;}}if(!locked)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(Math.abs(e.deltaY)<2)return;if(step(e.deltaY>0?1:-1))e.preventDefault();},{passive:false});
-addEventListener('keydown',function(e){if(!locked||e.target.closest&&e.target.closest('input,textarea,select'))return;
-var d=({ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1})[e.key];if(!d)return;if(step(d))e.preventDefault();});
-// momentum or a dragged scrollbar must not move the page while a card holds it
-addEventListener('scroll',function(){if(locked&&Math.abs(scrollY-lockY)>2){scrollTo({top:lockY,behavior:'instant'});return;}if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY;}req();},{passive:true});
-var raf=0;function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});}
-addEventListener('resize',req);addEventListener('load',req);req();
-})();
-// every card must fit in one screen: a card taller than the screen sticks by its bottom edge and its top
-// (title, "All work") gets cut off. If a card's content would be taller than the screen, scale the card down
-// just enough to fit (usually a few percent). Phones skip this: there the cards are plain sections.
+'use strict';
+function $(sel,root){return (root||document).querySelector(sel);}
+function $$(sel,root){return [].slice.call((root||document).querySelectorAll(sel));}
+var html=document.documentElement,take=$('#take'),pn=$('#pn');
+var laptop=matchMedia('(min-width:768px)').matches&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 1. Fit: every card must fit in one screen. A card taller than the screen sticks by its bottom edge and its top
+   (title, "All work") gets cut off, so a too-tall card is scaled down just enough (usually a few percent).
+   Phones skip this: there the cards are plain sections. */
+var cards=$$('.k');
 function fit(){
-var vh=window.innerHeight;
-cards.forEach(function(c){
-c.style.zoom='';c.style.removeProperty('--z');
-if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
-var kids=[].filter.call(c.children,function(x){return x.id!=='hv'}),last=kids[kids.length-1];
-// --z lets the "All work" link undo the zoom, so it is the same size and place on every card
-var z=1,n;
-for(n=0;n<3;n++){c.style.zoom='';c.style.setProperty('--z',z);
-var cr=c.getBoundingClientRect(),lr=last.getBoundingClientRect();
-var need=lr.bottom-cr.top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
-z=need>vh+1?vh/need:1;}
-c.style.setProperty('--z',z);
-if(z<1)c.style.zoom=z.toFixed(4);
-c.dataset.z=z;
-var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;
-c.style.top=((h+base>vh?vh-h:base)/z)+'px';
+  var vh=innerHeight;
+  cards.forEach(function(c){
+    c.style.zoom='';c.style.removeProperty('--z');
+    if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
+    var kids=[].filter.call(c.children,function(x){return x.id!=='hv';}),last=kids[kids.length-1],z=1;
+    // --z lets the "All work" link undo the zoom, so it is the same size and place on every card
+    for(var n=0;n<3;n++){
+      c.style.zoom='';c.style.setProperty('--z',z);
+      var need=last.getBoundingClientRect().bottom-c.getBoundingClientRect().top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
+      z=need>vh+1?vh/need:1;
+    }
+    c.style.setProperty('--z',z);
+    if(z<1)c.style.zoom=z.toFixed(4);
+    c.dataset.z=z;
+    var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;
+    c.style.top=((h+base>vh?vh-h:base)/z)+'px';
+  });
+}
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+// have the handwriting ready before the first note is shown
+if(document.fonts&&document.fonts.load)document.fonts.load('22px "Kritika Hand"');
+
+/* 2. Cursor: the viewfinder cursor steps aside over the cards, and the normal arrow takes over */
+(function(){
+  var px=-1,py=-1;
+  function set(el){html.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
+  addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
+  addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true}); // a scroll moves a card under a still pointer too
+})();
+
+/* 3. Proof: a hovered (or focused) card's penned note is written top right */
+function showNote(text){if(!pn)return;if(text){pn.textContent=text;pn.classList.add('show');}else pn.classList.remove('show');}
+$$('.ev .m[data-note]').forEach(function(m){
+  function on(){showNote(m.dataset.note);}function off(){showNote('');}
+  m.addEventListener('mouseenter',on);m.addEventListener('focus',on);m.addEventListener('mouseleave',off);m.addEventListener('blur',off);
 });
+
+/* 4. Takeaways text: every letter is a two-high strip so it can roll when lit (screen readers get the plain sentence) */
+function cell(ch,cls){return '<span class="c'+(cls||'')+'"><span class="r"><i>'+ch+'</i><i>'+ch+'</i></span></span>';}
+function plain(el){return el.textContent.replace(/\s+/g,' ').trim();}
+// a numbered line: the number is bold and static, alternate words roll back instead of forward
+function splitLine(el){
+  var t=plain(el);el.setAttribute('aria-label',t);
+  el.innerHTML=t.split(' ').map(function(w,wi){
+    return '<span class="w'+(wi===0?' nn':'')+(wi%2?' dn':'')+'" aria-hidden="true">'+w.split('').map(function(ch){return cell(ch);}).join('')+'</span>';
+  }).join(' ');
 }
-// each takeaway line is split into letters so it can roll on hover (screen readers get the plain sentence)
-function split(el){
-var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
-el.setAttribute('aria-label',t);
-el.innerHTML=t.split(' ').map(function(w,wi){
-return '<span class="w'+(wi===0?' nn':'')+(wi%2?' dn':'')+'" aria-hidden="true">'+w.split('').map(function(ch){
-return '<span class="c"><span class="r" style="--d:'+(k++)+'"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
-}).join('')+'</span>';
-}).join(' ');
-}
-var lines=[].slice.call(document.querySelectorAll('.wall .s'));
-lines.forEach(split);
-// the Takeaways title rolls alternate letters; "what i learnt" and "my failures" roll alternate words.
-// The text is wrapped in an inline span so the hover area is the words, not the whole row; screen readers get the plain text.
+// a heading: the title rolls alternate letters; the small headings roll alternate words. The text sits in an inline span
+// so the hover area is the words, not the whole row.
 function splitHead(el,byChar){
-var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
-el.classList.add('hl');
-el.innerHTML='<span class="sr">'+t+'</span><span class="rl" aria-hidden="true">'+t.split(' ').map(function(w,wi){
-return '<span class="w'+(!byChar&&wi%2?' dn':'')+'">'+w.split('').map(function(ch){
-var odd=byChar&&(k++%2);
-return '<span class="c'+(odd?' dn':'')+'"><span class="r"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
-}).join('')+'</span>';
-}).join(' ')+'</span>';
-return el.querySelector('.rl');
+  var t=plain(el),k=0;el.classList.add('hl');
+  el.innerHTML='<span class="sr">'+t+'</span><span class="rl" aria-hidden="true">'+t.split(' ').map(function(w,wi){
+    return '<span class="w'+(!byChar&&wi%2?' dn':'')+'">'+w.split('').map(function(ch){return cell(ch,byChar&&(k++%2)?' dn':'');}).join('')+'</span>';
+  }).join(' ')+'</span>';
+  return $('.rl',el);
 }
-var heads=[splitHead(take.querySelector('.ktl'),true)].concat([].slice.call(take.querySelectorAll('.half .g')).map(function(g){return splitHead(g,false)}));
-lines=lines.concat(heads);
-// a line lights up once when the pointer enters it, and stays lit until the pointer is really outside the line.
-// (Plain :hover flickered: the rolling letters slide in and out under a pointer resting on a line's edge,
-// so the hover kept dropping and the roll kept restarting.)
-function inside(el,x,y){var rs=el.classList.contains('rl')?el.querySelectorAll('.c'):el.getClientRects();if(rs[0]&&rs[0].getBoundingClientRect)rs=[].map.call(rs,function(c){return c.getBoundingClientRect()});for(var i=0;i<rs.length;i++){var r=rs[i];if(x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2)return true;}return false;}
-lines.forEach(function(s){s.addEventListener('mouseenter',function(){s.classList.add('on')});});
-take.addEventListener('mousemove',function(e){lines.forEach(function(s){if(s.classList.contains('on')&&!inside(s,e.clientX,e.clientY))s.classList.remove('on');});});
-take.addEventListener('mouseleave',function(){lines.forEach(function(s){s.classList.remove('on')});});
-document.getElementById('top').addEventListener('click',function(){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
-// the "Hover" label follows the mouse in Takeaways only, and hides over the lines, buttons and headings
-var over=false;
-function move(e){
-var z=+take.dataset.z||1;hv.style.transform='translate('+(e.clientX+16)/z+'px,'+(e.clientY+18)/z+'px)';
-over=!!(e.target.closest&&e.target.closest('.s,button,.ktl,.g'));
-hv.classList.toggle('show',!over);
+var lines=$$('.wall .s');lines.forEach(splitLine);
+var lit=lines.concat([splitHead($('.ktl',take),true)],$$('.half .g',take).map(function(g){return splitHead(g,false);}));
+
+/* 5. Takeaways hover: a line lights up once when the pointer enters it and stays lit until the pointer is really outside.
+   (Plain :hover flickered: the rolling letters slide in and out under a pointer resting on a line's edge.) */
+function inside(el,x,y){
+  var rects=el.classList.contains('rl')?$$('.c',el).map(function(c){return c.getBoundingClientRect();}):[].slice.call(el.getClientRects());
+  return rects.some(function(r){return x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2;});
 }
-take.addEventListener('mousemove',move);
-take.addEventListener('mouseleave',function(){hv.classList.remove('show')});
-window.addEventListener('resize',fit);
-window.addEventListener('load',fit);
-fit();
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+lit.forEach(function(el){el.addEventListener('mouseenter',function(){el.classList.add('on');});});
+take.addEventListener('mousemove',function(e){lit.forEach(function(el){if(el.classList.contains('on')&&!inside(el,e.clientX,e.clientY))el.classList.remove('on');});});
+take.addEventListener('mouseleave',function(){lit.forEach(function(el){el.classList.remove('on');});});
+// the small "Hover" label follows the mouse in Takeaways, and hides over the lines, buttons and headings
+var hv=$('#hv');
+take.addEventListener('mousemove',function(e){
+  var z=+take.dataset.z||1;hv.style.transform='translate('+(e.clientX+16)/z+'px,'+(e.clientY+18)/z+'px)';
+  hv.classList.toggle('show',!(e.target.closest&&e.target.closest('.s,button,.ktl,.g')));
+});
+take.addEventListener('mouseleave',function(){hv.classList.remove('show');});
+$('#top').addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+
+/* 6. Walkthrough (laptops only): each card holds the page until it has lit all its items, one scroll step per item.
+   - the card must settle on screen first; 1.2s later the first item lights (Story tile, Proof card, Takeaways line)
+   - then every scroll step (wheel, arrow, space, page keys) lights the next one; the page stays put
+   - after the last item it holds 0.8s, then the page is free and the next card comes up
+   - scrolling back up into a finished card holds the page again at its last item and walks backwards;
+     one more step up past the first item releases the page.
+   Phones, touch and reduced motion keep the plain layout. */
+if(!laptop)return;
+var sg=$('.sg'),ev=$('.ev'),story=$('#story'),proof=$('#proof');
+if(!sg||!ev||!story||!proof)return;
+html.classList.add('kdrive');
+$$('img',ev).forEach(function(i){i.loading='eager';}); // no lazy loading while the row slides
+
+// our own eased slide: one steady 650ms move per step (the browser's smooth scroll stuttered next to the zoom)
+var slideRaf=0;
+function slide(to,instant){
+  cancelAnimationFrame(slideRaf);
+  var from=ev.scrollLeft;if(instant){ev.scrollLeft=to;return;}
+  var t0=performance.now();
+  (function f(now){var k=Math.min(1,(now-t0)/650),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;ev.scrollLeft=from+(to-from)*e;if(k<1)slideRaf=requestAnimationFrame(f);})(t0);
+}
+var tiles=$$('.sg>*'),proofCards=$$('.m',ev),takeLines=lines,curCard=null;
+function setCard(m){
+  if(curCard)curCard.classList.remove('cur');curCard=m;
+  if(!m){showNote('');return;}
+  m.classList.add('cur');showNote(m.dataset.note);
+  var er=ev.getBoundingClientRect(),r=m.getBoundingClientRect();
+  slide(ev.scrollLeft+(r.left+r.width/2)-(er.left+er.width/2));
+}
+// the three cards: how to show item i (i = n means "all done"), and how to clear
+var G=[
+  {el:story,next:proof,n:tiles.length,
+   show:function(i){sg.classList.toggle('spotting',i<tiles.length);tiles.forEach(function(t,k){t.classList.toggle('spot',k===i);});},
+   reset:function(){sg.classList.remove('spotting');tiles.forEach(function(t){t.classList.remove('spot');});}},
+  {el:proof,next:take,n:proofCards.length,
+   show:function(i){setCard(proofCards[Math.min(i,proofCards.length-1)]);},
+   reset:function(){setCard(null);slide(0,true);}},
+  {el:take,next:null,n:takeLines.length,
+   show:function(i){takeLines.forEach(function(l,k){l.classList.toggle('auto',k===i);});},
+   reset:function(){takeLines.forEach(function(l){l.classList.remove('auto');});}}
+];
+// state per card: idle, wait (settling), active, done, released (scrolled up out of it)
+G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;g.fwd=true;});
+
+var locked=null,lastStep=0,dir=1,prevY=scrollY;
+// freezing the page (rather than scrolling it back after every nudge) keeps the card from flickering at the top
+function lock(g){locked=g;html.style.overflow='hidden';}
+function unlock(){locked=null;html.style.overflow='';}
+function finish(g){clearTimeout(g.t);g.state='done';if(g.el!==take)g.show(g.n);unlock();}
+function release(g){clearTimeout(g.t);g.state='released';g.reset();unlock();}
+
+// is the card stuck at the top with nothing covering it (on), or has it moved down off its stuck place (off)?
+function position(g,vh){
+  var z=+g.el.dataset.z||1,stuck=parseFloat(getComputedStyle(g.el).top)*z||0,top=g.el.getBoundingClientRect().top;
+  return {on:top<=stuck+3&&(!g.next||g.next.getBoundingClientRect().top>=vh*0.9),off:top>stuck+vh*0.08};
+}
+function tick(){
+  var vh=innerHeight;
+  G.forEach(function(g){
+    var p=position(g,vh);
+    if(p.on&&!locked){
+      if(g.state==='idle'){
+        g.state='wait';g.fwd=dir>0;lock(g);
+        g.t=setTimeout(function(){g.state='active';g.i=g.fwd?0:g.n-1;g.show(g.i);hold(g);},g.fwd?1200:400);
+      }else if(g.state==='done'&&dir<0){
+        g.state='active';g.fwd=false;g.i=g.n-1;g.show(g.i);lock(g);
+      }
+    }else if(g.state!=='idle'&&p.off){
+      clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();
+    }
+  });
+}
+// going forward, at the last item: hold 0.8s, then free the page
+function hold(g){
+  clearTimeout(g.t);
+  if(g.fwd&&g.i===g.n-1&&g.state==='active')g.t=setTimeout(function(){if(g.state==='active')finish(g);},800);
+}
+// one scroll step while a card holds the page. Returns true when the step was used up (the page must not scroll).
+function step(d){
+  var g=locked;if(!g)return false;
+  if(g.state==='wait')return true;
+  var now=Date.now();if(now-lastStep<800)return true;
+  if(d>0){
+    if(g.i<g.n-1){g.i++;g.show(g.i);lastStep=now;hold(g);return true;}
+    if(g.fwd)return true;          // forward: the 0.8s hold is running
+    finish(g);return false;        // walking back, then scrolling down from the last item: let the page go
+  }
+  if(g.i>0){clearTimeout(g.t);g.fwd=false;g.i--;g.show(g.i);lastStep=now;return true;}
+  release(g);return false;         // above the first item: the page goes back up
+}
+addEventListener('wheel',function(e){
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||Math.abs(e.deltaY)<2)return;   // sideways or tiny: leave it
+  if(!locked&&e.deltaY<0){                                                  // first step up into a finished card: grab it now
+    dir=-1;tick();
+    if(locked){lastStep=Date.now();e.preventDefault();return;}
+  }
+  if(step(e.deltaY>0?1:-1))e.preventDefault();
+},{passive:false});
+addEventListener('keydown',function(e){
+  if(!locked||(e.target.closest&&e.target.closest('input,textarea,select')))return;
+  var d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];
+  if(d&&step(d))e.preventDefault();
+});
+var raf=0;
+function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});}
+addEventListener('scroll',function(){if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY;}req();},{passive:true});
+addEventListener('resize',req);addEventListener('load',req);req();
 })();
 </script>
