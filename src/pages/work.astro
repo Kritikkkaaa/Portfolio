@@ -407,17 +407,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   stops.addEventListener('pointerout',function(e){var t=e.target.closest('[data-k]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hot(t.dataset.k,false);});
   stops.addEventListener('focusin',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,true);});
   stops.addEventListener('focusout',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,false);});
-  // every 5 seconds one stop pulses: its line fades in for about 2.5s, then goes. Laptops with a mouse only; never while you hover a stop.
+  // one stop at a time: 1s of nothing, then the stop shows its line for 3s, then the next one; after the last it starts over.
+  // Laptops with a mouse only; it waits while you hover a stop.
   (function(){
     if(!matchMedia('(hover:hover) and (min-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var i=0,live=null;
-    setInterval(function(){
-      if(document.hidden||stops.querySelector('.tx:hover,.dd:hover,.tx:focus-within'))return;
+    var i=0,k=null;
+    function hovering(){return stops.querySelector('.tx:hover,.dd:hover,.tx:focus-within');}
+    function show(){
+      if(document.hidden||hovering()){setTimeout(show,500);return;}
       var keys=[],seen={};[].forEach.call(stops.querySelectorAll('.tx[data-k]'),function(e){if(!seen[e.dataset.k]){seen[e.dataset.k]=1;keys.push(e.dataset.k);}});
-      if(!keys.length)return;
-      var k=keys[i++%keys.length];live=k;hot(k,true);
-      setTimeout(function(){if(live===k&&!stops.querySelector('.tx[data-k="'+k+'"]:hover,.dd[data-k="'+k+'"]:hover'))hot(k,false);},2500);
-    },5000);
+      if(!keys.length){setTimeout(show,1000);return;}
+      k=keys[i++%keys.length];hot(k,true);
+      setTimeout(function(){hot(k,false);setTimeout(show,1000);},3000);
+    }
+    setTimeout(show,1000);
   })();
   addEventListener('resize',layout);
   setTab('all',true);
