@@ -154,28 +154,31 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
   .kback{display:none}
   .dwell{display:none}
   .sg .trail{display:none}
+  .k>p.hint{display:none}
   /* Proof on phones: note, then the tabs in a swipeable row, then the screens one under another */
   #proof{height:auto}
   #proof .pnt{position:static;bottom:auto;width:auto;margin:0 0 26px;text-align:center;font-size:22px}
   .ptabs{position:relative;left:auto;top:auto;transform:none;flex-direction:row;gap:22px;max-width:100%;overflow-x:auto;scrollbar-width:none;margin-bottom:24px}
   .ptabs button{flex:none}
   .ptabs .ind{transition:none}
-  .pstage{flex:none;align-self:center;margin:0;width:100%;container-type:normal;justify-content:center}
-  .pd{--pw:min(76vw,320px);--gap:16px;width:100%;justify-content:center}
-  .pd.on{flex-direction:column;align-items:center}
-  .pc.am,.pc.pmr,.pd.wa .pc{width:100%;max-width:360px;margin:0}
-  .wrow{flex-direction:column;gap:32px}
-  .wone{width:100%}
-  .pc.pmr{margin-top:40px}
-  .pc.pmr .push{left:0}
-  .push{width:100%;height:auto;min-height:74px;font-size:14px;padding:10px 14px}
-  .scr{flex-direction:column}
-  /* Thinking on phones: the cards one under another, each with its note */
+  /* each day's screens sit in one row and swipe sideways, the next one peeking in */
+  .pstage{flex:none;align-self:center;margin:0 -24px;width:calc(100% + 48px);container-type:normal;justify-content:flex-start}
+  .pd{--pw:min(76vw,320px);--gap:36px;width:100%}
+  .pd.on{flex-direction:row;align-items:flex-start;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50vw - var(--pw)/2)}
+  .pd.on::-webkit-scrollbar{display:none}
+  .pc{flex:none}
+  .pc.am{width:var(--pw)}
+  .pc.pmr{width:calc(var(--pw)*2 + var(--gap));margin:0 0 0 var(--gap)}
+  .pd.wa .pc{width:auto;margin:0}
+  .wrow{gap:var(--gap)}
+  .push{width:min(100%,calc(var(--pw) + 64px));height:auto;min-height:74px;font-size:14px;padding:10px 14px}
+  .scr img{scroll-snap-align:center}
+  /* Thinking on phones: the cards swipe sideways, each with its note under it */
   #take{height:auto}
-  .tx{flex:none;align-self:center;margin:0;width:100%;container-type:normal;flex-direction:column;align-items:center;gap:32px;overflow:visible}
-  .tx>*{--cw:min(100%,420px)}
+  .tx{flex:none;align-self:stretch;margin:0 -24px;width:auto;container-type:normal;align-items:flex-start;gap:16px;padding:0 calc(50vw - min(82vw,420px)/2)}
+  .tx>*{--cw:min(82vw,420px)}
   .tx::before,.tx::after{content:none}
-  .tw{width:100%;max-width:420px}
+  .tw{flex:none;width:var(--cw)}
   .tc{border-radius:22px}
   .tc figcaption{bottom:2.5%;font-size:clamp(12px,3.6vw,16px)}
   .tnt{display:none}

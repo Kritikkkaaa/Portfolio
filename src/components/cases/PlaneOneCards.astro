@@ -26,7 +26,7 @@
 /* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
 /* it takes its own strip at the top of every card (same gap on all three), and holds 16px from the top of the screen
    while its card is on screen, so it is never cut off when a tall card scrolls up */
-.kback{position:sticky;z-index:2;top:16px;align-self:flex-start;margin:calc(16px - clamp(32px,6vh,64px)) 0 8px 4px;font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u,1px));color:inherit;opacity:.7;transition:opacity .2s}
+.kback{position:sticky;z-index:2;top:calc(16px/var(--z,1));align-self:flex-start;margin:calc(16px/var(--z,1) - clamp(32px,6vh,64px)) 0 8px calc(28px/var(--z,1) - 24px);font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u,1px)/var(--z,1));color:inherit;opacity:.7;transition:opacity .2s}
 .kback u{text-underline-offset:4px;text-decoration-thickness:1px}
 .kback:hover,.kback:focus-visible{opacity:1}
 
@@ -117,6 +117,14 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
   .ev{flex:none}
   .ev .pw{height:auto;max-height:none}
   .ev .pw .m{flex:none;height:auto}
+  /* proof: every note sits above its post, and all posts start on one line */
+  .ev{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);grid-template-rows:auto auto;align-items:start;align-content:start;column-gap:clamp(14px,2vw,28px);row-gap:0}
+  .ev .pw{display:grid;grid-row:span 2;grid-template-rows:subgrid;width:auto}
+  .ev .pw .pnote{grid-row:1;margin:0 4px 6px;align-self:start}
+  .ev .pw .m{grid-row:2;align-self:start}
+  /* takeaways: a plain numbered list, one per line */
+  .wall .s{display:block;margin:0 0 .8em}
+  #story>.hint,.hint .dn{display:none}
 }
 /* phones and touch screens: no motion. Story tiles and takeaways are plain text; proof screenshots show whole */
 @media (hover:none),(max-width:767px){
@@ -166,7 +174,7 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 <div class="pw" role="listitem"><a class="m" data-note="Helped people understand Plane One without pushing an agenda." href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" width="1100" height="1604" alt="Founders' letter: the post" loading="lazy"><span class="cp">Founders' letter</span></a><p class="pnote">Helped people understand Plane One without pushing an agenda.</p></div>
 <div class="pw" role="listitem"><a class="m" data-note="Kept self-hosters coming back with updates made for them." href="https://x.com/planepowers/status/1807803829427020211" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%)"><img src="/work/plane-one-campaign/img/proof-updates.jpg" width="1100" height="1376" alt="Self-hosted updates: the post" loading="lazy"><span class="cp">Self-hosted updates</span></a><p class="pnote">Kept self-hosters coming back with updates made for them.</p></div>
 </div>
-<p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof &nbsp;&bull;&nbsp; Scroll down to read my takeaways</p>
+<p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof<span class="dn"> &nbsp;&bull;&nbsp; Scroll down to read my takeaways</span></p>
 </section>
 <div class="dwell" aria-hidden="true"></div>
 
@@ -210,12 +218,16 @@ var take=document.getElementById('take'),hv=document.getElementById('hv');
 function fit(){
 var vh=window.innerHeight;
 cards.forEach(function(c){
-c.style.zoom='';
+c.style.zoom='';c.style.removeProperty('--z');
 if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
 var kids=[].filter.call(c.children,function(x){return x.id!=='hv'}),last=kids[kids.length-1];
+// --z lets the "All work" link undo the zoom, so it is the same size and place on every card
+var z=1,n;
+for(n=0;n<3;n++){c.style.zoom='';c.style.setProperty('--z',z);
 var cr=c.getBoundingClientRect(),lr=last.getBoundingClientRect();
 var need=lr.bottom-cr.top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
-var z=need>vh+1?vh/need:1;
+z=need>vh+1?vh/need:1;}
+c.style.setProperty('--z',z);
 if(z<1)c.style.zoom=z.toFixed(4);
 c.dataset.z=z;
 var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;

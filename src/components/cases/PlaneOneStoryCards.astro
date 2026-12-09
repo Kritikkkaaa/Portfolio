@@ -1,0 +1,302 @@
+---
+// Plane One case study, second fold onwards: Kritika's card stack (from her artifact "Plane One case study", Dec 2026).
+// Story, Proof and Takeaways each fill the screen and slide up over the one before as you scroll;
+// the first fold (CaseStudyCover) is the bottom card of the stack. The motion:
+//  - Story: a tile lifts a little under the pointer (the earlier tilt and ink circle were removed, Dec 2026)
+//  - Proof: a sideways scroll of cards that grow on hover and show their caption (empty for now)
+//  - Takeaways: the lines light up on hover with a letter-by-letter roll, and a small "Hover" label follows the mouse
+// Our fonts only: Marcellus for headings and text. Phones and narrow windows: plain sections, no stacking.
+---
+<style is:inline>
+/* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
+/* every card is one screen tall, so none is ever taller than the screen (a taller card sticks by its bottom and its top gets cut off) */
+.k{position:sticky;top:calc(var(--i)*14px);min-height:100vh;min-height:100svh;box-sizing:border-box;border-radius:24px 24px 0 0;padding:clamp(32px,6vh,64px) 24px;display:flex;flex-direction:column;align-items:center;font-family:Marcellus,Georgia,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.k *{box-sizing:border-box}
+.k h2,.k h3,.k p{margin:0}
+.k h2{text-wrap:balance}
+.k .ktl{font-size:clamp(34px,min(6vw,8vh),72px);font-weight:400;letter-spacing:-.01em;margin-bottom:clamp(18px,3.5vh,40px);text-align:center;line-height:1.05}
+.k .in{width:100%;max-width:min(1000px,100%);flex:1;display:flex;flex-direction:column}
+.k :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.k .hint{margin:clamp(12px,2vh,22px) 0 0;font:inherit;font-size:clamp(14px,1.9vh,17px);color:var(--hc,#808080);background:none;border:0;padding:0;text-align:center}
+.k button.hint{cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.4em}
+.k button.hint svg{width:1em;height:1em;flex:none}
+.dwell{height:90vh}
+@media (prefers-reduced-motion:reduce){.k *,.k *::before,.k *::after{animation:none!important;transition:none!important}}
+
+/* "← All work" sits on every card in the same spot as on the first fold, in that card's own text colour */
+/* it takes its own strip at the top of every card (same gap on all three), and holds 16px from the top of the screen
+   while its card is on screen, so it is never cut off when a tall card scrolls up */
+.kback{position:sticky;z-index:2;top:calc(16px/var(--z,1));align-self:flex-start;margin:calc(16px/var(--z,1) - clamp(32px,6vh,64px)) 0 8px calc(28px/var(--z,1) - 24px);font-family:'EB Garamond',Georgia,serif;font-size:calc(22*var(--u,1px)/var(--z,1));color:inherit;opacity:.7;transition:opacity .2s}
+.kback u{text-underline-offset:4px;text-decoration-thickness:1px}
+.kback:hover,.kback:focus-visible{opacity:1}
+
+/* Story: warm launch colours, taken from the rocket photo's flame and smoke */
+#story{--sg:#F3E8DC;--sd:#4A1E24;--sm:#C9845F;background:var(--sg);color:var(--sd);z-index:1}
+.sg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,20px)}
+.sb:nth-child(2){background:#F6D9BF}
+.sb{background:#FBF2E8;border-radius:20px;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,36px);font-size:clamp(17px,2.5vh,25px);line-height:1.5}
+.sb h3{font-size:clamp(19px,2.9vh,30px);font-weight:700;margin-bottom:8px}
+.sb p+p{margin-top:.6em}
+.sb ul{margin:0;padding-left:1.1em}
+.sb li+li{margin-top:.45em}
+.sb.wide{grid-column:1/-1;background:#EFC4A2;display:flex;flex-direction:column;justify-content:flex-start}
+.sb.wide h3{font-size:clamp(24px,4vh,42px);margin-bottom:12px}
+.cal{grid-column:1/-1;background:var(--sd);color:#FBEFE3;border-radius:20px;padding:clamp(20px,3.4vh,36px) clamp(22px,3vw,40px);display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+.cal .cw{flex:1;min-width:160px}
+.cal h3{font-size:clamp(22px,3.4vh,34px);font-weight:700}
+.cal .cw p{margin-top:6px;font-size:clamp(15px,2.2vh,21px);color:#E7B99A}
+.cal .st{text-align:center}
+.cal .num{font-size:clamp(40px,min(7vw,9vh),84px);font-weight:400;line-height:1.02;font-variant-numeric:tabular-nums}
+.cal .lb{font-size:clamp(13px,1.9vh,18px);color:#E7B99A}
+.sb,.cal{transition:transform .3s ease,box-shadow .3s ease}
+.sb:hover,.cal:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,30,36,.16)}
+@media (max-width:640px){.sg{grid-template-columns:1fr;grid-template-rows:none}.cal{gap:16px 32px;justify-content:flex-start}.cal .cw{flex:0 0 100%}.cal .st{text-align:left}}
+
+/* Proof */
+#proof{height:100vh;height:100svh;--pm:#5C1F2E;--pc:#F7EAE5;background:var(--pm);color:var(--pc);border-top:1px solid #7E3A4B;z-index:2}
+.ev{flex:1 1 0;min-height:0;width:calc(100% + 48px);margin:0 -24px;display:flex;align-items:center;gap:clamp(14px,2vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:clamp(28px,7vh,64px) max(24px,calc(50vw - var(--cw)/2));scrollbar-width:none;--cw:clamp(280px,36vw,480px)}
+.ev::-webkit-scrollbar{display:none}
+/* the proof cards take the height left between the title and the hint (was a fixed 64% of the screen, which overflowed) */
+.ev .m{flex:none;width:var(--cw);height:100%;max-height:700px;position:relative;border-radius:26px;border:0;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;color:#D9A9B3;font-size:15px;overflow:hidden;transition:transform .6s cubic-bezier(.22,.8,.2,1),box-shadow .6s}
+/* each proof card shows the post itself, from its top */
+.ev .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+/* the annotated pictures show whole, never cropped */
+.ev .m img.fit{object-fit:contain;object-position:center}
+.ev .m.zoom{cursor:zoom-in}
+/* the large view of an annotated picture */
+#lb{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;background:rgba(30,10,16,.88);padding:3vh 3vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+#lb button{position:absolute;top:14px;right:18px;all:unset;cursor:pointer;color:#F7EAE5;font-size:34px;line-height:1;padding:8px 12px}
+#lb button:focus-visible{outline:2px solid #F7EAE5;border-radius:8px}
+.ev .m:hover,.ev .m:focus-visible{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ev .m .cp{position:absolute;left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);background:var(--pm);color:var(--pc);padding:9px 20px;border-radius:999px;font-size:clamp(16px,2.3vh,22px);font-weight:400;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.ev .m:hover .cp,.ev .m:focus-visible .cp{opacity:1;transform:none}
+/* penned notes, in Kritika's handwriting. Each card sits in a .pw with its note under it; on screens with a mouse
+   that note is hidden and the hovered card's note is written in the space top right, beside the title */
+@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:block}
+.ev .pw{flex:none;width:var(--cw);height:100%;max-height:700px;display:flex;flex-direction:column;scroll-snap-align:center}
+.ev .pw .m{width:100%;flex:1 1 auto;min-height:0;max-height:none}
+.pnote{display:none;margin:12px 4px 0;font-family:'Kritika Hand',Marcellus,cursive;font-size:22px;line-height:1.3;color:var(--pc)}
+.pn{position:absolute;right:clamp(24px,4vw,64px);top:clamp(28px,5vh,56px);width:min(30vw,440px);margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:clamp(20px,3vh,30px);line-height:1.3;color:var(--pc);opacity:0;transform:translateY(6px) rotate(-1.5deg);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.pn.show{opacity:1;transform:rotate(-1.5deg)}
+@media (hover:none),(max-width:767px){.pn{display:none}.pnote{display:block}}
+@media (hover:none){.ev .m .cp{opacity:1;transform:none}}
+
+/* Takeaways */
+#take{--tm:#5C1F2E;--tu:#B795A5;background:#DCC7D2;color:var(--tm);border-top:1px solid #C7A9B8;z-index:3}
+#take .in{max-width:1000px;justify-content:stretch}
+.half{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vh,32px) 0}
+.half+.half{border-top:1px solid rgba(92,31,46,.25)}
+.half .g{font-size:clamp(20px,3.4vh,32px);font-weight:400;letter-spacing:-.01em;margin-bottom:clamp(10px,2vh,20px)}
+.wall{margin:0;font-size:max(calc(clamp(20px,3.4vh,32px) + 4px),clamp(22px,min(3.3vw,4.2vh),46px));line-height:1.18;font-weight:400;letter-spacing:-.01em}
+.wall .s{display:inline;margin-right:.75em;color:var(--tu);cursor:pointer;transition:color .7s ease}
+.wall .s.on,.wall .s:focus-visible{color:var(--tm);outline:none}
+.wall .w{display:inline-block;white-space:nowrap}
+.wall .w.nn{margin-right:.2em;font-weight:700;color:var(--tm)}
+.wall .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18;font-variant-numeric:tabular-nums}
+.wall .c .r{display:block}
+.wall .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.wall .w.dn .r{transform:translateY(-1.3em)}
+.wall .s.on .r,.wall .s:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.wall .s.on .w.dn .r,.wall .s:focus-visible .w.dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.hl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hl .rl{cursor:default}
+.hl .w{display:inline-block;white-space:nowrap}
+.hl .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.18}
+.hl .c .r{display:block}
+.hl .c .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.hl .dn .r{transform:translateY(-1.3em)}
+.hl .rl.on .r,.hl:focus-visible .r{transform:translateY(-1.3em);transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+.hl .rl.on .dn .r,.hl:focus-visible .dn .r{transform:none;transition:transform .75s cubic-bezier(.3,.7,.2,1)}
+#hv{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--tm);color:#F7EAE5;font-family:Marcellus,Georgia,serif;font-size:clamp(13px,1.8vh,16px);padding:4px 12px 5px;border-radius:999px;opacity:0;transition:opacity .2s}
+#hv.show{opacity:1}
+/* over the cards: the plain system cursor (the plum viewfinder disappears on the dark cards) */
+html.kc-on.kc-plain .kc-box{opacity:0 !important}
+html.kc-on.kc-plain,html.kc-on.kc-plain *{cursor:auto !important}
+html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc-on.kc-plain .wall .s{cursor:pointer !important}
+@media (hover:none){#hv{display:none}}
+
+/* phones and narrow windows: plain sections one after another, no stacking */
+@media (max-width:767px){
+  .k{position:relative;top:auto!important;min-height:0;border-radius:24px 24px 0 0}
+  .kback{display:none}
+  .dwell{display:none}
+  #proof{height:auto}
+  .ev{flex:none}
+  .ev .pw{height:auto;max-height:none}
+  .ev .pw .m{flex:none;height:auto}
+  #story>.hint,.hint .dn{display:none}
+}
+/* phones and touch screens: no motion. Story tiles and takeaways are plain text; proof screenshots show whole */
+@media (hover:none),(max-width:767px){
+  .sb,.cal{transition:none}
+  .sb:hover,.cal:hover{transform:none;box-shadow:none}
+  .wall .s{color:var(--tm);cursor:default}
+  .wall .r,.hl .r{transition:none!important}
+  .ev{--cw:min(82vw,420px)}
+  .ev .pw{height:auto;max-height:none}
+  .ev .pw .m{flex:none;height:auto;max-height:none;display:block}
+  .ev .m:hover,.ev .m:focus-visible{transform:none;box-shadow:none}
+  .ev .m img{position:static;display:block;height:auto}
+  .pnote{text-align:center}
+  #hv{display:none}
+}
+</style>
+
+<section class="k" id="story" style="--i:1" aria-label="Story">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Story</h2>
+<div class="in"><div class="sg">
+<div class="sb"><h3>The situation</h3><ul><li>Plane One was a one-time fee for self-hosted users</li><li>People were interested, but not at the pace we wanted</li><li>The catch? Subscriptions are the trend, so a one-time fee felt too good to trust</li></ul></div>
+<div class="sb"><h3>What I figured out</h3><ul><li>I spoke to 5 users who had already bought.</li><li>So pricing wasn't the problem. Trust was, and a feature list wouldn't fix that.</li><li>People needed to know why we were doing it, so the letter became about intent, not the plan.</li></ul></div>
+<div class="sb wide"><h3>What I did</h3><ul><li>Researched competitor reviews to understand the frustration about pricing</li><li>Read one-time-paid announcements from ONCE (37signals) and Jira Server (Atlassian)</li><li>Wrote a 500-word first draft focused only on why the Founder did it</li><li>Edited it so it reads: The industry's problem → Plane One's promise → Why it's safe to trust</li></ul></div>
+<div class="cal">
+<div class="cw"><h3>What happened</h3><p>It landed views, but it didn't bring paid users.</p></div>
+<div class="st"><div class="num">3,426</div><div class="lb">views on X</div></div>
+<div class="st"><div class="num">5,530</div><div class="lb">visits to the landing page (excluding X)</div></div>
+</div>
+</div></div>
+<p class="hint" style="--hc:#9A8577">Scroll to see the proof</p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="proof" style="--i:2" aria-label="Proof">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Proof</h2>
+<p class="pn" id="pn" aria-hidden="true"></p>
+<div class="ev" role="list">
+<!-- proof: the letter on X, then two annotated pictures of it. Their notes are written on the pictures -->
+<div class="pw" role="listitem"><a class="m" data-note="I wrote the whole letter in two days." href="https://x.com/planepowers/status/1791479812298817719" target="_blank" rel="noopener" style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img src="/work/plane-one-campaign/img/proof-letter.jpg" width="1100" height="1604" alt="The letter: the post" loading="lazy"><span class="cp">The letter</span></a><p class="pnote">I wrote the whole letter in two days.</p></div>
+<div class="pw" role="listitem"><div class="m" data-note="Why: I spoke about why we were doing this." style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img class="fit" src="/work/plane-one-storytelling/img/proof-catch22.webp" width="1230" height="1674" alt="The letter, annotated: the Catch 22 reference" loading="lazy"></div><p class="pnote">Why: I spoke about why we were doing this.</p></div>
+<div class="pw" role="listitem"><div class="m" data-note="What: all cards on the table. This is what Plane One promises you." style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img class="fit" src="/work/plane-one-storytelling/img/proof-attempt.webp" width="1230" height="1594" alt="The letter, annotated: why it says attempt" loading="lazy"></div><p class="pnote">What: all cards on the table. This is what Plane One promises you.</p></div>
+<div class="pw" role="listitem"><div class="m" data-note="How: reassurance. It's safe to trust, and look who has done it before." style="background:radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%),linear-gradient(160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%)"><img class="fit" src="/work/plane-one-storytelling/img/proof-jira-once.webp" width="1220" height="1682" alt="The letter, annotated: Jira for familiarity and ONCE as inspiration" loading="lazy"></div><p class="pnote">How: reassurance. It's safe to trust, and look who has done it before.</p></div>
+</div>
+<p class="hint" style="--hc:#B49AA3">Scroll horizontally to see more proof<span class="dn"> &nbsp;&bull;&nbsp; Scroll down to read my takeaways</span></p>
+</section>
+<div class="dwell" aria-hidden="true"></div>
+
+<section class="k" id="take" style="--i:3" aria-label="Takeaways">
+<a class="kback" href="/work">← <u>All work</u></a>
+<h2 class="ktl">Takeaways</h2>
+<div class="in">
+<div class="half"><div class="g">my failures</div><p class="wall">
+<span class="s" tabindex="0">01 The letter didn't convert. I had views and Twitter saves, but people didn't buy.</span>
+<span class="s" tabindex="0">02 I wrote a letter with no CTA and posted it with no CTA. People read it, but nothing told them what to do next.</span>
+<span class="s" tabindex="0">03 The tweet showed the whole letter as one small screenshot. In a feed the text is hard to read, so the post leaned on people clicking through.</span>
+</p></div>
+<div class="half"><div class="g">what i learnt</div><p class="wall">
+<span class="s" tabindex="0">04 Read more on the intent with which you're telling a story, and then go read Notion's work.</span>
+<span class="s" tabindex="0">05 Work on distribution. The letter could have exploded on Hacker News, because that's the persona.</span>
+</p></div>
+</div>
+<button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
+<div id="hv" aria-hidden="true">Hover</div>
+</section>
+
+<script is:inline>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.k'));
+// have the handwriting ready before the first note is shown (on a laptop no note is on screen until a hover)
+if(document.fonts&&document.fonts.load)document.fonts.load('22px "Kritika Hand"');
+// Proof: the hovered (or focused) card's penned note is written top right
+(function(){var pn=document.getElementById('pn');if(!pn)return;
+[].forEach.call(document.querySelectorAll('.ev .m[data-note]'),function(m){
+function on(){pn.textContent=m.dataset.note;pn.classList.add('show');}function off(){pn.classList.remove('show');}
+m.addEventListener('mouseenter',on);m.addEventListener('focus',on);m.addEventListener('mouseleave',off);m.addEventListener('blur',off);});})();
+// the viewfinder cursor steps aside over the cards; the normal arrow takes over
+(function(){var px=-1,py=-1;function set(el){document.documentElement.classList.toggle('kc-plain',!!(el&&el.closest&&el.closest('.k')));}
+addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;set(e.target);},{passive:true});
+// a scroll moves a card under a still pointer too
+addEventListener('scroll',function(){if(px>=0)set(document.elementFromPoint(px,py));},{passive:true});})();
+var take=document.getElementById('take'),hv=document.getElementById('hv');
+// every card must fit in one screen: a card taller than the screen sticks by its bottom edge and its top
+// (title, "All work") gets cut off. If a card's content would be taller than the screen, scale the card down
+// just enough to fit (usually a few percent). Phones skip this: there the cards are plain sections.
+function fit(){
+var vh=window.innerHeight;
+cards.forEach(function(c){
+c.style.zoom='';c.style.removeProperty('--z');
+if(getComputedStyle(c).position!=='sticky'){c.style.top='';return;}
+var kids=[].filter.call(c.children,function(x){return x.id!=='hv'}),last=kids[kids.length-1];
+// --z lets the "All work" link undo the zoom, so it is the same size and place on every card
+var z=1,n;
+for(n=0;n<3;n++){c.style.zoom='';c.style.setProperty('--z',z);
+var cr=c.getBoundingClientRect(),lr=last.getBoundingClientRect();
+var need=lr.bottom-cr.top+parseFloat(getComputedStyle(last).marginBottom)+parseFloat(getComputedStyle(c).paddingBottom);
+z=need>vh+1?vh/need:1;}
+c.style.setProperty('--z',z);
+if(z<1)c.style.zoom=z.toFixed(4);
+c.dataset.z=z;
+var base=(+getComputedStyle(c).getPropertyValue('--i')||0)*14,h=c.getBoundingClientRect().height;
+c.style.top=((h+base>vh?vh-h:base)/z)+'px';
+});
+}
+// each takeaway line is split into letters so it can roll on hover (screen readers get the plain sentence)
+function split(el){
+var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
+el.setAttribute('aria-label',t);
+el.innerHTML=t.split(' ').map(function(w,wi){
+return '<span class="w'+(wi===0?' nn':'')+(wi%2?' dn':'')+'" aria-hidden="true">'+w.split('').map(function(ch){
+return '<span class="c"><span class="r" style="--d:'+(k++)+'"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
+}).join('')+'</span>';
+}).join(' ');
+}
+var lines=[].slice.call(document.querySelectorAll('.wall .s'));
+lines.forEach(split);
+// the Takeaways title rolls alternate letters; "what i learnt" and "my failures" roll alternate words.
+// The text is wrapped in an inline span so the hover area is the words, not the whole row; screen readers get the plain text.
+function splitHead(el,byChar){
+var t=el.textContent.replace(/\s+/g,' ').trim(),k=0;
+el.classList.add('hl');
+el.innerHTML='<span class="sr">'+t+'</span><span class="rl" aria-hidden="true">'+t.split(' ').map(function(w,wi){
+return '<span class="w'+(!byChar&&wi%2?' dn':'')+'">'+w.split('').map(function(ch){
+var odd=byChar&&(k++%2);
+return '<span class="c'+(odd?' dn':'')+'"><span class="r"><i>'+ch+'</i><i>'+ch+'</i></span></span>';
+}).join('')+'</span>';
+}).join(' ')+'</span>';
+return el.querySelector('.rl');
+}
+var heads=[splitHead(take.querySelector('.ktl'),true)].concat([].slice.call(take.querySelectorAll('.half .g')).map(function(g){return splitHead(g,false)}));
+lines=lines.concat(heads);
+// a line lights up once when the pointer enters it, and stays lit until the pointer is really outside the line.
+// (Plain :hover flickered: the rolling letters slide in and out under a pointer resting on a line's edge,
+// so the hover kept dropping and the roll kept restarting.)
+function inside(el,x,y){var rs=el.classList.contains('rl')?el.querySelectorAll('.c'):el.getClientRects();if(rs[0]&&rs[0].getBoundingClientRect)rs=[].map.call(rs,function(c){return c.getBoundingClientRect()});for(var i=0;i<rs.length;i++){var r=rs[i];if(x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2)return true;}return false;}
+lines.forEach(function(s){s.addEventListener('mouseenter',function(){s.classList.add('on')});});
+take.addEventListener('mousemove',function(e){lines.forEach(function(s){if(s.classList.contains('on')&&!inside(s,e.clientX,e.clientY))s.classList.remove('on');});});
+take.addEventListener('mouseleave',function(){lines.forEach(function(s){s.classList.remove('on')});});
+document.getElementById('top').addEventListener('click',function(){var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})});
+// the "Hover" label follows the mouse in Takeaways only, and hides over the lines, buttons and headings
+var over=false;
+function move(e){
+var z=+take.dataset.z||1;hv.style.transform='translate('+(e.clientX+16)/z+'px,'+(e.clientY+18)/z+'px)';
+over=!!(e.target.closest&&e.target.closest('.s,button,.ktl,.g'));
+hv.classList.toggle('show',!over);
+}
+take.addEventListener('mousemove',move);
+take.addEventListener('mouseleave',function(){hv.classList.remove('show')});
+window.addEventListener('resize',fit);
+window.addEventListener('load',fit);
+fit();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
+})();
+</script>
+
+<script is:inline>
+// annotated pictures (the proof cards that are not links) open large on click; click, Esc or the cross closes
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.ev .m:not([href])'));if(!cards.length)return;
+var lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Larger picture');
+var im=document.createElement('img');var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00D7';
+lb.appendChild(im);lb.appendChild(x);document.body.appendChild(lb);
+var from=null;
+function open(c){from=c;im.src=c.querySelector('img').src;im.alt=c.querySelector('img').alt;lb.classList.add('on');document.documentElement.style.overflow='hidden';x.focus();}
+function close(){lb.classList.remove('on');document.documentElement.style.overflow='';if(from)from.focus();}
+cards.forEach(function(c){c.classList.add('zoom');c.setAttribute('role','button');c.setAttribute('tabindex','0');c.setAttribute('aria-label','Open larger: '+c.querySelector('img').alt);
+c.addEventListener('click',function(){open(c)});
+c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c)}});});
+lb.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+})();
+</script>

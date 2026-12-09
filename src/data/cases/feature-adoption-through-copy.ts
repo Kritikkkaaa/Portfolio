@@ -6,7 +6,7 @@ const IMG = '/work/plane-one-campaign/img/';
 
 const c: CaseStudy = {
   slug: 'feature-adoption-through-copy',
-  title: 'Driving feature adoption with a 60-second read',
+  title: 'My pitch to lift product adoption with a 60-sec read',
   cover: {
     art: '/work/feature-adoption-through-copy/img/cover-breakfast.jpg',
     pos: '50% 43%',

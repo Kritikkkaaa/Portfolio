@@ -27,7 +27,7 @@ const WORK = '/work';
 <title>{c.title} · Kritika Upadhyay</title>
 <meta name="description" content={c.tldr[0].p}>
 <link rel="stylesheet" href="/buttons.css">
-{['plane-one-campaign', 'feature-adoption-through-copy'].includes(c.slug) && <link rel="preload" href="/fonts/MyHandwriting2.ttf" as="font" type="font/ttf" crossorigin>}
+{['plane-one-campaign', 'plane-one-storytelling', 'feature-adoption-through-copy'].includes(c.slug) && <link rel="preload" href="/fonts/MyHandwriting2.ttf" as="font" type="font/ttf" crossorigin>}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/mark-180.png">
@@ -114,6 +114,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   .big{font-size:60px}
   .media{padding:24px 0 26px;align-items:stretch}
   .shot{flex:none;width:100%;max-height:none;aspect-ratio:16/9;font-size:14px}
+  .media:has(.shot.empty){display:none}
   .cap{font-size:12px}
   .more{margin:28px 0 8px;font-size:20px}
 }
