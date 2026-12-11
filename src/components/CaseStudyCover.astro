@@ -31,6 +31,7 @@ const ds = c.slug === 'plane-one-campaign' || c.slug === 'case-study-template'; 
 <script is:inline src="/kritikal-shutter.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{c.slug === 'case-study-template' && <meta name="robots" content="noindex,nofollow">}
 <title>{c.title} · Kritika Upadhyay</title>
 <meta name="description" content={c.tldr[0].p}>
 {ds ? <><link rel="stylesheet" href={dsTokens}><link rel="stylesheet" href={dsComponents}></> : <link rel="stylesheet" href="/buttons.css">}

@@ -4,9 +4,10 @@ Only decided things live here.
 
 | File | What it holds |
 |---|---|
-| `tokens.css` | Colours, fonts, corner radius, button shadow, text sizes (desktop and mobile) |
+| `tokens.css` | Colours, fonts, corner radius, button shadow, text sizes (laptop sizes scale with the window; mobile) |
 | `components.css` | Buttons (primary, secondary = underlined), caption pill, vertical tabs, two cards, text styles, arrow |
 | `components.js` | Secondary (underlined) button animation and the sliding tab highlight |
+| `kritikal-shutter.js` | The camera shutter between pages. Load it first thing in every page's `<head>` |
 | `RULEBOOK.md` | The rules for using all of it |
 | `fonts/` | Kritika Hand (handwriting) |
 | `index.html` | One page showing everything, built from the files above |

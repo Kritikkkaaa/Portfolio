@@ -1,6 +1,7 @@
 ---
 // /design-system: the Kritikal design system (Foundation, Animation, Components, Pages, Rulebook).
 // Not linked from anywhere and not indexed: it is only reachable by typing the address.
+// Kept in step with the local preview at src/pages/preview/components.astro.
 ---
 <!doctype html>
 <html lang="en">
@@ -28,6 +29,9 @@ body{margin:0;background:var(--mauve);color:var(--bordeaux);font-family:var(--bo
 .mini{padding:14px 18px;border-radius:6px;font-family:var(--head);font-size:16px}
 .rbl{display:flex;flex-direction:column;border-top:1px solid rgba(90,22,38,.25)}
 .rbi{display:flex;gap:28px;padding:16px 0;border-bottom:1px solid rgba(90,22,38,.15)}
+.lap{position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:10px solid var(--slate);background:var(--slate)}
+.lap iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.rbi span{font-size:16px}
 .rbi b{width:220px;flex:none;font-family:var(--head);font-weight:400;font-size:20px}
 .rbi span{font-size:15px;opacity:.85}
 
@@ -196,7 +200,7 @@ h2{font-size:30px;margin:56px 0 4px;padding-top:24px;border-top:1px solid rgba(9
 .li.go .r{animation:roll .75s cubic-bezier(.3,.7,.2,1) calc(var(--i)*18ms) 1 backwards}
 .li.go .dn .r{animation-name:rollback}
 @media (prefers-reduced-motion:reduce){.li.go .r{animation:none}.kbtn{transition:none!important}}
-.dark .li{color:var(--cream)}
+.dark .li{color:var(--mauve)}
 /* pills */
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 18px;border-radius:6px;background:var(--bordeaux);color:var(--mauve);font-family:var(--head);font-size:15px;line-height:1.3;cursor:default}
 /* tabs */
@@ -411,21 +415,25 @@ svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round
 </div>
 
 <h2>Text styles</h2>
-<h3 class="grp">Title</h3>
+<p class="sub">Sizes are for a 1440px wide laptop. Headings, numbers, descriptions, labels and captions scale down to 80% at 1100px. Handwriting, pills and buttons stay fixed.</p>
+<h3 class="grp">Headings</h3>
 <div class="tsg">
-  <div class="ts"><div class="tsh"><b>Page title</b><span>64px · mobile 40px</span></div><h3 style="font-size:64px;line-height:1.05">How I got 27/50 subscribers</h3></div>
+  <div class="ts"><div class="tsh"><b>Page title</b><span>76px · mobile 40px · <code>.t-title</code></span></div><p style="font-family:var(--head);font-weight:400;margin:0;font-size:76px;line-height:1.05">How I got 27/50 subscribers</p></div>
+  <div class="ts"><div class="tsh"><b>Section heading</b><span>56px · mobile 32px · <code>.t-section</code></span></div><p style="font-family:var(--head);font-weight:400;margin:0;font-size:56px;line-height:1.12">Story</p></div>
+  <div class="ts"><div class="tsh"><b>Sub heading</b><span>32px · mobile 24px · <code>.t-sub</code></span></div><p style="font-family:var(--head);font-weight:400;margin:0;font-size:32px;line-height:1.15">Campaigns</p></div>
+  <div class="ts"><div class="tsh"><b>Card heading</b><span>24px · <code>.t-card</code></span></div><p style="font-family:var(--head);font-weight:400;margin:0;font-size:24px;line-height:1.2">What I improvised</p></div>
 </div>
-<h3 class="grp">Heading</h3>
+<h3 class="grp">Body</h3>
 <div class="tsg">
-  <div class="tsr">
-  <div class="ts"><div class="tsh"><b>Section heading</b><span>44px · mobile 32px</span></div><h3 style="font-size:44px;line-height:1.12">The situation</h3></div>
-  <div class="ts"><div class="tsh"><b>Sub heading</b><span>32px · mobile 24px</span></div><h3 style="font-size:32px;line-height:1.15">What I did</h3></div>
-  </div>
-  <div class="ts"><div class="tsh"><b>Description</b><span>20px</span></div><p class="desc">Ran a month-long solo pricing campaign for Plane.</p></div>
+  <div class="ts"><div class="tsh"><b>Statement</b><span>30px · <code>.t-statement</code></span></div><p style="font-family:var(--body);margin:0;font-size:30px;line-height:1.3">Self-hosters hate setup more than they love features.</p></div>
+  <div class="ts"><div class="tsh"><b>Description</b><span>18px · <code>.desc</code></span></div><p style="font-family:var(--body);margin:0;font-size:18px;line-height:1.5">Ran a month-long solo pricing campaign for Plane.</p></div>
+  <div class="ts"><div class="tsh"><b>Label</b><span>15px · <code>.t-label</code></span></div><p style="font-family:var(--head);font-weight:400;margin:0;font-size:15px;letter-spacing:.18em;text-transform:uppercase">What I did</p></div>
+  <div class="ts"><div class="tsh"><b>Caption</b><span>15px · <code>.t-caption</code></span></div><p style="font-family:var(--body);margin:0;font-size:15px;line-height:1.4">users subscribed to One. Aim was 50.</p></div>
 </div>
-<h3 class="grp">Number</h3>
-<div class="tsg">
-  <div class="ts"><div class="tsh"><b>Big number</b><span>56px · mobile 44px</span></div><span class="num">27</span></div>
+<h3 class="grp">Numbers</h3>
+<div class="tsr">
+  <div class="ts"><div class="tsh"><b>Big number</b><span>96px · mobile 60px · <code>.num-hero</code></span></div><span style="font-family:var(--head);font-weight:400;margin:0;font-size:96px;line-height:1">27</span></div>
+  <div class="ts"><div class="tsh"><b>Number in a card</b><span>56px · mobile 44px · <code>.num</code></span></div><span style="font-family:var(--head);font-weight:400;margin:0;font-size:56px;line-height:1">18</span></div>
 </div>
 <h3 class="grp">Handwriting</h3>
 <div class="tsr hw">
@@ -459,7 +467,42 @@ svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round
 </section>
 <section class="pane" id="p-pages" hidden>
 <h1>Pages</h1>
-<p class="sub">Individual page layouts, built from the components. Not decided yet.</p>
+<p class="sub">Page layouts built from the components.</p>
+<h2>Case study page</h2>
+<p class="sub">A template with placeholder words. Scroll inside the laptop to experience it. It runs the same code as the Plane One page, so it always matches.</p>
+<div class="lap" id="lap"><iframe src="/design-system/case-study-template" title="Case study page template" loading="lazy"></iframe></div>
+<p style="margin:14px 0 0"><a class="li li-sm" href="/design-system/case-study-template">Open it full screen</a></p>
+<h3 class="grp">Rules of using it</h3>
+<div class="rbl">
+<div class="rbi"><b>Four folds</b><span>Cover on mauve, Story on bordeaux, Proof on mauve, Takeaways on bordeaux. Always in this order.</span></div>
+<div class="rbi"><b>Stacked cards</b><span>Each fold fills the screen and slides up over the one before it, like a stack of cards.</span></div>
+<div class="rbi"><b>Cover</b><span>Page title, what I did, the thinking, the big number with its label, and a 3:2 cover image.</span></div>
+<div class="rbi"><b>Story</b><span>Two small info cards, two wide ones, then a “What happened” strip with up to three numbers. Mauve cards on bordeaux.</span></div>
+<div class="rbi"><b>Proof</b><span>Cream proof cards, each with a bordeaux caption pill and an ink blue handwritten note. The row scrolls sideways.</span></div>
+<div class="rbi"><b>Takeaways</b><span>Failures first, then what I learnt. Numbered 01, 02… in lowercase. Lines stay faded until hovered.</span></div>
+<div class="rbi"><b>Buttons</b><span>Every fold has the small secondary “← All work” at the top left. Takeaways ends with the secondary “Read again from top”.</span></div>
+<div class="rbi"><b>Sizes</b><span>From the design system tokens only. The Story card scales down to fit the screen.</span></div>
+<div class="rbi"><b>Moving between pages</b><span>The camera shutter: closes to the click point, bordeaux for an instant, opens on the next page.</span></div>
+<div class="rbi"><b>Phones</b><span>Plain sections, no walkthrough. Designed later.</span></div>
+</div>
+<h3 class="grp">Scrolling</h3>
+<div class="rbl">
+<div class="rbi"><b>Arriving at Story</b><span>The fold arrives empty with “keep scrolling...” in handwriting and a curvy arrow. The first scroll brings the first card, and the note fades.</span></div>
+<div class="rbi"><b>One card per scroll</b><span>Odd cards fly in from the left, even ones from the right, and the last strip drops in from the top to sit at the bottom.</span></div>
+<div class="rbi"><b>Let it settle</b><span>After the last card, the page waits 1.5s (0.7s to settle, 0.8s gap) before the next fold can come up.</span></div>
+<div class="rbi"><b>Scrolling up</b><span>Never takes cards away. It just scrolls up.</span></div>
+<div class="rbi"><b>Proof</b><span>No animation. If the visitor keeps scrolling down without scrolling sideways, one quick 0.9s sideways pass shows the rest, once. If they have scrolled sideways themselves, nothing happens.</span></div>
+<div class="rbi"><b>Takeaways</b><span>Only hover lights a line. The whole row counts, gaps between letters included.</span></div>
+</div>
+<h3 class="grp">What we learnt building it</h3>
+<div class="rbl">
+<div class="rbi"><b>No opacity on text</b><span>A faded colour is a new colour. The cover title at 72% read as dusty pink. Use the exact palette colour; fade only as a state, like an unlit takeaway.</span></div>
+<div class="rbi"><b>Wait for the page to settle</b><span>Trackpads keep scrolling after the fingers stop. An effect that fires on scroll must wait until the fold has settled (0.6s) and for a fresh scroll.</span></div>
+<div class="rbi"><b>Measure inside scaled cards carefully</b><span>The Story card is zoomed to fit. Measuring it the usual way counted the zoom twice and made underlines short.</span></div>
+<div class="rbi"><b>Fonts arrive late</b><span>Anything sized to text, like the underline wave, has to size again once the fonts have loaded.</span></div>
+<div class="rbi"><b>Name page classes apart</b><span>A page class called the same as a design system class (“in”) broke a card layout. Page classes get their own names.</span></div>
+<div class="rbi"><b>Icons in buttons</b><span>An icon rule inside a button also caught the underline wave. Icon rules must skip the wave.</span></div>
+</div>
 </section>
 <section class="pane" id="p-rulebook" hidden>
 <h1>Rulebook</h1>
@@ -474,6 +517,9 @@ svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round
 <h3 class="grp">4. Interaction</h3>
 <div class="rr"><div class="rt">Every clickable element animates on hover or click.</div><div class="rx"></div></div>
 <div class="rr"><div class="rt">The cursor focuses clickable items only. Nothing else gets focus.</div><div class="rx"></div></div>
+<h3 class="grp">5. Building pages</h3>
+<div class="rr"><div class="rt">A new page uses only the design system and nothing else. If something is unclear or conflicts, call out the conflict and ask.</div><div class="rx"></div></div>
+<div class="rr"><div class="rt">No new element is created, anywhere.</div><div class="rx"></div></div>
 </section>
 </div>
 </div>
@@ -529,6 +575,11 @@ var rl=document.getElementById('rl');if(rl)rl.addEventListener('click',function(
 var zp=document.getElementById('zp'),pc=document.getElementById('pcd');if(zp){zp.addEventListener('click',function(){pc.classList.add('open')});document.getElementById('pcx').addEventListener('click',function(){pc.classList.remove('open')})}
 var vf=document.getElementById('vf');if(vf){var z=vf.parentNode,idle;z.addEventListener('pointermove',function(e){var r=z.getBoundingClientRect();vf.style.transform='translate('+(e.clientX-r.left-15)+'px,'+(e.clientY-r.top-15)+'px)';vf.classList.remove('br');clearTimeout(idle);idle=setTimeout(function(){vf.classList.add('br')},2000)})}
 })();
+</script>
+<script is:inline>
+(function(){var l=document.getElementById('lap');if(!l)return;var f=l.querySelector('iframe');
+function fit(){var w=l.clientWidth;if(w)f.style.transform='scale('+(w/1440)+')'}
+fit();addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(l)})();
 </script>
 </body>
 </html>

@@ -1,0 +1,44 @@
+---
+// /design-system/case-study-template (hidden, noindex): the case study page pattern from the design system, with placeholder words.
+// Same folds, styles and scrolling as Plane One (CaseStudyCover + PlaneOneCards), so it never drifts from the real page.
+// Shown inside a laptop frame on /design-system#pages.
+import CaseStudyCover from '../../components/CaseStudyCover.astro';
+import PlaneOneCards from '../../components/cases/PlaneOneCards.astro';
+
+const box = (w: number, h: number, label: string, bg = '#d9c4cf') =>
+  'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="${bg}"/>` +
+    `<text x="50%" y="50%" text-anchor="middle" font-family="Georgia,serif" font-size="${Math.round(w / 18)}" fill="#5a1626">${label}</text></svg>`);
+
+const c = {
+  slug: 'case-study-template',
+  title: 'The result, with its number, as the headline',
+  cover: {
+    art: box(2400, 1600, 'Cover image, 3:2'),
+    did: 'One line on what you did and for whom',
+    thinking: '“The one insight that shaped the work, said the way you would say it.”',
+    number: '00',
+    numberLabel: 'what the number counts. What the aim was.'
+  },
+  tldr: [{ h: 'Context', p: 'Case study page template from the Kritikal design system.' }], hero: { src: '', alt: '', cap: '' }, lead: [], sections: [],
+  card: { line: '', img: '', mins: 3 }
+} as any;
+
+const story = {
+  tiles: [
+    { h: 'The situation', li: ['Where things stood before you started.', 'Who the audience was.', 'What was being asked of them.'] },
+    { h: 'What I figured out', p: 'The insight or tension that decided your approach. Two or three short sentences.' },
+    { h: 'What I did', wide: true, li: ['The first move, and why.', 'Who you talked to.', 'Which channels, and what each one was for.', 'How the work built up over time.'] },
+    { h: 'What I improvised', wide: true, li: ['What the early numbers said.', 'What you read into them.', 'What you changed because of it.'] }
+  ],
+  cal: { h: 'What happened', p: 'One line on the shape of the result.', stats: [['0', 'first number'], ['0', 'second number'], ['0', 'in total']] }
+};
+const proof = [1, 2, 3, 4, 5].map((i) => ({
+  cap: `Proof ${i}`, note: 'What this piece did, in one line.', href: '#',
+  img: box(1100, [1300, 1700, 2300, 1500, 1400][i - 1], `Screenshot ${i}`, '#f6f1e8'), h: [1300, 1700, 2300, 1500, 1400][i - 1],
+  alt: `Proof ${i}: placeholder`
+}));
+const fail = ['what went wrong, said plainly, in lowercase.', 'a second miss, and what it cost.'];
+const learnt = ['what you would carry into the next project.', 'a lesson about the audience.', 'a lesson about how you work.'];
+---
+<CaseStudyCover c={c}><PlaneOneCards story={story} proof={proof} fail={fail} learnt={learnt} back="/design-system#pages" /></CaseStudyCover>
