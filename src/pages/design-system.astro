@@ -1,0 +1,534 @@
+---
+// /design-system: the Kritikal design system (Foundation, Animation, Components, Pages, Rulebook).
+// Not linked from anywhere and not indexed: it is only reachable by typing the address.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kritikal design system</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style is:inline>
+@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
+:root{--bordeaux:#5a1626;--mauve:#f3e8ee;--slate:#333a45;--ink:#3d6bff;--cream:#f6f1e8;
+  --head:Marcellus,Georgia,serif;--body:Figtree,system-ui,sans-serif;--hand:'Kritika Hand',Marcellus,cursive}
+*{box-sizing:border-box}
+body{margin:0;background:var(--mauve);color:var(--bordeaux);font-family:var(--body);font-size:16px;line-height:1.5}
+.shell{display:flex;align-items:flex-start;min-height:100vh}
+.side{position:sticky;top:0;flex:none;width:210px;padding:48px 20px 24px 28px}
+.side .brand{font-family:var(--head);font-size:15px;opacity:.7;margin:0 0 18px 14px}
+.wrap{flex:1;min-width:0;max-width:1040px;margin:0;padding:40px 36px 96px}
+.pane[hidden]{display:none}
+.rr{display:flex;gap:28px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(90,22,38,.15)}
+.rt{width:340px;flex:none;font-size:17px}
+.rx{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.mini{padding:14px 18px;border-radius:6px;font-family:var(--head);font-size:16px}
+.rbl{display:flex;flex-direction:column;border-top:1px solid rgba(90,22,38,.25)}
+.rbi{display:flex;gap:28px;padding:16px 0;border-bottom:1px solid rgba(90,22,38,.15)}
+.rbi b{width:220px;flex:none;font-family:var(--head);font-weight:400;font-size:20px}
+.rbi span{font-size:15px;opacity:.85}
+
+.an-grid{display:flex;flex-wrap:wrap;gap:22px 26px;align-items:flex-start}
+.dmw{display:flex;flex-direction:column;gap:8px;width:230px}
+.dm{position:relative;height:170px;border:1px solid rgba(90,22,38,.22);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(255,255,255,.35)}
+.dm.vis{overflow:visible}
+.dl{display:flex;gap:8px;align-items:baseline;font-size:13px}.dl b{font-weight:600}.dl i{font-style:normal;opacity:.65}
+/* quote */
+.q-under{position:absolute;inset:0;background:var(--mauve);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:22px}
+.q-leaf{position:absolute;inset:0;background:#242826;transform:translateX(0);transition:transform 1.15s cubic-bezier(.62,.04,.22,1);display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#e4e3dd;font-family:var(--head);font-size:20px;cursor:pointer}
+.q-leaf.t{transform:translateX(-100%)}
+.q-turn{font-size:15px;color:#797b76;border-bottom:1px solid rgba(121,123,118,.4);padding:4px 2px;transition:color .2s,border-color .2s}
+.q-leaf:hover .q-turn{color:#a9aba6;border-bottom-color:#a9aba6}
+/* home */
+.cut{position:relative;width:110px;height:84px}
+.cut .box{position:absolute;inset:0;background:var(--cream);border-radius:4px;box-shadow:0 4px 12px rgba(90,22,38,.2);display:flex;align-items:center;justify-content:center;font-family:var(--head);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cut:hover .box{transform:translateY(-8px)}
+.cut .tg{position:absolute;left:84px;top:10px;width:46px;height:26px;background:var(--bordeaux);color:var(--mauve);font-size:11px;font-family:var(--head);display:flex;align-items:center;justify-content:center;border-radius:2px;transform-origin:0 0;opacity:0;transform:rotate(-38deg);z-index:2}
+.cut:hover .tg{opacity:1;animation:swing 1.3s cubic-bezier(.3,.6,.4,1) forwards}
+@keyframes swing{0%{transform:rotate(-38deg)}30%{transform:rotate(14deg)}52%{transform:rotate(-7deg)}72%{transform:rotate(3deg)}88%{transform:rotate(-1deg)}100%{transform:rotate(0)}}
+.cut .lb{position:absolute;left:0;right:0;top:100%;margin-top:8px;text-align:center;font-family:var(--head);font-size:12px;letter-spacing:.14em;transition:opacity .3s}
+.cut:hover .lb{opacity:0}
+.cut.pl .box{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{scale:1}35%{scale:1.14}}
+/* work */
+.stop{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .35s cubic-bezier(.2,.7,.2,1);cursor:pointer;padding:10px}
+.stop:hover{transform:scale(1.08)}
+.stop .dd{width:56px;height:56px;border-radius:50%;border:2px solid var(--bordeaux);background:var(--cream)}
+.stop .nm{font-family:var(--head);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:16px;color:var(--slate);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .3s}
+.stop:hover .nm{text-decoration-color:var(--bordeaux)}
+.stop .ln{font-size:12px;max-width:170px;text-align:center;color:var(--ink);font-family:var(--hand);opacity:0;transition:opacity .3s}
+.stop:hover .ln{opacity:1}
+.wtabs{position:relative;display:flex;gap:18px;padding-top:10px}
+.wtabs button{all:unset;cursor:pointer;font-family:var(--head);font-size:16px;color:var(--bordeaux);opacity:.7;padding:8px 0 6px;transition:opacity .3s}
+.wtabs button:hover,.wtabs button.on{opacity:1}
+.wtabs .wi{position:absolute;top:0;left:0;height:1px;background:var(--bordeaux);transition:left .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+.rp{position:relative;width:56px;height:56px;border-radius:50%;border:1px solid rgba(90,22,38,.3);background:#fff;color:var(--bordeaux);font-size:22px;cursor:pointer;transition:transform .2s}
+.rp:hover{transform:scale(1.06)}
+.rp::after{content:"Replay";position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);background:#fff;border:1px solid rgba(90,22,38,.25);border-radius:4px;padding:2px 8px;font-size:12px;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
+.rp:hover::after{opacity:1;transform:translate(-50%,0)}
+/* case study */
+.hopl{font-family:var(--head);color:var(--slate);font-size:16px;cursor:pointer;animation:hop 4.2s cubic-bezier(.45,0,.55,1) infinite}
+.hopl:hover{animation-play-state:paused}
+@keyframes hop{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-14px)}20%{transform:translateY(0)}28%{transform:translateY(-8px)}}
+.stl{width:150px;padding:16px;background:var(--bordeaux);color:var(--mauve);border-radius:6px;font-family:var(--head);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.stl:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(74,30,36,.25)}
+.stl small{display:block;font-family:var(--body);font-size:12px;margin-top:4px}
+.prf{position:relative;width:96px;height:120px;background:#fff;border-radius:6px;box-shadow:0 6px 18px rgba(90,22,38,.2);transition:transform .25s,box-shadow .25s;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px}
+.prf:hover{transform:scale(1.2);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.prf .pn{position:absolute;right:-6px;top:-30px;font-family:var(--hand);color:var(--ink);font-size:16px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;white-space:nowrap}
+.prf:hover .pn{opacity:1;transform:none}
+.li.nolines::after{display:none}.li.nolines svg.wv{display:none}
+/* substack */
+.sbp{position:relative;width:120px;height:120px;overflow:hidden;border-radius:4px;cursor:pointer}
+.sbp .im{position:absolute;inset:0;background:linear-gradient(135deg,#e6c7d3,#b98ea0);transition:transform .5s}
+.sbp:hover .im{transform:scale(1.04)}
+.sbt{font-family:var(--head);font-size:15px;margin-top:8px;color:var(--slate);transition:color .25s}
+.sbw:hover .sbt{color:var(--bordeaux)}
+.tw{font-family:'Courier New',monospace;font-size:13px;line-height:1.5;width:190px;min-height:90px;cursor:pointer}
+.tw::after{content:"|";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+/* roadmap */
+.rl path.p{fill:none;stroke:var(--bordeaux);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}
+.rl.go path.p{animation:draw 2.4s cubic-bezier(.55,.1,.25,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rdot{position:relative;width:14px;height:14px;border-radius:50%;background:var(--bordeaux);transition:transform .25s}
+.rdot::before,.rdot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--bordeaux);opacity:0;animation:ping 1.7s ease-out infinite}
+.rdot::after{animation-delay:.85s}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}60%,100%{transform:scale(2.8);opacity:0}}
+.rstop{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.rstop:hover .rdot{transform:scale(1.45)}
+.rmore{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s,opacity .3s;font-size:13px;text-align:center}
+.rmore>div{overflow:hidden}
+.rstop:hover .rmore{grid-template-rows:1fr;opacity:1}
+.ftab{padding:10px 18px;background:var(--cream);color:var(--bordeaux);font-family:var(--head);border-radius:3px;cursor:pointer;transition:transform .3s,background .3s,box-shadow .3s,color .3s}
+.ftab:hover{transform:rotate(-9deg) translateY(4px);background:var(--bordeaux);color:var(--mauve);box-shadow:0 8px 14px rgba(70,50,35,.28)}
+/* recs */
+.pinw{position:relative;width:16px;height:16px}
+.pinw::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--bordeaux);opacity:0;animation:ping2 2.6s ease-out infinite}
+@keyframes ping2{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(3.4);opacity:0}}
+.pinw i{position:absolute;inset:3px;border-radius:50%;background:var(--bordeaux);cursor:pointer}
+.pcard{position:absolute;left:30px;top:-40px;width:110px;padding:10px;background:var(--cream);border-radius:4px;box-shadow:0 18px 40px rgba(30,6,12,.3);font-family:var(--head);font-size:13px;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .25s,transform .25s;pointer-events:none}
+.pinw:hover .pcard{opacity:1;transform:none}
+/* contact */
+.qt{width:90px;height:90px;background:var(--bordeaux);color:var(--mauve);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:4px;transition:transform .3s,box-shadow .3s;font-family:var(--head);cursor:pointer;text-align:center;font-size:13px;padding:6px}
+.qt .an2{font-family:var(--body);font-size:9px;opacity:0;max-height:0;transition:opacity .3s .12s,max-height .3s}
+.qt:hover{transform:scale(1.5);z-index:5;box-shadow:0 18px 40px rgba(50,12,22,.3)}
+.qt:hover .an2{opacity:1;max-height:50px}
+.ch{position:relative;width:90px;height:90px;background:var(--cream);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;overflow:hidden}
+.ch .ov{position:absolute;inset:0;background:rgba(90,22,38,.85);color:var(--mauve);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;opacity:0;transition:opacity .25s}
+.ch:hover .ov{opacity:1}
+/* playground */
+.zp{width:80px;height:112px;background:var(--cream);box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.zp:hover{transform:scale(1.12);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.pcd{position:absolute;inset:14px;background:var(--cream);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;align-items:center;justify-content:center;font-family:var(--head)}
+.pcd.open{display:flex;animation:cardin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes cardin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pcd .x{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;cursor:pointer}
+.pcd .x:hover{background:rgba(90,22,38,.1)}
+/* 404 */
+.sign{padding:14px 20px;background:var(--cream);border:2px solid var(--bordeaux);font-family:var(--head);text-align:center;animation:sway 4.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+/* viewfinder */
+.vfz{cursor:none}
+.vf{position:absolute;left:0;top:0;width:30px;height:30px;pointer-events:none;color:var(--bordeaux)}
+.vf svg{width:30px;height:30px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2}
+.vf i{position:absolute;left:13px;top:13px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.vf.br svg{animation:breath 1.8s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.25)}}
+
+.an-t{margin-top:40px!important}.an-t span{font-family:var(--body);font-size:13px;opacity:.65;margin-left:8px}
+table.an{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.an th{text-align:left;font-family:var(--head);font-weight:400;font-size:14px;padding:6px 14px 8px 0;border-bottom:1px solid rgba(90,22,38,.35)}
+.an td{vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid rgba(90,22,38,.15);width:26%}
+.an td:first-child{font-family:var(--head);font-size:15px;width:20%}
+
+.sw{display:flex;flex-wrap:wrap;gap:20px}
+.swc{width:190px}
+.swc .chip{height:96px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(90,22,38,.18)}
+.swc b{display:block;font-family:var(--head);font-weight:400;font-size:18px;margin-top:10px}
+.swc span{display:block;font-size:13px;opacity:.8}
+.swc code{font-family:var(--body);font-size:13px;opacity:1;letter-spacing:.04em}
+.fonts{display:flex;flex-direction:column;gap:26px}
+.fnt .tsh{margin-bottom:6px}
+@media (max-width:720px){.shell{flex-direction:column}.side{position:static;width:auto;padding:20px 20px 0}.side .tabs{flex-direction:row;flex-wrap:wrap}}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0}
+h1{font-size:44px;margin-bottom:6px}
+h2{font-size:30px;margin:56px 0 4px;padding-top:24px;border-top:1px solid rgba(90,22,38,.25)}
+.sub{margin:0 0 20px;font-size:15px;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:28px 36px;align-items:flex-end}
+.item{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.grp{font-family:var(--head);font-weight:400;font-size:18px;margin:28px 0 12px}
+.row.center{align-items:center}
+.tsr{display:flex;gap:56px;align-items:flex-start;flex-wrap:wrap}
+.tsr.hw>div{flex:1;min-width:300px}
+.tsg{display:flex;flex-direction:column;gap:18px}
+.tsh{display:flex;gap:12px;align-items:baseline;margin-bottom:4px;font-size:13px}
+.tsh b{font-weight:600}
+.tsh span{opacity:.7}
+.lbl{font-size:12px;letter-spacing:.04em;opacity:.8}
+.dark{background:var(--bordeaux);color:var(--mauve);padding:24px;margin-top:16px}
+.dark .lbl{color:var(--mauve)}
+
+/* buttons */
+.kbtn{--btn:var(--slate);--sh:#12151b;--o:4px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;font-family:var(--head);font-size:18px;letter-spacing:.03em;text-decoration:none;border:1px solid var(--btn);border-radius:6px;cursor:pointer;background:var(--btn);color:var(--cream);box-shadow:var(--o) 0 0 var(--sh),0 var(--o) 0 var(--sh),var(--o) var(--o) 0 var(--sh);transition:transform .12s ease-out,box-shadow .12s ease-out}
+.kbtn:hover{transform:translate(-2px,-2px);box-shadow:calc(var(--o) + 2px) 0 0 var(--sh),0 calc(var(--o) + 2px) 0 var(--sh),calc(var(--o) + 2px) calc(var(--o) + 2px) 0 var(--sh)}
+.kbtn:active,.kbtn.is-pressed{transform:translate(var(--o),var(--o));box-shadow:0 0 0 0 var(--sh)}
+.kbtn:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.kbtn-sm{--o:3px;min-height:38px;padding:8px 18px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.kbtn{transition:none}}
+.li{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--slate);text-decoration:none;padding:4px 2px 8px;outline:none;cursor:pointer}
+.li-sm{font-size:15px;gap:6px}
+.li::after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;pointer-events:none}
+.li.js::after{display:none}
+.li svg.wv{position:absolute;left:2px;bottom:-4px;height:12px;overflow:visible;pointer-events:none}
+.li svg.wv path{fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.li:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.li .w{display:inline-block;white-space:nowrap}
+.li .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.3}
+.li .r{display:block}
+.li .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+.li .dn .r{transform:translateY(-1.3em)}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-1.3em)}}
+@keyframes rollback{from{transform:translateY(-1.3em)}to{transform:translateY(0)}}
+.li.go .r{animation:roll .75s cubic-bezier(.3,.7,.2,1) calc(var(--i)*18ms) 1 backwards}
+.li.go .dn .r{animation-name:rollback}
+@media (prefers-reduced-motion:reduce){.li.go .r{animation:none}.kbtn{transition:none!important}}
+.dark .li{color:var(--cream)}
+/* pills */
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 18px;border-radius:6px;background:var(--bordeaux);color:var(--mauve);font-family:var(--head);font-size:15px;line-height:1.3;cursor:default}
+/* tabs */
+.tabs{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tabs .ind{position:absolute;left:0;top:0;border-radius:6px;background:var(--slate);box-shadow:3px 0 0 #12151b,0 3px 0 #12151b,3px 3px 0 #12151b;transition:transform .45s cubic-bezier(.3,.7,.2,1),width .45s cubic-bezier(.3,.7,.2,1),height .45s cubic-bezier(.3,.7,.2,1);pointer-events:none;z-index:0}
+.tabs button{all:unset;cursor:pointer;position:relative;z-index:1;font-family:var(--head);font-size:18px;line-height:1.3;color:var(--slate);opacity:.7;padding:6px 14px;border-radius:6px;transition:opacity .25s,background-color .25s,color .25s}
+.tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.tabs button:hover{opacity:1}
+.tabs button:hover::after{transform:scaleX(1);transform-origin:left}
+.tabs button.on{color:var(--cream);opacity:1;cursor:default}
+.tabs button.on::after{display:none}
+.tabs button:focus-visible{outline:2px solid var(--bordeaux);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tabs button,.tabs button::after,.tabs .ind{transition:none}}
+.tear{display:flex;border-top:1.5px dashed rgba(90,22,38,.4);width:300px}
+.tear .t{flex:1;height:64px;display:flex;align-items:center;justify-content:center;border-left:1px dashed rgba(90,22,38,.3);color:var(--bordeaux);font-family:var(--head);font-size:14px}
+.tear .t:first-child{border-left:0}
+.tear .t.is-hover{background:var(--slate);color:var(--mauve);transform:rotate(-9deg) translateY(4px);transform-origin:50% 0;box-shadow:0 8px 14px rgba(90,22,38,.28)}
+/* cards */
+.card{background:var(--bordeaux);color:var(--mauve);padding:22px 24px;width:300px;border-radius:6px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p,.card li{font-family:var(--body);font-size:16px;margin:0}
+.card ul{margin:0;padding-left:1.1em}
+.card.stat{display:flex;gap:28px;align-items:center;width:auto}
+.num{font-family:var(--head);font-size:56px;line-height:1}
+.statlb{font-family:var(--body);font-size:14px}
+.card.cream{background:var(--cream);color:var(--bordeaux)}
+.card.dim{opacity:.4}
+.card.mauve{background:var(--mauve);color:var(--bordeaux)}
+.dark .proof{background:var(--mauve);box-shadow:none}
+.proof{width:250px;height:300px;border-radius:6px;background:#fff;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(90,22,38,.25);color:var(--bordeaux);padding:18px;font-size:13px}
+.proof .pill{position:absolute;left:14px;bottom:14px}
+.rec{width:300px;background:var(--cream);box-shadow:0 10px 28px rgba(90,22,38,.16);overflow:hidden}
+.rec .img{height:120px;background:var(--bordeaux)}
+.rec .in{padding:16px 18px 18px;color:var(--bordeaux)}
+.rec .nm{font-family:var(--head);font-size:22px;margin:0}
+.rec .ar{font-size:13px;margin:2px 0 0;opacity:.8}
+.rec .ln{font-family:var(--body);font-style:italic;font-size:17px;margin:10px 0 0}
+.rec a{display:inline-block;margin-top:12px;font-size:14px;color:var(--slate);text-decoration:underline;text-underline-offset:3px}
+.tagcard{position:relative;width:120px;padding:22px 10px 10px;background:var(--cream);border-radius:3px;box-shadow:0 6px 10px rgba(90,22,38,.22);color:var(--bordeaux)}
+.tagcard .hole{position:absolute;left:50%;top:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--mauve)}
+.tagcard b{display:block;font-family:var(--head);font-weight:400;font-size:17px}
+.dlg{width:360px;background:var(--cream);color:var(--bordeaux);padding:22px 24px;box-shadow:0 0 0 9999px rgba(90,22,38,.0);border:1px solid rgba(90,22,38,.3)}
+/* text */
+.eyebrow{font-family:var(--head);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.desc{font-family:var(--body);font-size:20px;margin:0;max-width:34em}
+.note{font-family:var(--hand);font-size:26px;line-height:1.3;color:var(--ink)}
+.stoplbl{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:26px;color:var(--slate)}
+.arrow{font-family:var(--head);font-size:20px;color:var(--slate)}
+.back{font-family:var(--head);font-size:19px;color:var(--slate);text-decoration:none}
+.back u{text-underline-offset:4px;text-decoration-thickness:1px}
+.more{font-family:var(--head);font-size:20px;color:var(--slate);text-decoration:none}
+svg.curve{overflow:visible}
+svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="side" aria-label="Design system"><p class="brand">Kritikal design system</p>
+<div class="tabs" role="group"><span class="ind" aria-hidden="true"></span><button class="on" data-pane="foundation" aria-pressed="true">Foundation</button><button data-pane="animation" aria-pressed="false">Animation</button><button data-pane="components" aria-pressed="false">Components</button><button data-pane="pages" aria-pressed="false">Pages</button><button data-pane="rulebook" aria-pressed="false">Rulebook</button></div></nav>
+<div class="wrap">
+<section class="pane" id="p-foundation">
+<h1>Foundation</h1>
+<h3 class="grp">Colours</h3>
+<div class="sw"><div class="swc"><div class="chip" style="background:#5a1626"></div><b>Bordeaux</b><span><code>#5a1626</code></span><span>Text on mauve, backgrounds, cards</span></div><div class="swc"><div class="chip" style="background:#f3e8ee"></div><b>Mauve</b><span><code>#f3e8ee</code></span><span>Page background, text on bordeaux</span></div><div class="swc"><div class="chip" style="background:#333a45"></div><b>Slate</b><span><code>#333a45</code></span><span>Buttons and clickable items only</span></div><div class="swc"><div class="chip" style="background:#3d6bff"></div><b>Ink blue</b><span><code>#3d6bff</code></span><span>Handwriting and arrows only</span></div><div class="swc"><div class="chip" style="background:#f6f1e8"></div><b>Cream</b><span><code>#f6f1e8</code></span><span>Text on grey buttons</span></div></div>
+<h3 class="grp">Button shades</h3>
+<div class="sw"><div class="swc"><div class="chip" style="background:#5a6270"></div><b>Button on bordeaux</b><span><code>#5a6270</code></span><span>Grey button fill on bordeaux</span></div><div class="swc"><div class="chip" style="background:#12151b"></div><b>Button shadow</b><span><code>#12151b</code></span><span>Hard shadow under buttons</span></div></div>
+<h3 class="grp">Corners</h3>
+<div class="sw"><div class="swc"><div class="chip" style="background:var(--bordeaux);border-radius:6px"></div><b>6px</b><span>Every button, pill, card and tab</span></div></div>
+<h3 class="grp">Button shadow</h3>
+<div class="sw"><div class="swc" style="width:230px"><div class="chip" style="height:70px;width:150px;background:var(--slate);border-radius:6px;box-shadow:4px 0 0 #12151b,0 4px 0 #12151b,4px 4px 0 #12151b"></div><b>4px, small 3px</b><span>Hard shadow to the right and bottom, corners filled, colour <code>#12151b</code></span></div></div>
+<h3 class="grp">Fonts</h3>
+<div class="fonts"><div class="fnt"><div class="tsh"><b>Marcellus</b><span>Headings, sub headings, buttons, tabs</span></div><div style="font-family:var(--head);font-size:44px;line-height:1.15">How I got 27/50 subscribers</div></div><div class="fnt"><div class="tsh"><b>Figtree</b><span>Descriptions</span></div><div style="font-family:var(--body);font-size:20px">Ran a month-long solo pricing campaign for Plane.</div></div><div class="fnt"><div class="tsh"><b>Kritika Hand</b><span>Handwriting</span></div><div style="font-family:var(--hand);font-size:30px;color:var(--ink)">Pick a skill to see the work behind it.</div></div></div>
+</section>
+<section class="pane" id="p-animation" hidden>
+<h1>Animation</h1>
+<h3 class="grp an-t">1. Quote</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><div class="q-under">Home</div><div class="q-leaf" id="qleaf"><span>oh, you came!</span><span class="q-turn">turn the page</span></div></div><div class="dl"><b>Page turn</b><i>click</i></div></div>
+</div>
+<h3 class="grp an-t">2. Home</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm vis"><div class="cut"><div class="box">Work</div><div class="tg">Work</div><div class="lb">WORK</div></div></div><div class="dl"><b>Cutout with tag</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm "><div class="cut pl"><div class="box">Play</div></div></div><div class="dl"><b>Cutout pulse</b><i>on scroll</i></div></div>
+</div>
+<h3 class="grp an-t">3. Work</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><div class="stop"><div class="dd"></div><div class="nm">Campaigns</div><div class="ln">Make it specific, make it alive.</div></div></div><div class="dl"><b>Stop</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm "><div class="wtabs" id="wt"><span class="wi"></span><button class="on">ALL</button><button>Marketing</button><button>Content</button></div></div><div class="dl"><b>Tabs</b><i>hover, click</i></div></div>
+<div class="dmw"><div class="dm vis"><button class="rp" aria-label="Replay">↺</button></div><div class="dl"><b>Replay button</b><i>hover</i></div></div>
+</div>
+<h3 class="grp an-t">4. Case study</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><span class="hopl">Scroll to read the story ↓</span></div><div class="dl"><b>Scroll prompt</b><i>on its own, hover pauses</i></div></div>
+<div class="dmw"><div class="dm "><div class="stl">The situation<small>Plane has a free edition.</small></div></div><div class="dl"><b>Story tile</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm vis"><div class="prf">Post<span class="pn">first post!</span></div></div><div class="dl"><b>Proof card</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm "><span class="li nolines" id="rolldemo" style="font-size:20px">Pick a skill</span></div><div class="dl"><b>Takeaway letters</b><i>on scroll</i></div></div>
+</div>
+<h3 class="grp an-t">5. Substack</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><div class="sbw"><div class="sbp"><div class="im"></div></div><div class="sbt">How I got 27/50</div></div></div><div class="dl"><b>Post picture</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm "><div class="tw" id="tw"></div></div><div class="dl"><b>Typewriter</b><i>click to replay</i></div></div>
+</div>
+<h3 class="grp an-t">6. Roadmap</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><svg class="rl go" id="rl" width="200" height="90" viewBox="0 0 200 90" style="cursor:pointer"><path class="p" pathLength="1" d="M8 70 C 50 10, 90 90, 130 40 S 180 30, 194 20"/></svg></div><div class="dl"><b>Line draws</b><i>click to replay</i></div></div>
+<div class="dmw"><div class="dm "><div class="rstop"><div class="rdot"></div><div class="rmore"><div>What I planned vs what I did</div></div></div></div><div class="dl"><b>Stop on the line</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm vis"><div class="ftab">2023</div></div><div class="dl"><b>Flyer tab</b><i>hover</i></div></div>
+</div>
+<h3 class="grp an-t">7. Recommendations</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm vis"><div class="pinw"><i></i><div class="pcard">Place name</div></div></div><div class="dl"><b>Map dot and card</b><i>hover</i></div></div>
+</div>
+<h3 class="grp an-t">8. Contact</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm vis"><div class="qt">Do you freelance?<div class="an2">Yes, for a few clients.</div></div></div><div class="dl"><b>Question tile</b><i>hover</i></div></div>
+<div class="dmw"><div class="dm "><div class="ch">✉<div class="ov">Email me</div></div></div><div class="dl"><b>Channel tile</b><i>hover</i></div></div>
+</div>
+<h3 class="grp an-t">9. Playground</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><div class="zp" id="zp"></div><div class="pcd" id="pcd"><span class="x" id="pcx">×</span>Card</div></div><div class="dl"><b>Zine page</b><i>hover, click</i></div></div>
+</div>
+<h3 class="grp an-t">10. 404</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm "><div class="sign">work in progress</div></div><div class="dl"><b>Sign</b><i>on its own</i></div></div>
+</div>
+<h3 class="grp an-t">11. Everywhere</h3>
+<div class="an-grid">
+<div class="dmw"><div class="dm vfz"><span style="opacity:.6;font-size:13px">move here</span><div class="vf" id="vf"><svg viewBox="0 0 30 30"><path d="M2 9V2H9M21 2H28V9M28 21V28H21M9 28H2V21"/></svg><i></i></div></div><div class="dl"><b>Viewfinder cursor</b><i>move the mouse</i></div></div>
+</div>
+</section>
+<section class="pane" id="p-components" hidden>
+<h1>Components</h1>
+
+<h2>Buttons</h2>
+<p class="sub">Two variants, each in a large and a small size. Hover lifts a primary button, a click presses it. An underlined button has two effects: on hover one calm crest runs along the line and is gone; on click the line stays still and the letters roll.</p>
+<h3 class="grp">Primary, large</h3>
+<div class="row">
+  <div class="item"><span class="lbl">Plain · Work, 404, Substack</span>
+    <a class="kbtn" href="#">Read my resume</a></div>
+  <div class="item"><span class="lbl">With icon · Work</span>
+    <a class="kbtn" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read my resume</a></div>
+  <div class="item"><span class="lbl">With arrow · case study, Substack</span>
+    <a class="kbtn" href="#">Let's work together →</a></div>
+</div>
+<h3 class="grp">Primary, small</h3>
+<div class="row">
+  <div class="item"><span class="lbl">Plain</span>
+    <a class="kbtn kbtn-sm" href="#">Read my resume</a></div>
+  <div class="item"><span class="lbl">With icon</span>
+    <a class="kbtn kbtn-sm" href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Read my resume</a></div>
+  <div class="item"><span class="lbl">With arrow</span>
+    <a class="kbtn kbtn-sm" href="#">Let's work together →</a></div>
+</div>
+<h3 class="grp">Underlined, large</h3>
+<div class="row">
+  <div class="item"><span class="lbl">With icon · Work</span>
+    <a class="li" href="#"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>Find me on LinkedIn</a></div>
+  <div class="item"><span class="lbl">With arrow · Substack</span>
+    <a class="li" href="#">See my work →</a></div>
+</div>
+<h3 class="grp">Underlined, small</h3>
+<div class="row">
+  <div class="item"><span class="lbl">With icon</span>
+    <a class="li li-sm" href="#"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>Find me on LinkedIn</a></div>
+  <div class="item"><span class="lbl">With arrow</span>
+    <a class="li li-sm" href="#">See my work →</a></div>
+</div>
+<h3 class="grp">Side by side: centre aligned</h3>
+<div class="row center">
+  <div class="item"><span class="lbl">Large pair</span>
+    <span style="display:flex;gap:28px;align-items:center"><a class="kbtn" href="#">Read my resume</a><a class="li" href="#">Find me on LinkedIn</a></span></div>
+  <div class="item"><span class="lbl">Small pair</span>
+    <span style="display:flex;gap:20px;align-items:center"><a class="kbtn kbtn-sm" href="#">Read my resume</a><a class="li li-sm" href="#">Find me on LinkedIn</a></span></div>
+</div>
+<div class="dark">
+  <div class="row center">
+    <div class="item"><span class="lbl">Primary on bordeaux, large</span>
+    <a class="kbtn" href="#" style="--btn:#5a6270">See my work</a></div>
+    <div class="item"><span class="lbl">Underlined on bordeaux, large</span>
+    <a class="li" href="#">Read my resume</a></div>
+  </div>
+</div>
+
+<h2>Pills</h2>
+<p class="sub">One pill only: the caption pill. Small, bordeaux fill, mauve text, the same corners as the buttons, no icons. Nothing happens on hover.</p>
+<div class="row">
+  <div class="item"><span class="lbl">Caption pill · Proof cards</span>
+    <span class="pill">Feature demo</span></div>
+</div>
+
+<h2>Tabs</h2>
+<div class="row">
+  <div class="item"><span class="lbl">Vertical tabs, one selected · Work (click one to slide; hover another)</span>
+    <div class="tabs" role="group"><span class="ind" aria-hidden="true"></span><button class="on" aria-pressed="true">ALL</button><button aria-pressed="false">Marketing</button><button aria-pressed="false">Content</button><button aria-pressed="false">Product</button></div></div>
+</div>
+
+<h2>Cards</h2>
+<p class="sub">Two cards, each in two colours: bordeaux on a mauve page, mauve on a bordeaux page. Corners match the buttons (6px).</p>
+<div class="row" style="align-items:flex-start">
+  <div class="item"><span class="lbl">Info card · Story</span>
+    <div class="card"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li><li>It runs on the web or can be self-hosted.</li></ul></div></div>
+  <div class="item"><span class="lbl">Proof card with caption pill · Proof</span>
+    <div class="proof">A post, shown from its top.<span class="pill">Blog on X</span></div></div>
+</div>
+<div class="dark">
+  <div class="row" style="align-items:flex-start">
+    <div class="item"><span class="lbl">Info card on bordeaux</span>
+      <div class="card mauve"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li><li>It runs on the web or can be self-hosted.</li></ul></div></div>
+    <div class="item"><span class="lbl">Proof card on bordeaux</span>
+      <div class="proof">A post, shown from its top.<span class="pill">Blog on X</span></div></div>
+  </div>
+</div>
+
+<h2>Text styles</h2>
+<h3 class="grp">Title</h3>
+<div class="tsg">
+  <div class="ts"><div class="tsh"><b>Page title</b><span>64px · mobile 40px</span></div><h3 style="font-size:64px;line-height:1.05">How I got 27/50 subscribers</h3></div>
+</div>
+<h3 class="grp">Heading</h3>
+<div class="tsg">
+  <div class="tsr">
+  <div class="ts"><div class="tsh"><b>Section heading</b><span>44px · mobile 32px</span></div><h3 style="font-size:44px;line-height:1.12">The situation</h3></div>
+  <div class="ts"><div class="tsh"><b>Sub heading</b><span>32px · mobile 24px</span></div><h3 style="font-size:32px;line-height:1.15">What I did</h3></div>
+  </div>
+  <div class="ts"><div class="tsh"><b>Description</b><span>20px</span></div><p class="desc">Ran a month-long solo pricing campaign for Plane.</p></div>
+</div>
+<h3 class="grp">Number</h3>
+<div class="tsg">
+  <div class="ts"><div class="tsh"><b>Big number</b><span>56px · mobile 44px</span></div><span class="num">27</span></div>
+</div>
+<h3 class="grp">Handwriting</h3>
+<div class="tsr hw">
+<div class="tsg"><div class="ts"><div class="tsh"><b>Large</b><span>26px · mobile 22px</span></div><span class="note" style="font-size:26px">Pick a skill to see the work behind it.</span></div><div class="ts"><div class="tsh"><b>Medium</b><span>20px · mobile 18px</span></div><span class="note" style="font-size:20px">Pick a skill to see the work behind it.</span></div></div>
+<div class="dark tsg" style="margin:0"><div class="ts"><div class="tsh"><b>Large, on bordeaux</b><span>26px · mobile 22px</span></div><span class="note" style="font-size:26px">Pick a skill to see the work behind it.</span></div><div class="ts"><div class="tsh"><b>Medium, on bordeaux</b><span>20px · mobile 18px</span></div><span class="note" style="font-size:20px">Pick a skill to see the work behind it.</span></div></div>
+</div>
+
+<h2>Arrows</h2>
+<div class="row" style="gap:18px">
+  <div class="item"><span class="lbl">Right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(0deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(45deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(90deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(135deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(180deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(225deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(270deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(315deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+</div>
+<div class="dark">
+<div class="row" style="gap:18px">
+  <div class="item"><span class="lbl">Right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(0deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(45deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(90deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Down left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(135deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(180deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up left</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(225deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(270deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+  <div class="item"><span class="lbl">Up right</span><svg class="curve" width="84" height="84" viewBox="-23 0 110 110" style="transform:rotate(315deg)"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></div>
+</div>
+</div>
+</section>
+<section class="pane" id="p-pages" hidden>
+<h1>Pages</h1>
+<p class="sub">Individual page layouts, built from the components. Not decided yet.</p>
+</section>
+<section class="pane" id="p-rulebook" hidden>
+<h1>Rulebook</h1>
+<h3 class="grp">1. Colour</h3>
+<div class="rr"><div class="rt">Bordeaux background highlights the most important thing.</div><div class="rx"><div class="mini" style="background:var(--bordeaux);color:var(--mauve)">The one thing that matters</div></div></div>
+<div class="rr"><div class="rt">Mauve is for everything else.</div><div class="rx"><div class="mini" style="border:1px solid rgba(90,22,38,.3)">Everything else</div></div></div>
+<div class="rr"><div class="rt">Anything clickable is always grey, so people get used to it.</div><div class="rx"><a class="kbtn kbtn-sm" href="#" onclick="return false">Read my resume</a><a class="li li-sm" href="#" onclick="return false">Find me on LinkedIn</a></div></div>
+<h3 class="grp">2. Type</h3>
+<div class="rr"><div class="rt">Readability and formatting decide the text size.</div><div class="rx"></div></div>
+<h3 class="grp">3. Components</h3>
+<div class="rr"><div class="rt">The primary button is large. Use the small one only when the text needs it to stay readable.</div><div class="rx"><a class="kbtn" href="#" onclick="return false">Read my resume</a><a class="kbtn kbtn-sm" href="#" onclick="return false">Read my resume</a></div></div>
+<h3 class="grp">4. Interaction</h3>
+<div class="rr"><div class="rt">Every clickable element animates on hover or click.</div><div class="rx"></div></div>
+<div class="rr"><div class="rt">The cursor focuses clickable items only. Nothing else gets focus.</div><div class="rx"></div></div>
+</section>
+</div>
+</div>
+<script is:inline>
+document.querySelectorAll('.li').forEach(function(a){var i=0;a.setAttribute('aria-label',a.textContent.trim());
+function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+if(c.nodeType===3){if(!c.textContent.trim())return;var f=document.createDocumentFragment();
+c.textContent.split(/(\s+)/).forEach(function(w){if(w===''||/^\s+$/.test(w)){if(w)f.appendChild(document.createTextNode(w));return}
+var ws=document.createElement('span');ws.className='w';ws.setAttribute('aria-hidden','true');
+Array.from(w).forEach(function(ch){var c1=document.createElement('span');c1.className='c'+(i%2?' dn':'');c1.style.setProperty('--i',i);
+var r=document.createElement('span');r.className='r';r.innerHTML='<i>'+ch+'</i><i>'+ch+'</i>';c1.appendChild(r);ws.appendChild(c1);i++});f.appendChild(ws)});
+n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName.toLowerCase()!=='svg'){walk(c)}})}
+walk(a)});
+</script>
+<script is:inline>
+(function(){var NS='http://www.w3.org/2000/svg';var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.li').forEach(function(a){
+var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','wv');svg.setAttribute('aria-hidden','true');var path=document.createElementNS(NS,'path');svg.appendChild(path);a.appendChild(svg);a.classList.add('js');
+var W=0,H=12,Y=4,raf=0,tm=0;
+function draw(c,amp){var d='M0 '+Y;if(amp<=0.01){d+=' L'+W+' '+Y}else{for(var x=0;x<=W;x+=2){var u=(x-c)/16;d+=' L'+x+' '+(Y+amp*Math.exp(-u*u)).toFixed(2)}}path.setAttribute('d',d)}
+function size(){W=Math.max(1,a.getBoundingClientRect().width-4);svg.setAttribute('width',W);svg.setAttribute('viewBox','0 0 '+W+' '+H);draw(0,0)}
+function crest(){size();if(still)return;cancelAnimationFrame(raf);
+var t0=null,D=1300,pad=40;function step(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/D);var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;draw(-pad+e*(W+2*pad),4);if(t<1)raf=requestAnimationFrame(step);else draw(0,0)}
+raf=requestAnimationFrame(step)}
+function roll(){cancelAnimationFrame(raf);size();if(still)return;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('go')},1800)}
+size();addEventListener('resize',size);
+a.addEventListener('mouseenter',crest);a.addEventListener('focus',crest);
+a.addEventListener('click',function(e){if(a.getAttribute('href')==='#')e.preventDefault();roll()});
+})})();
+</script>
+<script is:inline>
+document.querySelectorAll('.tabs').forEach(function(g){var bs=g.querySelectorAll('button'),ind=g.querySelector('.ind');
+function place(b,still){if(still){ind.style.transition='none'}ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';if(still){void ind.offsetWidth;ind.style.transition=''}}
+function cur(){return g.querySelector('button.on')}
+place(cur(),true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(cur(),true)});addEventListener('resize',function(){place(cur(),true)});
+bs.forEach(function(b){b.addEventListener('click',function(){if(b.classList.contains('on'))return;bs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');place(b,false)})})});
+</script>
+<script is:inline>
+(function(){var nav=document.querySelector('.side .tabs');if(!nav)return;
+function show(n){['foundation','animation','components','pages','rulebook'].forEach(function(k){document.getElementById('p-'+k).hidden=(k!==n)});nav.querySelectorAll('button').forEach(function(b){var on=b.dataset.pane===n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});history.replaceState(null,'','#'+n);scrollTo(0,0);dispatchEvent(new Event('resize'))}
+nav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.pane)})});
+var h=location.hash.slice(1);if(['foundation','animation','components','pages','rulebook'].indexOf(h)>-1)show(h)})();
+</script>
+<script is:inline>
+(function(){
+var q=document.getElementById('qleaf');if(q)q.addEventListener('click',function(){q.classList.toggle('t');if(q.classList.contains('t'))setTimeout(function(){q.classList.remove('t')},2200)});
+var wt=document.getElementById('wt');if(wt){var wi=wt.querySelector('.wi'),bs=wt.querySelectorAll('button');function pl(b){wi.style.left=b.offsetLeft+'px';wi.style.width=b.offsetWidth+'px'}
+function cur(){return wt.querySelector('.on')}bs.forEach(function(b){b.addEventListener('pointerenter',function(){pl(b)});b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');pl(b)})});wt.addEventListener('pointerleave',function(){pl(cur())});addEventListener('resize',function(){pl(cur())});pl(cur())}
+var rd=document.getElementById('rolldemo');if(rd){function go(){rd.classList.remove('go');void rd.offsetWidth;rd.classList.add('go');setTimeout(function(){rd.classList.remove('go')},1800)}setInterval(go,3000);setTimeout(go,600)}
+var tw=document.getElementById('tw');if(tw){var T='Hi. I started writing on Substack when I had too many ideas and no place for them.',ti=0,tt=0;function type(){clearTimeout(tt);ti=0;tw.firstChild&&0;tw.textContent='';(function n(){tw.textContent=T.slice(0,ti++);if(ti<=T.length)tt=setTimeout(n,45)})()}
+tw.addEventListener('click',type);type()}
+var rl=document.getElementById('rl');if(rl)rl.addEventListener('click',function(){rl.classList.remove('go');void rl.getBoundingClientRect();rl.classList.add('go')});
+var zp=document.getElementById('zp'),pc=document.getElementById('pcd');if(zp){zp.addEventListener('click',function(){pc.classList.add('open')});document.getElementById('pcx').addEventListener('click',function(){pc.classList.remove('open')})}
+var vf=document.getElementById('vf');if(vf){var z=vf.parentNode,idle;z.addEventListener('pointermove',function(e){var r=z.getBoundingClientRect();vf.style.transform='translate('+(e.clientX-r.left-15)+'px,'+(e.clientY-r.top-15)+'px)';vf.classList.remove('br');clearTimeout(idle);idle=setTimeout(function(){vf.classList.add('br')},2000)})}
+})();
+</script>
+</body>
+</html>
