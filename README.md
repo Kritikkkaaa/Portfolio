@@ -29,6 +29,9 @@ Removed, now showing the 404 page: `/work/who-nexus-is-for` (Nexus case study ta
 
 To add a case study: add it to `src/data/cases/` and to `CASES` and `FOLDERS` at the top of `src/pages/work.astro`.
 
+## Design system
+`src/design-system/` is a copy of the [kritikal-design-system](https://github.com/Kritikkkaaa/kritikal-design-system) repo (tokens, components, rulebook, handwriting font). It is the base for every new design: new pages, redesigns and artifacts. Read its `RULEBOOK.md` first. If a page breaks a rule on purpose, ask before changing it. Old pages move to it one at a time, starting with `/work` and the case studies. When the design system repo changes, copy it in again (everything except `.git`).
+
 ## The old website (archived, still deployed)
 The previous portfolio (dark starfield home, "See my work" hero, story thread, footer) was taken off the main routes when the new home went live. Its code is kept in the repo and it is still deployed under `/archive/`, hidden from search engines (`noindex`).
 

@@ -6,7 +6,8 @@
 // then Read my resume (primary) and Find me on LinkedIn (link) under it.
 // Right: a thick burgundy river comes in from above the page and leaves off the left edge; the tabs sit in the bottom-right corner.
 // The river never changes shape. It has 4 stops, filled from the top in the order of the tab's list; unused stops stay plain river.
-// Each stop: a doodle on one bank, the skill's name (Cinzel, bold capitals) and its line on the other bank.
+// Each stop: a doodle on one bank, the skill's name (Marcellus sub heading, slate) and its line (Figtree) on the other bank.
+// Colours, fonts, buttons and tabs come from the design system in src/design-system (moved over on 12 Dec 2026).
 // On a phone the page scrolls: text, animation, tabs, the river, then the buttons.
 //
 // The doodles live in /public/work-river/ (the artists gave permission). Each is turned into a sticker in the browser:
@@ -36,40 +37,42 @@ const TABS = {
 };
 const TAB_NAMES = [['all', 'ALL'], ['marketing', 'Marketing'], ['content', 'Content'], ['product', 'Product']];
 import Analytics from '../components/Analytics.astro';
+// the design system (src/design-system) is the base for this page: tokens, buttons, tabs
+import '../design-system/tokens.css';
+import '../design-system/components.css';
 ---
 <!doctype html>
 <html lang="en">
 <head>
+<script is:inline src="/kritikal-shutter.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kritika · work</title>
 <meta name="description" content="Kritika's work: campaigns, copywriting, storytelling and hands-on AI. Pick a skill to see the work behind it.">
-<link rel="stylesheet" href="/buttons.css">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Figtree:wght@400;500&amp;display=swap" rel="stylesheet">
 <style is:inline>
-:root{--plum:#5a1626;--ink:#3d2430;--bg-top:#fcf9fa;--bg-bottom:#f3e8ee;--pad:clamp(30px,4.5vw,72px)}
-html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%);color:var(--ink);font-family:'Courier Prime',ui-monospace,monospace;overflow:hidden}
+:root{--plum:var(--bordeaux);--text:var(--bordeaux);--bg-bottom:var(--mauve);--pad:clamp(30px,4.5vw,72px)}
+html,body{margin:0;height:100%;background:var(--mauve);color:var(--text);font-family:var(--body);overflow:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
 /* the background sits on .fold too: the ink blends with it (a fixed element blends only with what is inside it) */
-.fold{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,var(--bg-top) 0%,var(--bg-bottom) 100%)}
+.fold{position:fixed;inset:0;overflow:hidden;background:var(--mauve)}
 .river{position:absolute;left:0;top:0;pointer-events:none}
-.river path{fill:none;stroke:#6E1E2B;stroke-linecap:round;opacity:.92}
+.river path{fill:none;stroke:var(--bordeaux);stroke-linecap:round;opacity:.92}
 
-.back{position:absolute;left:30px;top:26px;z-index:7;padding:6px 0;font-family:'EB Garamond',serif;font-size:19px;color:#6E1E2B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.back{position:absolute;left:30px;top:26px;z-index:7;font-size:19px}
 
 /* left column: heading, description, animation */
 .intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px);--gap:clamp(26px,calc((100vh - 600px) * .25),84px)}
 /* --gap: the same breathing space between the heading and the doodle, and between the doodle and the buttons. Short screens keep 26px; tall ones spread the column down into the empty space */
-.intro h1{margin:0;font-family:'EB Garamond',serif;font-weight:700;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--plum);letter-spacing:-.005em}
-.intro .desc{margin:16px 0 0;font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:#8a7880;max-width:26em}
+.intro h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--bordeaux)}
+.intro .desc{margin:16px 0 0;font-family:var(--body);font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--bordeaux);max-width:26em}
 /* laptops: the description sits top right of the heading, in the open space left of the river */
-@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
-@media (min-width:768px){.intro .desc{font-family:'Kritika Hand',Marcellus,cursive;font-size:clamp(21px,1.9vw,28px);line-height:1.3;color:#8a7880;position:absolute;left:calc(45vw - var(--pad));top:calc(52px - clamp(84px,12vh,150px));margin:0;width:13em}}
+@media (min-width:768px){.intro .desc{font-family:var(--hand);font-size:clamp(21px,1.9vw,28px);line-height:1.3;color:var(--ink);position:absolute;left:calc(45vw - var(--pad));top:calc(52px - clamp(84px,12vh,150px));margin:0;width:13em}}
 .intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* the animation sits centred under the heading */
 /* 26px between the description and the caption, and the same between the doodle and the buttons */
@@ -78,22 +81,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .vid .ink{margin:-18% 0;clip-path:inset(18% 4px);aspect-ratio:1/1}
 /* blank until the video has a picture: the ink box is solid burgundy on its own */
 .vid .ink:not(.ready){visibility:hidden}
-/* caption: small grey Garamond, just below the animation */
+/* caption: handwriting in ink blue, just below the animation */
 /* a click on the animation pauses or plays it */
 .vid .ink{cursor:pointer}
 /* the animation plays once on every visit; when it ends, a replay button sits in its middle */
 .vbox{position:relative;display:block}
-.replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:1px solid rgba(90,22,38,.25);background:rgba(252,249,250,.92);color:var(--plum);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(90,22,38,.15);opacity:0;transition:opacity .4s ease,transform .2s ease}
+.replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:var(--radius);border:1px solid var(--slate);background:var(--slate);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:4px 0 0 var(--btn-shadow),0 4px 0 var(--btn-shadow),4px 4px 0 var(--btn-shadow);opacity:0;transition:opacity .4s ease,transform .12s ease-out,box-shadow .12s ease-out}
 .replay[hidden]{display:none}
 .replay.show{opacity:1}
-.replay:hover{transform:translate(-50%,-50%) scale(1.06)}
+.replay:hover{transform:translate(calc(-50% - 2px),calc(-50% - 2px));box-shadow:6px 0 0 var(--btn-shadow),0 6px 0 var(--btn-shadow),6px 6px 0 var(--btn-shadow)}
+.replay:active{transform:translate(calc(-50% + 4px),calc(-50% + 4px));box-shadow:none}
 /* "Replay" label under the button on hover or keyboard focus */
-.replay::after{content:"Replay";position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);background:rgba(252,249,250,.95);color:var(--plum);border:1px solid rgba(90,22,38,.25);box-shadow:0 4px 12px rgba(90,22,38,.15);font-family:'EB Garamond',serif;font-size:15px;line-height:1;padding:5px 12px 6px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
+.replay::after{content:"Replay";position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,-4px);background:var(--bordeaux);color:var(--mauve);font-family:var(--head);font-size:15px;line-height:1.3;padding:6px 14px;border-radius:var(--radius);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
 .replay:hover::after,.replay:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-.vid .cap{margin:6px 0 0;font-family:'EB Garamond',serif;font-size:16px;line-height:1.3;color:#8a7880;white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
+.vid .cap{margin:6px 0 0;font-family:var(--hand);font-size:16px;line-height:1.3;color:var(--ink);white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
 
 /* ink: black-on-white art becomes burgundy on the page. The white disappears into the background. */
-.ink{display:block;background:#6E1E2B;mix-blend-mode:multiply;overflow:hidden;clip-path:inset(4px)}
+.ink{display:block;background:var(--bordeaux);mix-blend-mode:multiply;overflow:hidden;clip-path:inset(4px)}
 .ink img,.ink video{display:block;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;filter:grayscale(1) contrast(1.35) brightness(1.08)}
 
 /* buttons: bottom left, the river runs into them */
@@ -101,18 +105,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 /* the buttons sit right under the animation; the river ends behind them */
 .btns{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;gap:12px;margin-top:var(--gap)}
 /* on this page the secondary button has no fill, so the page colour shows through */
-.btns .li{display:inline-flex;align-items:center;gap:7px;font-family:Marcellus,Georgia,serif;font-size:15px;letter-spacing:.03em;color:var(--plum);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:4px 0}
-.btns .li:hover{color:#3f0f1a}
 .btns .kbtn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
 .btns .ext{flex:none}
 
 /* tabs: top right */
 /* tabs: a short vertical list on the right, midway down the page */
 /* tabs: a short vertical list in the empty bottom-right corner */
-.tabs{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,64px);z-index:6;display:flex;flex-direction:column;align-items:flex-start;gap:14px;white-space:nowrap}
-.tabs button{all:unset;cursor:pointer;font-family:'Courier Prime',ui-monospace,monospace;font-size:18px;color:var(--plum);opacity:.7;padding-bottom:8px;transition:opacity .3s ease}
-.tabs button:hover,.tabs button.on{opacity:1}
-.tabs .ind{position:absolute;top:0;left:0;height:1px;background:var(--plum);pointer-events:none;transition:left .45s cubic-bezier(.2,.7,.2,1),top .45s cubic-bezier(.2,.7,.2,1),width .45s cubic-bezier(.2,.7,.2,1)}
+nav.tabs{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,64px);z-index:6;white-space:nowrap}
+nav.tabs button{font-size:18px}
 
 /* the stops */
 /* the stops layer spans the page, so it lets clicks through; only the stops themselves take them */
@@ -127,13 +127,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 .dd .art{display:block}
 .tx{position:absolute;display:inline-grid}
 .tx.l{text-align:right}
-.tx .lbl{font-family:Cinzel,serif;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:#8a7880;white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
-.tx.hot .lbl{text-decoration-color:var(--plum)}
+.tx .lbl{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:var(--slate);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
+.tx.hot .lbl{text-decoration-color:var(--slate)}
 /* one hover area per stop: the doodle, the gap and the text together */
 .hit{position:absolute;z-index:2;display:block}
 /* the line is never wider than the skill's name */
 /* the line wraps to about two lines: at least as wide as the name, and never narrower than 290px */
-.tx .line{width:0;min-width:max(100%,var(--lw,290px));margin-top:8px;font-size:14px;line-height:1.45;color:var(--ink)}
+.tx .line{width:0;min-width:max(100%,var(--lw,290px));margin-top:8px;font-family:var(--body);font-size:14px;line-height:1.45;color:var(--bordeaux)}
 /* with a mouse, a stop shows its line only when you hover it (or tab to it); the space stays reserved so nothing moves. Touch screens always show it */
 @media (hover:hover) and (min-width:768px){.tx .line{opacity:0;transition:opacity .3s ease}.tx.hot .line,.tx:hover .line,.tx:focus-visible .line{opacity:1}}
 .missing{border:1px dashed rgba(90,22,38,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--plum);padding:8px;box-sizing:border-box}
@@ -151,11 +151,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   .intro .desc{font-size:17px}
   .vid{width:min(280px,76vw);margin-left:auto;margin-right:auto}
   /* more room after the buttons; the tabs and the whole river then fill exactly one screen */
-  .tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:72px;gap:18px}
-  .tabs button{font-size:16px}
+  nav.tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:72px;gap:6px}
+  nav.tabs button{font-size:16px}
   .riverbox{height:calc(100vh - 54px);height:calc(100svh - 54px);min-height:520px}
   .btns{margin:22px auto 0;gap:10px}
-  .tx .lbl{font-size:14px;letter-spacing:.06em}
+  .tx .lbl{font-size:14px}
   .tx .line{font-size:12px;min-width:max(100%,130px)}
 }
 @media (prefers-reduced-motion:reduce){.stops,.dd,.tx{transition:none}}
@@ -165,20 +165,21 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 <body>
 <main class="fold" aria-label="Work">
   <svg class="river" aria-hidden="true"><path></path></svg>
-  <a class="back" href="/home">&larr; Home</a>
+  <a class="back li li-sm" href="/home">&larr; Home</a>
 
   <section class="intro">
     <h1>See what all<br>I did</h1>
     <p class="desc">Pick a skill to see the work behind it.</p>
     <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} width="720" height="720" autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
     <div class="btns">
-      <a class="kbtn kbtn-primary" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
-      <a class="li" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
+      <a class="kbtn" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
+      <a class="li li-sm" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
     </div>
   </section>
 
   <nav class="tabs" aria-label="Filter skills">
-    {TAB_NAMES.map(([id, name]) => <button type="button" data-tab={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{name}</button>)}
+    <span class="ind" aria-hidden="true"></span>
+    {TAB_NAMES.map(([id, name]) => <button type="button" data-tab={id} class={id === 'all' ? 'on' : undefined} aria-pressed={id === 'all' ? 'true' : 'false'}>{name}</button>)}
   </nav>
 
   <div class="riverbox" aria-hidden="true"></div>
@@ -219,7 +220,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
     for(i=0;i<n;i++)if(!out[i]){x=i%w;y2=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y2<y0)y0=y2;if(y2>y1)y1=y2;}
     if(x1<x0){x0=0;y0=0;x1=w-1;y1=h-1;}
     var cw=x1-x0+1, ch=y1-y0+1, oc=document.createElement('canvas');oc.width=cw;oc.height=ch;
-    var og=oc.getContext('2d'), od=og.createImageData(cw,ch), cr=[249,243,246], br=[110,30,43];
+    var og=oc.getContext('2d'), od=og.createImageData(cw,ch), cr=[246,241,232], br=[90,22,38];
     for(y2=0;y2<ch;y2++)for(x=0;x<cw;x++){
       i=(y2+y0)*w+(x+x0);var o=(y2*cw+x)*4;if(out[i]){od.data[o+3]=0;continue;}
       var t=Math.max(0,Math.min(1,(225-lum[i])/170));
@@ -358,15 +359,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
     });
     // the animation box
     if(video.videoWidth){var vw=vidBox.parentNode.clientWidth;fit(vidBox,video.videoWidth,video.videoHeight,vw,vw*1.2);}
-    placeInd(activeBtn());
   }
 
-  // sliding underline under the tabs
-  var ind=document.createElement('span');ind.className='ind';nav.appendChild(ind);
-  function activeBtn(){return tabBtns.filter(function(b){return b.dataset.tab===cur;})[0];}
-  function placeInd(b){if(!b)return;ind.style.left=b.offsetLeft+'px';ind.style.top=(b.offsetTop+b.offsetHeight-1)+'px';ind.style.width=b.offsetWidth+'px';}
-  tabBtns.forEach(function(b){b.addEventListener('pointerenter',function(){placeInd(b);});});
-  nav.addEventListener('pointerleave',function(){placeInd(activeBtn());});
 
   // on a tab switch, each stop (doodle and text together) drops into place, top to bottom, landing with a small settle
   function drop(){
@@ -378,8 +372,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   }
   function setTab(t,instant){
     cur=t;
-    tabBtns.forEach(function(b){var on=b.dataset.tab===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
-    placeInd(activeBtn());
+    // which tab is chosen (and the grey block sliding to it) is handled by the design system script
     if(instant){build();layout();return;}
     stops.classList.add('swap');
     setTimeout(function(){build();layout();stops.classList.remove('swap');drop();},250);
@@ -430,10 +423,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   })();
   addEventListener('resize',layout);
   setTab('all',true);
-  ind.style.transition='none';placeInd(activeBtn());void ind.offsetWidth;ind.style.transition='';
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 })();
 </script>
+<script src="../design-system/components.js"></script>
 <script is:inline src="/kritikal-cursor.js" defer></script>
 </body>
 </html>

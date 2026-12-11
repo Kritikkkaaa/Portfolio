@@ -18,16 +18,23 @@ const cv = c.cover!;
 const marks = [...(cv.underline ?? [])].sort((a, b) => b.length - a.length);
 const thinking = marks.length ? cv.thinking.split(new RegExp(`(${marks.join('|')})`)) : [cv.thinking];
 const WORK = '/work';
+// Plane One is the first case study on the design system (src/design-system). Only it loads the design system files
+// and gets the .ds class; the other case studies keep this fold exactly as it was.
+import dsTokens from '../design-system/tokens.css?url';
+import dsComponents from '../design-system/components.css?url';
+import dsScript from '../design-system/components.js?url';
+const ds = c.slug === 'plane-one-campaign' || c.slug === 'case-study-template'; // the template lives in the design system preview
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={[ds && 'ds']}>
 <head>
+<script is:inline src="/kritikal-shutter.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{c.title} · Kritika Upadhyay</title>
 <meta name="description" content={c.tldr[0].p}>
-<link rel="stylesheet" href="/buttons.css">
-{['plane-one-campaign', 'plane-one-storytelling', 'feature-adoption-through-copy'].includes(c.slug) && <link rel="preload" href="/fonts/MyHandwriting2.ttf" as="font" type="font/ttf" crossorigin>}
+{ds ? <><link rel="stylesheet" href={dsTokens}><link rel="stylesheet" href={dsComponents}></> : <link rel="stylesheet" href="/buttons.css">}
+{['plane-one-campaign', 'plane-one-storytelling', 'feature-adoption-through-copy', 'case-study-template'].includes(c.slug) && <link rel="preload" href="/fonts/MyHandwriting2.ttf" as="font" type="font/ttf" crossorigin>}
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/mark-180.png">
@@ -118,6 +125,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   .cap{font-size:12px}
   .more{margin:28px 0 8px;font-size:20px}
 }
+/* Plane One on the design system: same sizes and layout, design system fonts, colours, buttons and arrows */
+html.ds{--ink:#3d6bff}
+html.ds,html.ds body{background:var(--mauve);color:var(--bordeaux)}
+.ds .back.li{color:var(--slate);text-shadow:none;font-family:var(--head);font-size:var(--size-button-sm);line-height:normal;letter-spacing:.03em}
+.ds .back:hover,.ds .back:focus-visible{opacity:1}
+.ds .ttl h1{font-family:var(--head);color:var(--bordeaux);opacity:1}
+.ds .step h2{font-family:var(--head);font-weight:400;color:var(--bordeaux)}
+.ds .step p.say{font-family:var(--body);color:var(--bordeaux)}
+.ds .big{font-family:var(--head);color:var(--bordeaux)}
+.ds .meta,.ds .s3 .meta{font-family:var(--body);color:var(--bordeaux)}
+.ds .arr path{stroke:var(--ink);stroke-width:2.5;opacity:1}
+.ds .more{font-family:var(--head);font-size:calc(24*var(--u));color:var(--slate);padding:6px 4px 10px}
 .cb-yes,.cb-no{min-height:40px;padding:0 20px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer}
 .cb-yes{border:0;background:#E8EBF0;color:#0B0A0F;font-weight:600}
 .cb-no{background:none;border:1px solid #3A3842;color:#E8EBF0}
@@ -128,7 +147,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
 <main>
 <section class="f1" aria-label="Overview">
   <header class="cover">
-    <a class="back" id="back" href={WORK}>← <u>All work</u></a>
+    {ds ? <a class="back li li-sm" id="back" href={WORK}>← All work</a> : <a class="back" id="back" href={WORK}>← <u>All work</u></a>}
     <img src={cv.art} alt="" width="2400" height="1600" style={cv.pos && `object-position:${cv.pos}`}>
   </header>
   <div class="under">
@@ -151,7 +170,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
       <div class="shot empty" aria-hidden="true"></div>
     </div>
   </div>
-  <a class="more" href="#story">Scroll to read the story <span aria-hidden="true">↓</span></a>
+  <a class:list={['more', ds && 'li']} href="#story">Scroll to read the story <span aria-hidden="true">↓</span></a>
 </section>
 
 <slot />
@@ -179,6 +198,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5B3FD9;outline-offset:3p
   fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
+{ds && <script is:inline src={dsScript}></script>}
 <script is:inline src="/kritikal-cursor.js" defer></script>
 </body>
 </html>

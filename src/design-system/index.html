@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kritikal design system</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css">
+<style>body{margin:0;background:var(--mauve);color:var(--bordeaux);font-family:var(--body);padding:40px}section{margin:0 0 40px}.row{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:14px 0}.on-bordeaux{background:var(--bordeaux);padding:24px;color:var(--mauve)}</style></head>
+<body>
+<h1 class="t-title">Kritikal design system</h1>
+<section><h2 class="t-section">Buttons</h2><div class="row"><a class="kbtn" href="#">Read my resume</a><a class="kbtn kbtn-sm" href="#">Read my resume</a><a class="li" href="#">Find me on LinkedIn</a><a class="li li-sm" href="#">See my work →</a></div>
+<div class="on-bordeaux row"><a class="kbtn" href="#" style="--btn:var(--btn-on-bordeaux)">See my work</a><a class="li" href="#">Read my resume</a></div></section>
+<section><h2 class="t-section">Pill and cards</h2><div class="row"><span class="pill">Feature demo</span><div class="card"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li></ul></div></div>
+<div class="on-bordeaux row"><div class="card mauve"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li></ul></div></div></section>
+<section><h2 class="t-section">Tabs</h2><div class="tabs"><span class="ind"></span><button class="on">ALL</button><button>Marketing</button><button>Content</button></div></section>
+<section><h2 class="t-section">Text</h2>
+<p class="t-label">Page title</p><p class="t-title">How I got 27/50 subscribers</p>
+<p class="t-label">Section heading</p><p class="t-section">Story</p>
+<p class="t-label">Sub heading</p><h3 class="t-sub">Campaigns</h3>
+<p class="t-label">Card heading</p><h3 class="t-card">What I improvised</h3>
+<p class="t-label">Statement</p><p class="t-statement">Self-hosters hate setup more than they love features.</p>
+<p class="t-label">Description</p><p class="desc">Ran a month-long solo pricing campaign for Plane.</p>
+<p class="t-label">Big number and number in a card</p><div class="row"><span class="num-hero">27</span><span class="num">18</span></div>
+<p class="t-label">Caption</p><p class="t-caption">users subscribed to One. Aim was 50.</p>
+<p class="t-label">Handwriting</p><div class="note hand-l">Pick a skill to see the work behind it.</div><div class="note hand-m">Pick a skill to see the work behind it.</div>
+<svg class="curve" width="84" height="84" viewBox="-23 0 110 110"><path d="M14 8 C 8 44, 10 80, 22 90 C 32 98, 44 96, 56 94"/><path d="M46 86 L 57 94 L 46 102"/></svg></section>
+<script src="components.js" defer></script>
+</body></html>

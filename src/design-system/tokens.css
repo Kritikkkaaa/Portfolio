@@ -1,0 +1,40 @@
+/* Kritikal design system: tokens. Only decided values. */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap');
+@font-face{font-family:'Kritika Hand';src:url(./fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
+
+:root{
+  /* colour */
+  --bordeaux:#5a1626;   /* text on mauve; backgrounds that highlight the most important thing; cards */
+  --mauve:#f3e8ee;      /* page background; text on bordeaux */
+  --slate:#333a45;      /* buttons and clickable items, always */
+  --ink:#3d6bff;        /* handwriting and arrows only */
+  --cream:#f6f1e8;      /* cards (proof card instead of white), text on grey buttons */
+  --btn-on-bordeaux:#5a6270; /* grey button fill on a bordeaux background */
+  --btn-shadow:#12151b; /* hard shadow under buttons */
+
+  /* fonts */
+  --head:Marcellus,Georgia,serif;                 /* headings, sub headings, buttons, tabs */
+  --body:Figtree,system-ui,sans-serif;            /* descriptions */
+  --hand:'Kritika Hand',Marcellus,cursive;        /* handwriting */
+
+  /* corners */
+  --radius:6px;
+
+  /* text sizes (agreed 12 Dec 2026 from /work and Plane One).
+     Laptop sizes scale with the window: full size at 1440px wide, 80% at 1100px and below, never bigger above 1440.
+     The -m values are for phones (under 768px); phone sizes for the new styles come later. */
+  --size-title:clamp(60.8px, calc(76 * (.153px + .0588vw)), 76px);     --size-title-m:40px;
+  --size-section:clamp(44.8px, calc(56 * (.153px + .0588vw)), 56px);   --size-section-m:32px;
+  --size-sub:clamp(25.6px, calc(32 * (.153px + .0588vw)), 32px);       --size-sub-m:24px;
+  --size-card:clamp(19.2px, calc(24 * (.153px + .0588vw)), 24px);      /* card heading */
+  --size-statement:clamp(24px, calc(30 * (.153px + .0588vw)), 30px); /* a big line of Figtree: a pull quote, a takeaway */
+  --size-desc:clamp(14.4px, calc(18 * (.153px + .0588vw)), 18px);
+  --size-number-hero:clamp(76.8px, calc(96 * (.153px + .0588vw)), 96px); --size-number-hero-m:60px; /* the one number a page is about */
+  --size-number:clamp(44.8px, calc(56 * (.153px + .0588vw)), 56px);    --size-number-m:44px;  /* numbers inside cards */
+  --size-label:clamp(12px, calc(15 * (.153px + .0588vw)), 15px);     /* small caps label above a block */
+  --size-caption:clamp(12px, calc(15 * (.153px + .0588vw)), 15px);   /* a short line under a number or a card */
+  --size-pill:16px;
+  --size-hand-l:26px;  --size-hand-l-m:22px;
+  --size-hand-m:20px;  --size-hand-m-m:18px;
+  --size-button:18px;  --size-button-sm:15px;
+}

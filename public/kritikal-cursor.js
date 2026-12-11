@@ -8,8 +8,8 @@
   - always         : a small dot sits exactly on the pointer and follows it with no delay.
   - empty paper    : four brackets around the dot. Still for 2s, they gently "breathe".
   - text           : the brackets soften; the dot stays clear so you never lose the pointer.
-  - clickable      : small things get locked in by the brackets. Links that open a new tab show no label.
-                     big things (cards, tiles, photos) are not boxed in: the brackets stay on the pointer.
+  - clickable      : the cursor never focuses on anything. Over a clickable element the viewfinder vanishes at once and
+                     the normal hand shows; the element's own hover and click animation does the rest (design system rule 4).
   - typing         : steps away; the normal text cursor returns.
   - clicks         : instant. Only elements tagged data-cur="turn" (page turns) close the aperture first.
   - sound          : off by default. window.kritikalCursor.unmute() turns the soft camera click on.
@@ -36,6 +36,9 @@
   css.textContent =
     'html.kc-on, html.kc-on *{cursor:none !important}' +
     'html.kc-on input, html.kc-on textarea, html.kc-on [contenteditable]{cursor:text !important}' +
+    // over anything clickable the viewfinder is gone at once and the normal hand shows; the element's own animation takes over
+    'html.kc-on a[href], html.kc-on a[href] *, html.kc-on button, html.kc-on button *, html.kc-on [role="button"], html.kc-on [role="button"] *, html.kc-on summary, html.kc-on label[for]{cursor:pointer !important}' +
+    'html.kc-click .kc-box, html.kc-click .kc-dot{opacity:0 !important;transition:none !important}' +
     // the dot: always exactly on the pointer, ivory halo so it shows on dark and light
     '.kc-dot{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:' + PLUM + ';box-shadow:0 0 0 1.5px ' + IVORY + ';pointer-events:none;z-index:2147483647;opacity:0;will-change:transform;transition:opacity .15s ease}' +
     // the brackets
@@ -161,7 +164,8 @@
     dot.style.opacity = k === 'input' ? 0 : 1;
     var r = current.el && k && k !== 'text' && k !== 'input' ? current.el.getBoundingClientRect() : null;
     var big = r && (r.width > BIG_W || r.height > BIG_H);
-    var lockable = !!r && !big;
+    var lockable = false; // the cursor never locks onto an element
+    document.documentElement.classList.toggle('kc-click', /^(nav|ext|photo|video|turn|pin)$/.test(k));
     box.classList.toggle('kc-lock', lockable);
     box.classList.toggle('kc-rec', k === 'video');
     if (lockable) {
@@ -173,7 +177,7 @@
     }
     place(px - 17, py - 17, 34, 34);
     color(big && k === 'still' ? SOFT : ink);
-    lab.textContent = big ? (LABELS[k] || '') : '';
+    lab.textContent = '';
     box.style.opacity = k === 'input' ? 0 : k === 'text' ? 0.6 : 1;
     if (!k && !reduced) idleT = setTimeout(function () { box.classList.add('kc-idle'); }, 2000);
   }

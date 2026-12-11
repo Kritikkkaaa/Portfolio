@@ -7,7 +7,7 @@
 // Laptops (mouse, 768px and up, motion allowed): each card holds the page until it has lit all its items, one scroll
 // step per item (see "Walkthrough" in the script). Phones, touch and reduced motion: plain sections, hover only.
 const SHEEN = 'radial-gradient(120% 70% at 30% 0%,rgba(255,255,255,.28),transparent 60%)';
-const proof = [
+const planeProof = [
   { cap: 'The blog', note: 'Helped me break into places like Hacker News and reach actual decision makers in our ICP.', href: 'https://plane.so/blog/streamlining-self-hosting-managing-100k-docker-44000-kubernetes-deploys-ease', img: '/work/plane-one-campaign/img/proof-blog.jpg', h: 1280, alt: 'The blog: the post', grad: '160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%' },
   { cap: 'Blog on X', note: 'Attracted a similar audience from X to the blog.', href: 'https://x.com/planepowers/status/1793288227350352345', img: '/work/plane-one-campaign/img/proof-blog-x.jpg', h: 1730, alt: 'Blog on X: the post', grad: '200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%' },
   { cap: 'First demo', note: 'A picture-only post. It failed far worse than I expected.', href: 'https://x.com/planepowers/status/1783503768690340077', img: '/work/plane-one-campaign/img/proof-first-demo.jpg', h: 2372, alt: 'First demo: the post', grad: '150deg,#B9677A 0%,#7A2E40 50%,#3E1220 100%' },
@@ -15,7 +15,19 @@ const proof = [
   { cap: 'Founders\' letter', note: 'Helped people understand Plane One without pushing an agenda.', href: 'https://x.com/planepowers/status/1791479812298817719', img: '/work/plane-one-campaign/img/proof-letter.jpg', h: 1604, alt: 'Founders\' letter: the post', grad: '160deg,#D8A0A4 0%,#9A4457 55%,#5C1F2E 100%' },
   { cap: 'Self-hosted updates', note: 'Kept self-hosters coming back with updates made for them.', href: 'https://x.com/planepowers/status/1807803829427020211', img: '/work/plane-one-campaign/img/proof-updates.jpg', h: 1376, alt: 'Self-hosted updates: the post', grad: '200deg,#EBC3AE 0%,#B5586A 50%,#6A2638 100%' },
 ];
-
+const planeStory = {
+  tiles: [
+    { h: 'The situation', li: ['Plane has a free Community edition.', 'It runs on the web or can be self-hosted.', 'Plane One asked users for a one-time fee.'] },
+    { h: 'What I figured out', p: 'I knew the open-source community is opinionated. I also knew I needed clicks, not views. A fixed content calendar can fail.' },
+    { h: 'What I did', wide: true, li: ['Planned for one week, to learn and improvise the content calendar.', 'Asked current self-hosted users what they hate the most.', 'Kept distribution simple: a blog for senior folks, a feature demo, a calendar on X.', 'Started a month before launch day and built up to it with the blog and demos.'] },
+    { h: 'What I improvised', wide: true, li: ['In week 1, views were steady but clicks were irregular.', 'I attributed it to people not understanding the plan.', "I needed belief, so I came up with a founders' letter to the community: Why Plane One."] }
+  ],
+  cal: { h: 'What happened', p: 'Week 2 doubled week 1.', stats: [['9', 'conversions in week 1'], ['18', 'conversions in week 2'], ['27', 'in total']] }
+};
+const planeFail = ["i didn't use separate UTMs, so i couldn't tell which post worked. i counted conversions by hand after people upgraded.", 'i leaned on picture-only posts, and the first one failed badly. a story lands better when a human tells it.'];
+const planeLearnt = ['understanding the intent behind each click matters when you are aiming for conversion.', 'talk to users before you plan your content. it shapes how you say it.', "when you're unsure, plan and improvise. don't plan to fail."];
+const { story = planeStory, proof = planeProof, fail = planeFail, learnt = planeLearnt, back = '/work' } = Astro.props;
+const n2 = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <style is:inline>
 /* class names are prefixed or chosen so they do not clash with the first fold (.ttl, .big and .meta live there) */
@@ -29,7 +41,7 @@ const proof = [
 .k :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .k .hint{margin:clamp(12px,2vh,22px) 0 0;font:inherit;font-size:clamp(14px,1.9vh,17px);color:var(--hc,#808080);background:none;border:0;padding:0;text-align:center}
 .k button.hint{cursor:pointer;text-decoration:underline;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.4em}
-.k button.hint svg{width:1em;height:1em;flex:none}
+.k button.hint svg:not(.wv){width:1em;height:1em;flex:none}
 .dwell{height:90vh}
 /* laptops: each card holds the page until it has shown all its items (see the script), so only a little extra scroll while each one is stuck */
 @media (min-width:768px) and (prefers-reduced-motion:no-preference){#d1{height:30vh}#d2{height:30vh}#d3{height:10vh}}
@@ -129,6 +141,51 @@ html.kc-on.kc-plain,html.kc-on.kc-plain *{cursor:auto !important}
 html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc-on.kc-plain .wall .s{cursor:pointer !important}
 @media (hover:none){#hv{display:none}}
 
+/* ---- design system (src/design-system): Story, Proof and Takeaways are bordeaux, every card is a mauve info card,
+   proof cards are cream, corners are 6px, descriptions are Figtree, handwriting is ink blue. Sizes are unchanged. ---- */
+.k{border-radius:6px 6px 0 0;background:var(--bordeaux)!important;color:var(--mauve)!important;font-family:var(--head)}
+.k .hint{color:var(--mauve);opacity:.7}
+.k button.hint{text-decoration:none;opacity:1;color:var(--mauve)}
+/* "Read again from top" is the design system secondary button, at its own size */
+#top.li{font-size:var(--size-button);gap:7px;padding:6px 4px 10px}
+/* "← All work" is the small secondary button as the component draws it; only the size undoes the card's zoom */
+.kback.li{color:var(--mauve);opacity:1;padding:6px 4px 10px;font-family:var(--head);font-size:calc(var(--size-button-sm)/var(--z,1));line-height:normal;letter-spacing:.03em}
+.kback:hover,.kback:focus-visible{opacity:1}
+/* text on bordeaux is mauve; the takeaway lines are faded mauve until lit, their numbers full mauve */
+#story,#proof,#take{--pm:var(--bordeaux);--pc:var(--mauve);--tm:var(--mauve);--tu:rgba(243,232,238,.45)}
+#proof,#take{border-top:1px solid rgba(243,232,238,.2)}
+.sb,.sb:nth-child(2),.sb.wide,.cal{background:var(--mauve);color:var(--bordeaux);border-radius:6px}
+.sb p,.sb li,.cal .cw p,.cal .lb{font-family:var(--body)}
+.cal .cw p,.cal .lb{color:var(--bordeaux)}
+.ev .m{border-radius:6px;background:var(--cream)}
+.ev .m img{background:var(--cream)}
+.ev .m .cp{background:var(--bordeaux);color:var(--mauve);border-radius:6px;font-family:var(--head)}
+.pn,.pnote{color:var(--ink)}
+.wall{font-family:var(--body)}
+.half+.half{border-top-color:rgba(243,232,238,.25)}
+#hv{background:var(--mauve);color:var(--bordeaux);border-radius:6px}
+/* Proof is a mauve page: bordeaux text, slate back link, cream proof cards */
+#proof{background:var(--mauve)!important;color:var(--bordeaux)!important;--pc:var(--mauve);border-top:1px solid rgba(90,22,38,.15)}
+#proof .kback.li{color:var(--slate)}
+#proof .hint{color:var(--bordeaux)}
+/* Story cards stay mauve (no dimming). Laptops: each card comes in from its side, one per scroll step;
+   "What happened" drops in from the top to its place at the bottom */
+.sg.spotting .sb,.sg.spotting .cal{opacity:1}
+.kdrive .sg>*{opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.kdrive .sg>:nth-child(odd){transform:translateX(-70vw)}
+.kdrive .sg>:nth-child(even){transform:translateX(70vw)}
+.kdrive .sg>.cal{transform:translateY(-90vh);z-index:2}
+.on-bordeaux .li{color:var(--mauve)}   /* on bordeaux, secondary buttons are mauve, not cream (Kritika, 12 Dec) */
+.k .in{position:relative}
+.kgo{display:none}
+.kdrive .kgo{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;left:50%;top:32%;transform:translateX(-50%);pointer-events:none;transition:opacity .4s ease}
+.kdrive #story.started .kgo{opacity:0}
+.kdrive .sg>.shown{opacity:1;transform:none}
+/* Proof is not driven by scroll any more: the hint always says scroll sideways, and hovering a card zooms it */
+.kdrive .hz{display:inline}
+.kdrive .vz{display:none}
+.kdrive .ev .m:not(.cur):hover,.kdrive .ev .m:not(.cur):focus-visible{transform:scale(1.2);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+
 /* phones and narrow windows: plain sections one after another, no stacking */
 @media (max-width:767px){
   .k{position:relative;top:auto!important;min-height:0;border-radius:24px 24px 0 0}
@@ -163,54 +220,50 @@ html.kc-on.kc-plain a,html.kc-on.kc-plain a *,html.kc-on.kc-plain button,html.kc
 }
 </style>
 
-<section class="k" id="story" style="--i:1" aria-label="Story">
-<a class="kback" href="/work">← <u>All work</u></a>
+<section class="k on-bordeaux" id="story" style="--i:1" aria-label="Story">
+<a class="kback li li-sm" href={back}>← All work</a>
 <h2 class="ktl">Story</h2>
-<div class="in"><div class="sg">
-<div class="sb"><h3>The situation</h3><ul><li>Plane has a free Community edition.</li><li>It runs on the web or can be self-hosted.</li><li>Plane One asked users for a one-time fee.</li></ul></div>
-<div class="sb"><h3>What I figured out</h3><p>I knew the open-source community is opinionated. I also knew I needed clicks, not views. A fixed content calendar can fail.</p></div>
-<div class="sb wide"><h3>What I did</h3><ul><li>Planned for one week, to learn and improvise the content calendar.</li><li>Asked current self-hosted users what they hate the most.</li><li>Kept distribution simple: a blog for senior folks, a feature demo, a calendar on X.</li><li>Started a month before launch day and built up to it with the blog and demos.</li></ul></div>
-<div class="sb wide"><h3>What I improvised</h3><ul><li>In week 1, views were steady but clicks were irregular.</li><li>I attributed it to people not understanding the plan.</li><li>I needed belief, so I came up with a founders' letter to the community: Why Plane One.</li></ul></div>
+<div class="in">
+<div class="kgo" aria-hidden="true"><span class="note">keep scrolling...</span><svg class="curve" width="56" height="64" viewBox="0 0 56 64"><path d="M14 4 C 4 24, 14 46, 38 56"/><path d="M28 50 L 39 56 L 31 64"/></svg></div>
+<div class="sg">
+{story.tiles.map((t) => (
+<div class={t.wide ? 'sb wide' : 'sb'}><h3>{t.h}</h3>{t.li ? <ul>{t.li.map((x) => <li>{x}</li>)}</ul> : <p>{t.p}</p>}</div>
+))}
 <div class="cal">
-<div class="cw"><h3>What happened</h3><p>Week 2 doubled week 1.</p></div>
-<div class="st"><div class="num">9</div><div class="lb">conversions in week 1</div></div>
-<div class="st"><div class="num">18</div><div class="lb">conversions in week 2</div></div>
-<div class="st"><div class="num">27</div><div class="lb">in total</div></div>
+<div class="cw"><h3>{story.cal.h}</h3><p>{story.cal.p}</p></div>
+{story.cal.stats.map(([n, l]) => <div class="st"><div class="num">{n}</div><div class="lb">{l}</div></div>)}
 </div>
 </div></div>
-<p class="hint" style="--hc:#9A8577">Scroll to see the proof</p>
+<p class="hint">Scroll to see the proof</p>
 </section>
 <div class="dwell" id="d1" aria-hidden="true"></div>
 
 <section class="k" id="proof" style="--i:2" aria-label="Proof">
-<a class="kback" href="/work">← <u>All work</u></a>
+<a class="kback li li-sm" href={back}>← All work</a>
 <h2 class="ktl">Proof</h2>
 <p class="pn" id="pn" aria-hidden="true"></p>
 <div class="ev" role="list">
 <!-- the proof cards (data above), in order: each shows its post and opens it. Its penned note shows top right (under the card on phones) -->
 {proof.map((c) => (
-<div class="pw" role="listitem"><a class="m" data-note={c.note} href={c.href} target="_blank" rel="noopener" style={`background:${SHEEN},linear-gradient(${c.grad})`}><img src={c.img} width="1100" height={c.h} alt={c.alt} loading="lazy"><span class="cp">{c.cap}</span></a><p class="pnote">{c.note}</p></div>
+<div class="pw" role="listitem"><a class="m" data-note={c.note} href={c.href} target="_blank" rel="noopener"><img src={c.img} width="1100" height={c.h} alt={c.alt} loading="lazy"><span class="cp">{c.cap}</span></a><p class="pnote">{c.note}</p></div>
 ))}
 </div>
-<p class="hint" style="--hc:#B49AA3"><span class="hz">Scroll horizontally to see more proof</span><span class="vz">Scroll to move through the proof</span><span class="dn"> &nbsp;&bull;&nbsp; <span class="hz">Scroll down to read my takeaways</span><span class="vz">then my takeaways</span></span></p>
+<p class="hint"><span class="hz">Scroll horizontally to see more proof</span><span class="vz">Scroll to move through the proof</span><span class="dn"> &nbsp;&bull;&nbsp; <span class="hz">Scroll down to read my takeaways</span><span class="vz">then my takeaways</span></span></p>
 </section>
 <div class="dwell" id="d2" aria-hidden="true"></div>
 
-<section class="k" id="take" style="--i:3" aria-label="Takeaways">
-<a class="kback" href="/work">← <u>All work</u></a>
+<section class="k on-bordeaux" id="take" style="--i:3" aria-label="Takeaways">
+<a class="kback li li-sm" href={back}>← All work</a>
 <h2 class="ktl">Takeaways</h2>
 <div class="in">
 <div class="half"><div class="g">my failures</div><p class="wall">
-<span class="s" tabindex="0">01 i didn't use separate UTMs, so i couldn't tell which post worked. i counted conversions by hand after people upgraded.</span>
-<span class="s" tabindex="0">02 i leaned on picture-only posts, and the first one failed badly. a story lands better when a human tells it.</span>
+{fail.map((x, i) => <span class="s" tabindex="0">{n2(i)} {x}</span>)}
 </p></div>
 <div class="half"><div class="g">what i learnt</div><p class="wall">
-<span class="s" tabindex="0">03 understanding the intent behind each click matters when you are aiming for conversion.</span>
-<span class="s" tabindex="0">04 talk to users before you plan your content. it shapes how you say it.</span>
-<span class="s" tabindex="0">05 when you're unsure, plan and improvise. don't plan to fail.</span>
+{learnt.map((x, i) => <span class="s" tabindex="0">{n2(fail.length + i)} {x}</span>)}
 </p></div>
 </div>
-<button type="button" class="hint" id="top" style="--hc:#7E6773">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
+<button type="button" class="hint li" id="top">Read again from top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/></svg></button>
 <div id="hv" aria-hidden="true">Hover</div>
 </section>
 <div class="dwell" id="d3" aria-hidden="true"></div>
@@ -290,18 +343,25 @@ var lit=lines.concat([splitHead($('.ktl',take),true)],$$('.half .g',take).map(fu
 
 /* 5. Takeaways hover: a line lights up once when the pointer enters it and stays lit until the pointer is really outside.
    (Plain :hover flickered: the rolling letters slide in and out under a pointer resting on a line's edge.) */
-function inside(el,x,y){
+function inside(el,x,y,pad){pad=pad||2;
   var rects=el.classList.contains('rl')?$$('.c',el).map(function(c){return c.getBoundingClientRect();}):[].slice.call(el.getClientRects());
-  return rects.some(function(r){return x>=r.left-2&&x<=r.right+2&&y>=r.top-2&&y<=r.bottom+2;});
+  return rects.some(function(r){return x>=r.left-pad&&x<=r.right+pad&&y>=r.top-pad&&y<=r.bottom+pad;});
 }
-lit.forEach(function(el){el.addEventListener('mouseenter',function(){el.classList.add('on');});});
-take.addEventListener('mousemove',function(e){lit.forEach(function(el){if(el.classList.contains('on')&&!inside(el,e.clientX,e.clientY))el.classList.remove('on');});});
+var heads=lit.filter(function(el){return lines.indexOf(el)<0;});
+heads.forEach(function(el){el.addEventListener('mouseenter',function(){el.classList.add('on');});});
+take.addEventListener('mousemove',function(e){
+  var x=e.clientX,y=e.clientY,hit=null;
+  // the lines: whichever line's area holds the pointer (padded so the gaps between its rows count) is lit, only that one
+  lines.forEach(function(el){if(!hit&&inside(el,x,y,8))hit=el;});
+  lines.forEach(function(el){el.classList.toggle('on',el===hit);});
+  heads.forEach(function(el){if(el.classList.contains('on')&&!inside(el,x,y))el.classList.remove('on');});
+});
 take.addEventListener('mouseleave',function(){lit.forEach(function(el){el.classList.remove('on');});});
 // the small "Hover" label follows the mouse in Takeaways, and hides over the lines, buttons and headings
 var hv=$('#hv');
 take.addEventListener('mousemove',function(e){
   var z=+take.dataset.z||1;hv.style.transform='translate('+(e.clientX+16)/z+'px,'+(e.clientY+18)/z+'px)';
-  hv.classList.toggle('show',!(e.target.closest&&e.target.closest('.s,button,.ktl,.g')));
+  hv.classList.toggle('show',!(lines.some(function(l){return l.classList.contains('on');})||(e.target.closest&&e.target.closest('.s,button,.ktl,.g'))));
 });
 take.addEventListener('mouseleave',function(){hv.classList.remove('show');});
 $('#top').addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
@@ -338,14 +398,9 @@ function setCard(m){
 // the three cards: how to show item i (i = n means "all done"), and how to clear
 var G=[
   {el:story,next:proof,n:tiles.length,
-   show:function(i){sg.classList.toggle('spotting',i<tiles.length);tiles.forEach(function(t,k){t.classList.toggle('spot',k===i);});},
-   reset:function(){sg.classList.remove('spotting');tiles.forEach(function(t){t.classList.remove('spot');});}},
-  {el:proof,next:take,n:proofCards.length,
-   show:function(i){setCard(proofCards[Math.min(i,proofCards.length-1)]);},
-   reset:function(){setCard(null);slide(0,true);}},
-  {el:take,next:null,n:takeLines.length,
-   show:function(i){takeLines.forEach(function(l,k){l.classList.toggle('auto',k===i);});},
-   reset:function(){takeLines.forEach(function(l){l.classList.remove('auto');});}}
+   show:function(i){story.classList.toggle('started',i>=0);tiles.forEach(function(t,k){t.classList.toggle('shown',k<=i);});},
+   reset:function(){story.classList.remove('started');tiles.forEach(function(t){t.classList.remove('shown');});}}
+  // Takeaways are not in the walkthrough: a line lights only while the pointer is on it
 ];
 // state per card: idle, wait (settling), active, done, released (scrolled up out of it)
 G.forEach(function(g){g.state='idle';g.i=-1;g.t=0;g.fwd=true;});
@@ -369,23 +424,27 @@ function tick(){
     if(p.on&&!locked){
       if(g.state==='idle'){
         g.state='wait';g.fwd=dir>0;lock(g);
-        g.t=setTimeout(function(){g.state='active';g.i=g.fwd?0:g.n-1;g.show(g.i);hold(g);},g.fwd?1200:400);
-      }else if(g.state==='done'&&dir<0){
+        if(g.el===take&&!g.fwd){g.state='done';unlock();return;}   // arriving at Takeaways from below: no walkthrough
+        if(g.el===story&&!g.fwd){finish(g);return;}                 // arriving at Story from below: all cards are already in
+        g.t=setTimeout(function(){g.state='active';g.i=g.fwd?(g.el===story?-1:0):g.n-1;if(g.i>=0)g.show(g.i);hold(g);},g.el===story?300:g.fwd?1200:400);
+      }else if(g.state==='done'&&dir<0&&g.el!==take&&g.el!==story){
         g.state='active';g.fwd=false;g.i=g.n-1;g.show(g.i);lock(g);
       }
-    }else if(g.state!=='idle'&&p.off){
+    }else if(g.state!=='idle'&&p.off&&!(g.el===story&&g.state==='done')){   // a finished Story keeps its cards
       clearTimeout(g.t);g.state='idle';g.i=-1;g.reset();if(locked===g)unlock();
     }
   });
 }
-// going forward, at the last item: hold 0.8s, then free the page
+// going forward, at the last item: let it settle, hold, then free the page
 function hold(g){
   clearTimeout(g.t);
-  if(g.fwd&&g.i===g.n-1&&g.state==='active')g.t=setTimeout(function(){if(g.state==='active')finish(g);},800);
+  // 0.7s for the last item to settle, then a 0.8s gap before the next page can come up
+  if(g.fwd&&g.i===g.n-1&&g.state==='active')g.t=setTimeout(function(){if(g.state==='active')finish(g);},1500);
 }
 // one scroll step while a card holds the page. Returns true when the step was used up (the page must not scroll).
 function step(d){
   var g=locked;if(!g)return false;
+  if(!g.show)return true;          // the Proof pass is running: swallow the step
   if(g.state==='wait')return true;
   var now=Date.now();if(now-lastStep<800)return true;
   if(d>0){
@@ -393,6 +452,8 @@ function step(d){
     if(g.fwd)return true;          // forward: the 0.8s hold is running
     finish(g);return false;        // walking back, then scrolling down from the last item: let the page go
   }
+  if(g.el===take){release(g);return false;}   // Takeaways: scrolling up just scrolls up
+  if(g.el===story){finish(g);return false;}   // Story: scrolling up just scrolls up, the cards stay
   if(g.i>0){clearTimeout(g.t);g.fwd=false;g.i--;g.show(g.i);lastStep=now;return true;}
   release(g);return false;         // above the first item: the page goes back up
 }
@@ -409,6 +470,31 @@ addEventListener('keydown',function(e){
   var d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];
   if(d&&step(d))e.preventDefault();
 });
+/* Proof: no walkthrough. The reader scrolls the row sideways themselves. If they scroll down without having done
+   that, the first scroll down runs the row quickly to its end, once; the next scroll down carries on to Takeaways.
+   If they already scrolled the row sideways, scrolling down just scrolls down. */
+var userX=false,autoX=false,proofSlid=false,auto=false;
+ev.addEventListener('scroll',function(){if(!auto)userX=true;},{passive:true});
+function proofOn(){var p=position({el:proof,next:take},innerHeight);return p.on;}
+// it only reacts once Proof has sat fully in place for 0.6s, and only to a new scroll the reader starts
+// (a trackpad keeps sending scroll after the fingers lift; that leftover must not trigger it)
+var settledAt=0,lastWheel=0;
+function proofPass(e){
+  var now=Date.now(),fresh=now-lastWheel>300;lastWheel=now;
+  if(!proofOn()){settledAt=0;return false;}
+  if(!settledAt)settledAt=now;
+  if(locked||userX||proofSlid||!fresh||now-settledAt<600)return false;
+  proofSlid=true;auto=true;lock({el:proof});e.preventDefault();e.stopPropagation();
+  var from=ev.scrollLeft,to=ev.scrollWidth-ev.clientWidth,t0=performance.now();
+  (function f(now){var k=Math.min(1,(now-t0)/900),q=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;ev.scrollLeft=from+(to-from)*q;
+    if(k<1)requestAnimationFrame(f);else setTimeout(function(){auto=false;unlock();},150);})(t0);
+  return true;
+}
+addEventListener('wheel',function(e){if(e.deltaY>2&&Math.abs(e.deltaY)>Math.abs(e.deltaX))proofPass(e);},{passive:false,capture:true});
+addEventListener('keydown',function(e){if({ArrowDown:1,PageDown:1,' ':!e.shiftKey}[e.key])proofPass(e);},true);
+// back above Proof: the row and the one-time pass start fresh
+addEventListener('scroll',function(){if(proofOn()){if(!settledAt)settledAt=Date.now();}else settledAt=0;
+  if(proof.getBoundingClientRect().top>innerHeight*0.5){proofSlid=false;userX=false;if(ev.scrollLeft){auto=true;ev.scrollLeft=0;setTimeout(function(){auto=false;},150);}}},{passive:true});
 var raf=0;
 function req(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});}
 addEventListener('scroll',function(){if(scrollY!==prevY){dir=scrollY>prevY?1:-1;prevY=scrollY;}req();},{passive:true});
