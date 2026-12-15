@@ -8,6 +8,7 @@ const { intro = true } = Astro.props;
 import Analytics from '../components/Analytics.astro';
 import Envelope from '../components/Envelope.astro';
 const PROJECTS = '/work'; // the new work page
+const ABOUT = '/about';
 const JOURNEY = '/roadmap', COFFEE = '/recommendations', COVER = '/substack', PLAYGROUND = '/playground', LETSTALK = '/contact';
 const LINKEDIN = 'https://www.linkedin.com/in/kritika-upadhyay-2001/';
 const SUBSTACK = 'https://substack.com/@verykritikal/posts';
@@ -458,6 +459,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
 #th .th-c.near{margin:0 .42em 0 .06em}
 #th .th-c.mid{margin:0 .56em 0 .04em}
+#th .th-c.girl{height:.96em;margin:0 .3em 0 .12em;vertical-align:-.1em}
 #th .th-c img{display:block;height:100%;width:auto;transition:opacity .3s ease}
 #th .th-c:hover img,#th .th-c:focus-visible img{opacity:.28}
 #th .th-c:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:6px}
@@ -591,12 +593,12 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <div id="th" class="th">
 <div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
 <h1 class="th-h" aria-label="I turn stories into concepts people remember.">
-<span class="ln" aria-hidden="true">I turn<a class="th-c near" href={PLAYGROUND} aria-label="Playground"><img src="/desk/traffic-pole.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>4</b><span class="t">Playground</span></span></span></a>stories<a class="th-c near" href={COVER} aria-label="Substack"><img src="/desk/typewriter.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>2</b><span class="t">Substack</span></span></span></a>into</span>
-<span class="ln" aria-hidden="true">concepts<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>1</b><span class="t">Work</span></span></span></a>people<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>3</b><span class="t">Contact</span></span></span></a></span>
-<span class="ln" aria-hidden="true">remember.<a class="th-c near" href={COFFEE} aria-label="Recommendations"><img src="/desk/fries.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>5</b><span class="t">Recommendations</span></span></span></a></span>
+<span class="ln" aria-hidden="true">I<a class="th-c girl" href={ABOUT} aria-label="About"><img src="/desk/mirror-girl.png" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>1</b><span class="t">About</span></span></span></a>turn stories into</span>
+<span class="ln" aria-hidden="true">concepts<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>2</b><span class="t">Work</span></span></span></a>people</span>
+<span class="ln" aria-hidden="true">remember.<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>3</b><span class="t">Contact</span></span></span></a></span>
 </h1>
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
-<nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a><a class="li" href={COVER}>Substack</a><a class="li ph-only" href={PLAYGROUND}>Playground</a><a class="li ph-only" href={COFFEE}>Recommendations</a></nav>
+<nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
 <button class="th-letter" id="th-letter" type="button" aria-label="Replay the welcome letter"><span class="lab" aria-hidden="true">Read my letter again?</span><svg viewBox="-6 -6 572 358" aria-hidden="true"><defs><linearGradient id="thf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76263b"/><stop offset="1" stop-color="#5f1a2d"/></linearGradient></defs>
 <path d="M6 0H554Q560 0 560 6V334Q560 340 554 340H6Q0 340 0 334V6Q0 0 6 0Z" fill="#5a1626"/>
 <path d="M0 340L262 186M560 340L298 186" stroke="#f3e8ee" stroke-opacity=".2" stroke-width="2" fill="none"/>
