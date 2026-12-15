@@ -1,45 +1,21 @@
 ---
-// /work, "the river". Replaced the word-web page on 8 Dec 2026 (archived in src/archive/work-web.astro;
-// the folder page before it is in src/archive/work-folders.astro).
-//
-// One fold on a laptop. Left column: Home link, heading, description, a looping line animation with its caption,
-// then Read my resume (primary) and Find me on LinkedIn (link) under it.
-// Right: a thick burgundy river comes in from above the page and leaves off the left edge; the tabs sit in the bottom-right corner.
-// The river never changes shape. It has 4 stops, filled from the top in the order of the tab's list; unused stops stay plain river.
-// Each stop: a doodle on one bank, the skill's name (Marcellus sub heading, slate) and its line (Figtree) on the other bank.
-// Colours, fonts, buttons and tabs come from the design system in src/design-system (moved over on 12 Dec 2026).
-// On a phone the page scrolls: text, animation, tabs, the river, then the buttons.
-//
-// The doodles live in /public/work-river/ (the artists gave permission). Each is turned into a sticker in the browser:
-// burgundy lines on a cream fill cut to the drawing's own outline, so it sits on top of the river and stays whole.
-// The looping animation is /work-river/idea-loop.mp4: trimmed to end before the clip's closing "FIN." card, so it loops
-// on its own; no sound track, 720px, about 2 MB.
-
-const RESUME = { label: 'Read my resume', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
-const LINKEDIN = { label: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
-const VIDEO = '/work-river/idea-loop.mp4';
-
-// the skills: label, line, destination, doodle
-const SKILLS = {
-  campaigns:    { label: 'Campaigns',    line: "Make it specific, make it alive. See how.", href: '/work/plane-one-campaign', img: '/work-river/campaigns.jpg', alt: 'Two hands meeting in a high-five' },
-  copywriting:  { label: 'Copywriting',  line: "See what a few well-placed words did for adoption.", href: '/work/feature-adoption-through-copy', img: '/work-river/copywriting.jpg', alt: 'A man in headphones, typing' },
-  storytelling: { label: 'Storytelling', line: "Storytelling isn't the point, it's how I get to the point.", href: '/work/plane-one-storytelling', img: '/work-river/storytelling.jpg', alt: 'Three people in conversation' },
-  creatives:    { label: 'Creatives',    line: 'As a Visual thinker, most of my ideas are just dreams.', href: '/playground', img: '/work-river/creatives.jpg', alt: 'A pair of hand-drawn eyes' },
-  growingx:     { label: 'Growing X',    line: 'See me building a distribution channel.', href: '/work/grow-planes-twitter', img: '/work-river/growing-x.jpg', alt: 'A sprout growing from a spiral, with roots' },
-  ai:           { label: 'Hands-on AI',  line: "You're standing in it. Read how I built this portfolio.", href: '/playground', img: '/work-river/hands-on-ai.png', alt: 'A hand reaching up out of a pile of papers' }
-};
-// each tab's stops, from the top of the river
-const TABS = {
-  product:   ['ai'],
-  marketing: ['campaigns', 'copywriting', 'growingx'],
-  content:   ['copywriting', 'storytelling', 'creatives'],
-  all:       ['campaigns', 'copywriting', 'storytelling', 'ai']
-};
-const TAB_NAMES = [['all', 'ALL'], ['marketing', 'Marketing'], ['content', 'Content'], ['product', 'Product']];
-import Analytics from '../components/Analytics.astro';
-// the design system (src/design-system) is the base for this page: tokens, buttons, tabs
+// /work: the "wheel of prints" from Nov 2026, on the design system. Replaced the river page on 15 Dec 2026 (archived in src/archive/work-river.astro).
+// Scroll, swipe or use the arrow keys and the wheel turns; the card in the middle is the one you're on and its title sits above it.
+// Cards are the live case studies (src/data/cases), each with its river doodle. A new one is one line in ITEMS below.
 import '../design-system/tokens.css';
 import '../design-system/components.css';
+import { bySlug } from '../data/cases';
+import Analytics from '../components/Analytics.astro';
+const RESUME = { label: 'Read my resume', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
+const LINKEDIN = { label: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
+const ORDER = [
+  // [slug, doodle, alt, description]. Descriptions are drafts from each case's own TL;DR, for Kritika to edit.
+  ['plane-one-campaign', '/work-river/campaigns.jpg', 'Two hands meeting in a high-five', 'Plane asked free Community users to pay once for Plane One. I ran the launch solo, on Twitter.', 'Case study'],
+  ['plane-one-storytelling', '/work-river/storytelling.jpg', 'Three people in conversation', 'Interest in Plane One was slow because a one-time fee felt too good to trust. Here is how stories tried to fix that.', 'Case study'],
+  ['feature-adoption-through-copy', '/work-river/copywriting.jpg', 'A man in headphones, typing', 'The Daily Round-up was 20 cards long and owners have two minutes. My pitch: a 60-second read.', 'Project'],
+  ['grow-planes-twitter', '/work-river/growing-x.jpg', 'A sprout growing from a spiral, with roots', 'Building Plane’s Twitter from zero: product updates, release notes and talking back to the community.', 'Case study']
+];
+const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug].title, desc, kind, href: '/work/' + slug, img, alt }));
 ---
 <!doctype html>
 <html lang="en">
@@ -47,384 +23,255 @@ import '../design-system/components.css';
 <script is:inline src="/kritikal-shutter.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kritika · work</title>
-<meta name="description" content="Kritika's work: campaigns, copywriting, storytelling and hands-on AI. Pick a skill to see the work behind it.">
+<title>kritika · work and projects</title>
+<meta name="description" content="Kritika's case studies and projects: campaigns, storytelling, copywriting and building a Twitter from scratch.">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
-<link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/mark-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Figtree:wght@400;500&amp;display=swap" rel="stylesheet">
-<style is:inline>
-:root{--plum:var(--bordeaux);--text:var(--bordeaux);--bg-bottom:var(--mauve);--pad:clamp(30px,4.5vw,72px)}
-html,body{margin:0;height:100%;background:var(--mauve);color:var(--text);font-family:var(--body);overflow:hidden}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
-/* the background sits on .fold too: the ink blends with it (a fixed element blends only with what is inside it) */
-.fold{position:fixed;inset:0;overflow:hidden;background:var(--mauve)}
-.river{position:absolute;left:0;top:0;pointer-events:none}
-.river path{fill:none;stroke:var(--bordeaux);stroke-linecap:round;opacity:.92}
-
-a.back{position:absolute;left:30px;top:26px;z-index:7;font-size:19px}
-
-/* left column: heading, description, animation */
-.intro{position:absolute;left:var(--pad);top:clamp(84px,12vh,150px);width:min(38vw,520px);--gap:clamp(26px,calc((100vh - 600px) * .25),84px)}
-/* --gap: the same breathing space between the heading and the doodle, and between the doodle and the buttons. Short screens keep 26px; tall ones spread the column down into the empty space */
-.intro h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(52px,5.6vw,88px);line-height:1.02;color:var(--bordeaux)}
-.intro .desc{margin:16px 0 0;font-family:var(--body);font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--bordeaux);max-width:26em}
-/* laptops: the description sits top right of the heading, in the open space left of the river */
-@media (min-width:768px){.intro .desc{font-family:var(--hand);font-size:clamp(21px,1.9vw,28px);line-height:1.3;color:var(--ink);position:absolute;left:calc(45vw - var(--pad));top:calc(52px - clamp(84px,12vh,150px));margin:0;width:13em}}
-.intro .desc a{color:var(--plum);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-/* the animation sits centred under the heading */
-/* 26px between the description and the caption, and the same between the doodle and the buttons */
-.vid{margin:var(--gap) 0 0 calc((var(--hw,100%) - min(420px,30vw,calc((100vh - 540px) * 1.5))) / 2);width:min(420px,30vw,calc((100vh - 540px) * 1.5))}
-/* the clip has a wide empty margin above and below the drawing: trim it so the caption sits right below the drawing */
-.vid .ink{margin:-18% 0;clip-path:inset(18% 4px);aspect-ratio:1/1}
-/* blank until the video has a picture: the ink box is solid burgundy on its own */
-.vid .ink:not(.ready){visibility:hidden}
-/* caption: handwriting in ink blue, just below the animation */
-/* a click on the animation pauses or plays it */
-.vid .ink{cursor:pointer}
-/* the animation plays once on every visit; when it ends, a replay button sits in its middle */
-.vbox{position:relative;display:block}
-.replay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:var(--radius);border:1px solid var(--slate);background:var(--slate);color:var(--cream);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:4px 0 0 var(--btn-shadow),0 4px 0 var(--btn-shadow),4px 4px 0 var(--btn-shadow);opacity:0;transition:opacity .4s ease,transform .12s ease-out,box-shadow .12s ease-out}
-.replay[hidden]{display:none}
-.replay.show{opacity:1}
-.replay:hover{transform:translate(calc(-50% - 2px),calc(-50% - 2px));box-shadow:6px 0 0 var(--btn-shadow),0 6px 0 var(--btn-shadow),6px 6px 0 var(--btn-shadow)}
-.replay:active{transform:translate(calc(-50% + 4px),calc(-50% + 4px));box-shadow:none}
-/* "Replay" label under the button on hover or keyboard focus */
-.replay::after{content:"Replay";position:absolute;left:50%;top:calc(100% + 12px);transform:translate(-50%,-4px);background:var(--bordeaux);color:var(--mauve);font-family:var(--head);font-size:15px;line-height:1.3;padding:6px 14px;border-radius:var(--radius);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease,transform .2s ease}
-.replay:hover::after,.replay:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-.vid .cap{margin:6px 0 0;font-family:var(--hand);font-size:16px;line-height:1.3;color:var(--ink);white-space:nowrap;width:max-content;margin-left:50%;transform:translateX(-50%)}
-
-/* ink: black-on-white art becomes burgundy on the page. The white disappears into the background. */
-.ink{display:block;background:var(--bordeaux);mix-blend-mode:multiply;overflow:hidden;clip-path:inset(4px)}
-.ink img,.ink video{display:block;width:100%;height:100%;object-fit:fill;mix-blend-mode:screen;filter:grayscale(1) contrast(1.35) brightness(1.08)}
-
-/* buttons: bottom left, the river runs into them */
-/* the buttons are centred under the heading too */
-/* the buttons sit right under the animation; the river ends behind them */
-.btns{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;gap:12px;margin-top:var(--gap)}
-/* on this page the secondary button has no fill, so the page colour shows through */
-.btns .kbtn{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
-.btns .ext{flex:none}
-
-/* tabs: top right */
-/* tabs: a short vertical list on the right, midway down the page */
-/* tabs: a short vertical list in the empty bottom-right corner */
-nav.tabs{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,64px);z-index:6;white-space:nowrap}
-nav.tabs button{font-size:18px}
-
-/* the stops */
-/* the stops layer spans the page, so it lets clicks through; only the stops themselves take them */
-.stops{position:absolute;left:0;top:0;width:100%;transition:opacity .25s ease;pointer-events:none}
-.stops>*{pointer-events:auto}
-.stops.swap{opacity:0}
-/* the doodle sits on top of the river, like a crossing: a sticker cut to the drawing's own outline */
-/* hovering a stop zooms its doodle, name and line together, around the stop */
-.dd,.tx{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.dd.hot,.tx.hot{transform:scale(1.08)}
-.dd{position:absolute;display:block}
-.dd .art{display:block}
-.tx{position:absolute;display:inline-grid}
-.tx.l{text-align:right}
-.tx .lbl{font-family:var(--head);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1;color:var(--slate);white-space:nowrap;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-color .3s ease}
-.tx.hot .lbl{text-decoration-color:var(--slate)}
-/* one hover area per stop: the doodle, the gap and the text together */
-.hit{position:absolute;z-index:2;display:block}
-/* the line is never wider than the skill's name */
-/* the line wraps to about two lines: at least as wide as the name, and never narrower than 290px */
-.tx .line{width:0;min-width:max(100%,var(--lw,290px));margin-top:8px;font-family:var(--body);font-size:14px;line-height:1.45;color:var(--bordeaux)}
-/* with a mouse, a stop shows its line only when you hover it (or tab to it); the space stays reserved so nothing moves. Touch screens always show it */
-@media (hover:hover) and (min-width:768px){.tx .line{opacity:0;transition:opacity .3s ease}.tx.hot .line,.tx:hover .line,.tx:focus-visible .line{opacity:1}}
-.missing{border:1px dashed rgba(90,22,38,.4);display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--plum);padding:8px;box-sizing:border-box}
-
-/* phone: the page scrolls. Text, animation, tabs, river, buttons. */
-@media (max-width:767px){
-  /* past the end of the page the background is the page's bottom colour (the gradient used to restart there, a pale band) */
-  html,body{overflow:auto;height:auto;background:var(--bg-bottom)}
-  .fold{position:relative;inset:auto;min-height:100vh;overflow:visible;padding:58px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column}
-  .back{left:16px;top:14px}
-  /* phone: the video and its caption move to the very end of the page, after the river */
-  .intro{position:static;width:auto;display:contents}
-  .intro .vid{order:5;margin-top:28px;margin-bottom:12px}
-  .intro h1{font-size:48px}
-  .intro .desc{font-size:17px}
-  .vid{width:min(280px,76vw);margin-left:auto;margin-right:auto}
-  /* more room after the buttons; the tabs and the whole river then fill exactly one screen */
-  nav.tabs{position:relative;right:auto;bottom:auto;flex-direction:row;align-self:center;margin-top:72px;gap:6px}
-  nav.tabs button{font-size:16px}
-  .riverbox{height:calc(100vh - 54px);height:calc(100svh - 54px);min-height:520px}
-  .btns{margin:22px auto 0;gap:10px}
-  .tx .lbl{font-size:14px}
-  .tx .line{font-size:12px;min-width:max(100%,130px)}
-}
-@media (prefers-reduced-motion:reduce){.stops,.dd,.tx{transition:none}}
-</style>
 <Analytics />
 </head>
 <body>
-<main class="fold" aria-label="Work">
-  <svg class="river" aria-hidden="true"><path></path></svg>
-  <a class="back li li-sm" href="/home">&larr; Home</a>
+<div class="ww" id="ww">
+<header class="ww-top">
+<a class="ww-back" id="ww-back" href="/home">← Back</a>
+<div class="ww-headrow">
+<h1 id="ww-h1">Work and Projects</h1>
+<div class="ww-btns">
+<a class="li li-sm" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
+<a class="kbtn kbtn-sm" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
+</div>
+</div>
+</header>
+<div class="ww-rows" id="ww-rows"></div>
+<div class="ww-wheel" id="ww-wheel"></div>
+<p class="ww-sr" aria-live="polite" id="ww-live"></p>
+</div>
+<script type="application/json" id="ww-data" set:html={JSON.stringify(ITEMS)}></script>
 
-  <section class="intro">
-    <h1>See what all<br>I did</h1>
-    <p class="desc">Pick a skill to see the work behind it.</p>
-    <div class="vid"><span class="vbox"><span class="ink" role="button" tabindex="0" aria-label="Pause the animation"><video src={VIDEO} width="720" height="720" autoplay muted playsinline preload="auto" aria-hidden="true"></video></span><button class="replay" type="button" aria-label="Play the animation again" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></span><p class="cap">One idea and zero chills about it!</p></div>
-    <div class="btns">
-      <a class="kbtn" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
-      <a class="li li-sm" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
-    </div>
-  </section>
+<style is:global>
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bordeaux); }
+  body { touch-action: none; }
+  .ww {
+    --ww-pad: clamp(30px, 4.5vw, 72px);
+    --ww-print: min(clamp(280px, 29vw, 475px), 54vh);
+    position: fixed; inset: 0; overflow: hidden;
+    background: var(--bordeaux); color: var(--mauve); font-family: var(--body);
+  }
+  /* the embossed damask from the home page spread, pressed into the bordeaux */
+  .ww::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url(/desk/damask.jpg) 0 0 / 360px auto repeat; mix-blend-mode: multiply; opacity: .5; }
+  .ww a { color: inherit; text-decoration: none; }
+  .ww-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 28px var(--ww-pad) 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .ww-back { display: inline-block; font-family: var(--head); font-size: 19px; letter-spacing: .03em; padding: 4px 0; border-bottom: 1px solid currentColor; }
+  .ww-back:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
+  .ww-top h1 { margin: 18px 0 0; font-family: var(--head); font-weight: 400; font-size: clamp(52px, 5.6vw, 88px); line-height: 1.02; -webkit-text-stroke: .028em var(--mauve); /* same weight as the home page heading */ }
+  .ww .kbtn { --btn: var(--btn-on-bordeaux); }
+  .ww-headrow { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  /* the heading's box includes room for the descender of the j, so its letters sit above the box centre: nudge the buttons down to the letters' centre */
+  .ww-btns { transform: translateY(calc(clamp(52px, 5.6vw, 88px) * .095)); display: flex; flex-direction: row; align-items: center; gap: clamp(16px, 2vw, 32px); }
+  .ww-btns .kbtn, .ww-btns .li { flex: none; white-space: nowrap; }
+  .ww-btns .kbtn { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+  .ww-btns .ext { flex: none; }
+  .ww .li { color: var(--mauve); }
+  .ww-bottom { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; padding: 20px var(--ww-pad); pointer-events: none; }
+  .ww-cap { font-family: var(--hand); font-size: var(--size-hand-m); color: var(--ink-light); }
 
-  <nav class="tabs" aria-label="Filter skills">
-    <span class="ind" aria-hidden="true"></span>
-    {TAB_NAMES.map(([id, name]) => <button type="button" data-tab={id} class={id === 'all' ? 'on' : undefined} aria-pressed={id === 'all' ? 'true' : 'false'}>{name}</button>)}
-  </nav>
+  .ww-rows { position: absolute; inset: 0; z-index: 1; }
+  .ww-row { position: absolute; left: 0; right: 0; top: 0; padding: 0 var(--ww-pad); will-change: transform, opacity; }
+  .ww-text { width: min(46vw, 700px); margin-top: calc(var(--size-section) * -0.14); }
+  .ww-row .ww-title { margin: 0; font-family: var(--head); font-weight: 400; font-size: var(--size-section); line-height: 1.08; text-wrap: balance; }
+  .ww-row .ww-desc { margin: 22px 0 48px; font-family: var(--body); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5; max-width: 34em; color: rgba(243, 232, 238, .72); }
 
-  <div class="riverbox" aria-hidden="true"></div>
-  <div class="stops" role="list"></div>
-</main>
+  .ww-wheel { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .ww-print {
+    position: absolute; left: 0; top: 0; width: var(--ww-print); margin: 0 0 0 calc(var(--ww-print) / -2);
+    box-sizing: border-box; padding: 14px; background: var(--mauve); color: var(--bordeaux);
+    border-radius: var(--radius); box-shadow: 0 16px 36px rgba(0,0,0,.35);
+    cursor: pointer; pointer-events: auto; will-change: transform; transform-origin: 50% 50%;
+    display: block; border: 0; font: inherit; text-align: left;
+  }
+  .ww-pill { position: absolute; left: 14px; top: 14px; z-index: 1; }
+  .ww-pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; }
+  .ww-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; -webkit-user-drag: none; }
+    .ww-print:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
+  .ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+</style>
 
-<script is:inline define:vars={{ SKILLS, TABS }}>
-(function(){
-  var fold=document.querySelector('.fold'), svg=document.querySelector('.river'), path=svg.querySelector('path');
-  var nav=document.querySelector('.tabs'), btns=document.querySelector('.btns'), stops=document.querySelector('.stops');
-  var riverbox=document.querySelector('.riverbox'), vidBox=document.querySelector('.vid .ink'), video=vidBox.querySelector('video');
-  var tabBtns=[].slice.call(nav.querySelectorAll('button'));
-  var cur='all', N=4;
+<script>
+  type Item = { title: string; desc: string; kind: string; href: string | null; img: string; alt: string };
+  const ITEMS: Item[] = JSON.parse(document.getElementById('ww-data')!.textContent || '[]');
+  const COVERS = { doodle: (it: Item) => `<span class="pill ww-pill">${it.kind}</span><span class="ww-pic"><img src="${it.img}" alt="${it.alt}" draggable="false"></span>` };
+  // Some doodles come with their own paper colour (the beige behind the conversation). Cut that colour out so the lines sit straight on the card.
+  function cleanImg(img: HTMLImageElement) {
+    const go = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext('2d')!; x.drawImage(img, 0, 0);
+        const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+        const bg = [p[0], p[1], p[2]];
+        for (let i = 0; i < p.length; i += 4) {
+          const dist = Math.max(Math.abs(p[i] - bg[0]), Math.abs(p[i + 1] - bg[1]), Math.abs(p[i + 2] - bg[2]));
+          const a = Math.max(0, Math.min(1, (dist - 10) / 70));
+          if (a < 1) for (let k = 0; k < 3; k++) p[i + k] = a > 0 ? Math.max(0, Math.min(255, (p[i + k] - bg[k] * (1 - a)) / a)) : 0;
+          p[i + 3] = Math.round(a * 255);
+        }
+        x.putImageData(d, 0, 0);
+        img.src = c.toDataURL('image/png');
+      } catch {}
+    };
+    if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, { once: true });
+  }
+  const N = ITEMS.length;
+  const STEP = 22.5;            // degrees between prints
+  const SLOTS = N;              // one print per case study; the wheel stops at the first and the last, no loop
+  const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const rowsEl = $('ww-rows'), wheelEl = $('ww-wheel'), live = $('ww-live'), h1 = $('ww-h1');
 
-  // fit art inside a w x h box, keeping its shape; the ink box takes the art's exact size so no colour shows around it
-  function fit(box,nw,nh,w,h){var k=Math.min(w/nw,h/nh);box.style.width=Math.round(nw*k)+'px';box.style.height=Math.round(nh*k)+'px';}
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const clamp = (v: number) => Math.max(0, Math.min(N - 1, v));
 
-  // sticker: read the drawing's pixels, keep the lines (burgundy) and everything they enclose plus a thin margin (cream),
-  // and make the rest transparent. Made once per drawing.
-  var cache={};
-  function sticker(img){
-    var M=420, k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));
-    var w=Math.round(img.naturalWidth*k), h=Math.round(img.naturalHeight*k);
-    var c=document.createElement('canvas');c.width=w;c.height=h;
-    var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);
-    var px=g.getImageData(0,0,w,h).data, n=w*h, lum=new Uint8Array(n), ink=new Uint8Array(n), i;
-    for(i=0;i<n;i++){lum[i]=(px[i*4]*0.3+px[i*4+1]*0.59+px[i*4+2]*0.11)|0;ink[i]=lum[i]<150?1:0;}
-    // thicken the lines by R pixels: closes small gaps and gives the cream margin
-    var R=Math.max(3,Math.round(Math.max(w,h)/70)), tmp=new Uint8Array(n), dil=new Uint8Array(n), x, y2, j;
-    for(y2=0;y2<h;y2++){var run=-1e9;for(x=0;x<w;x++){if(ink[y2*w+x])run=x;tmp[y2*w+x]=x-run<=R?1:0;}run=1e9;for(x=w-1;x>=0;x--){if(ink[y2*w+x])run=x;if(run-x<=R)tmp[y2*w+x]=1;}}
-    for(x=0;x<w;x++){var r2=-1e9;for(y2=0;y2<h;y2++){if(tmp[y2*w+x])r2=y2;dil[y2*w+x]=y2-r2<=R?1:0;}r2=1e9;for(y2=h-1;y2>=0;y2--){if(tmp[y2*w+x])r2=y2;if(r2-y2<=R)dil[y2*w+x]=1;}}
-    // everything the outside can reach without crossing the thickened lines is outside
-    var out=new Uint8Array(n), st=[];
-    for(x=0;x<w;x++){st.push(x,(h-1)*w+x);}for(y2=0;y2<h;y2++){st.push(y2*w,y2*w+w-1);}
-    while(st.length){j=st.pop();if(out[j]||dil[j])continue;out[j]=1;x=j%w;if(x>0)st.push(j-1);if(x<w-1)st.push(j+1);if(j>=w)st.push(j-w);if(j<n-w)st.push(j+w);}
-    // trim to the drawing
-    var x0=w,y0=h,x1=0,y1=0;
-    for(i=0;i<n;i++)if(!out[i]){x=i%w;y2=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y2<y0)y0=y2;if(y2>y1)y1=y2;}
-    if(x1<x0){x0=0;y0=0;x1=w-1;y1=h-1;}
-    var cw=x1-x0+1, ch=y1-y0+1, oc=document.createElement('canvas');oc.width=cw;oc.height=ch;
-    var og=oc.getContext('2d'), od=og.createImageData(cw,ch), cr=[246,241,232], br=[90,22,38];
-    for(y2=0;y2<ch;y2++)for(x=0;x<cw;x++){
-      i=(y2+y0)*w+(x+x0);var o=(y2*cw+x)*4;if(out[i]){od.data[o+3]=0;continue;}
-      var t=Math.max(0,Math.min(1,(225-lum[i])/170));
-      od.data[o]=cr[0]+(br[0]-cr[0])*t;od.data[o+1]=cr[1]+(br[1]-cr[1])*t;od.data[o+2]=cr[2]+(br[2]-cr[2])*t;od.data[o+3]=255;
+  let pos = 0, target = 0, active = -1, idle = 0;
+  // Coming back from a case study (the Back link, or the browser's back button) reopens the wheel on the card you came from.
+  try {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    let fromCase = false;
+    try { fromCase = /^\/work\//.test(new URL(document.referrer).pathname); } catch {}
+    const saved = parseInt(sessionStorage.getItem('ww-card') || '', 10);
+    if ((fromCase || nav?.type === 'back_forward') && saved >= 0) pos = target = clamp(saved);
+  } catch {}
+
+  // One title per case study; the next one peeks out behind the card.
+  const rows = ITEMS.map((it, i) => {
+    const el = document.createElement('div');
+    el.className = 'ww-row';
+    el.innerHTML = `<div class="ww-text"><h2 class="ww-title">${it.title}</h2><p class="ww-desc">${it.desc}</p><a class="kbtn kbtn-sm" href="${it.href}" tabindex="-1">Read the case study →</a></div>`;
+    rowsEl.appendChild(el);
+    return el;
+  });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canTilt = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const prints: HTMLElement[] = [];
+  const tilts: { x: number; y: number; tx: number; ty: number }[] = [];
+  for (let k = 0; k < SLOTS; k++) {
+    const it = ITEMS[k % N];
+    const el = document.createElement(it.href ? 'a' : 'button');
+    el.className = 'ww-print';
+    if (it.href) (el as HTMLAnchorElement).href = it.href;
+    else (el as HTMLButtonElement).type = 'button';
+    el.setAttribute('aria-label', `${pad2((k % N) + 1)}. ${it.title}${it.href ? '' : ' (being written)'}`);
+    el.innerHTML = COVERS.doodle(it);
+    cleanImg(el.querySelector('img') as HTMLImageElement);
+    const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+    tilts.push(tilt);
+    if (canTilt) {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        tilt.ty = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 9;
+        tilt.tx = -((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 9;
+      });
+      el.addEventListener('pointerleave', () => { tilt.tx = 0; tilt.ty = 0; });
     }
-    og.putImageData(od,0,0);
-    return oc.toDataURL('image/png');
-  }
-
-  // build the stops for the current tab (positions are set by layout)
-  function build(){
-    stops.innerHTML='';
-    TABS[cur].forEach(function(id,k){
-      var s=SKILLS[id], ext=/^https?:/.test(s.href);
-      var dd=document.createElement('a');dd.className='dd';dd.href=s.href;dd.tabIndex=-1;dd.setAttribute('aria-hidden','true');dd.dataset.k=k;
-      if(ext){dd.target='_blank';dd.rel='noopener';}
-      var art=new Image();art.alt='';art.className='art';
-      art.onload=function(){dd._nw=art.naturalWidth;dd._nh=art.naturalHeight;layout();};
-      dd.appendChild(art);
-      if(cache[s.img])art.src=cache[s.img];
-      else{
-        var src=new Image();
-        src.onload=function(){cache[s.img]=sticker(src);art.src=cache[s.img];};
-        src.onerror=function(){dd.innerHTML='';var m=document.createElement('span');m.className='missing';m.textContent='Doodle missing: save it as '+s.img;dd.appendChild(m);dd._missing=true;layout();};
-        src.src=s.img;
-      }
-      var tx=document.createElement('a');tx.className='tx';tx.href=s.href;tx.dataset.k=k;tx.setAttribute('role','listitem');
-      if(ext){tx.target='_blank';tx.rel='noopener';}
-      tx.innerHTML='<span class="lbl"></span><span class="line"></span>';
-      tx.querySelector('.lbl').textContent=s.label;tx.querySelector('.line').textContent=s.line;
-      var hit=document.createElement('a');hit.className='hit';hit.href=s.href;hit.tabIndex=-1;hit.setAttribute('aria-hidden','true');hit.dataset.k=k;
-      if(ext){hit.target='_blank';hit.rel='noopener';}
-      stops.appendChild(dd);stops.appendChild(tx);stops.appendChild(hit);
+    // A side print turns the wheel to itself first; only the centre one opens.
+    el.addEventListener('click', (e) => {
+      const off = k - pos;
+      if (Math.abs(off) > 0.3) { e.preventDefault(); target = Math.round(pos + off); }
+      else if (!it.href) e.preventDefault();
     });
+    wheelEl.appendChild(el);
+    prints.push(el);
   }
 
-  // a hidden copy of every tab's stop text: the river is placed to fit all of them, so it never moves between tabs
-  var meas=document.createElement('div');meas.setAttribute('aria-hidden','true');
-  meas.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none';
-  Object.keys(TABS).forEach(function(t){TABS[t].forEach(function(id,k){var m=document.createElement('span');m.className='tx';m.dataset.k=k;
-    m.innerHTML='<span class="lbl"></span><span class="line"></span>';m.firstChild.textContent=SKILLS[id].label;m.lastChild.textContent=SKILLS[id].line;meas.appendChild(m);});});
-  fold.appendChild(meas);
 
-  function layout(){
-    // the heading starts 10px under the Back link
-    var back=document.querySelector('.back'), intro=document.querySelector('.intro');
-    if(innerWidth>=768){var bk=back.getBoundingClientRect(), h1r=document.querySelector('.intro h1');
-      var lead=(parseFloat(getComputedStyle(h1r).lineHeight)-parseFloat(getComputedStyle(h1r).fontSize))/2;
-      intro.style.top=Math.round(bk.bottom-fold.getBoundingClientRect().top+10-Math.max(0,lead))+'px';}
-    else intro.style.top='';
-    var phone=innerWidth<768, fr=fold.getBoundingClientRect();
-    function rel(el){var r=el.getBoundingClientRect();return{l:r.left-fr.left,t:r.top-fr.top,r:r.right-fr.left,b:r.bottom-fr.top,w:r.width,h:r.height};}
-    var W=fold.clientWidth, H=phone?fold.scrollHeight:fold.clientHeight;
-    // centre the animation and the buttons on the heading's actual width (its longest line)
-    // (the buttons never come closer than 30px to the left edge, like the Back link)
-    if(!phone){
-      var h1=document.querySelector('.intro h1'), rg=document.createRange();rg.selectNodeContents(h1);
-      var hw=Math.round(rg.getBoundingClientRect().width);fold.style.setProperty('--hw',hw+'px');
-      var il=h1.getBoundingClientRect().left-fr.left, bwid=btns.offsetWidth;
-      btns.style.marginLeft=Math.max(30-il,(hw-bwid)/2)+'px';
-    }else{fold.style.removeProperty('--hw');btns.style.marginLeft='';}
-    var tb=rel(nav), bb=rel(btns);
-    // the river runs between the text column and the tabs
-    var padR=parseFloat(getComputedStyle(nav).right)||30;
-    var L=phone?0:Math.max(380,W*0.4), Rt=phone?W:W-padR, cx=phone?W/2:L+(Rt-L)*0.42;
-    var top,d,y=[];
-    if(phone){var rb=rel(riverbox);top=rb.t;d=rb.h/4.2;for(var i=0;i<N;i++)y.push(top+d*(0.65+i));}
-    else{top=24;d=(H-40-top)/4.25;for(var j=0;j<N;j++)y.push(top+d*(0.72+j)-5);}
-    var A=phone?W*0.07:Math.min(120,(W-L)*0.14), sz=phone?80:Math.min(130,d*0.72), pad=0, gap=phone?10:18, bw=phone?14:Math.max(14,Math.min(22,W/70));
-    // the river comes in from above the page and leaves off the left edge, below the buttons: neither end is seen
-    // keep the stop text clear of both sides: the left column (heading to buttons) and the page's right edge.
-    // On narrower screens the lines wrap tighter first, then the river finds the middle.
-    if(!phone){
-      // what each stop's text must clear, at its own height: the left column's pieces on the left, the tabs on the right
-      var leftObs=[document.querySelector('.intro h1'),document.querySelector('.vid .cap'),vidBox,btns.children[0],btns.children[1]].map(function(el){
-        if(el.tagName==='H1'||el.classList.contains('desc')){var rg2=document.createRange();rg2.selectNodeContents(el);var q2=rg2.getBoundingClientRect();return{t:q2.top-fr.top,b:q2.bottom-fr.top,r:q2.right-fr.left};}
-        return rel(el);});
-      var nb=rel(nav);
-      var lws=[290,250,215,185],lo,hi;
-      for(var q=0;q<lws.length;q++){
-        stops.style.setProperty('--lw',lws[q]+'px');meas.style.setProperty('--lw',lws[q]+'px');
-        lo=-1e9;hi=W-padR-gap-sz/2;
-        [].forEach.call(meas.querySelectorAll('.tx'),function(t){
-          var k2=+t.dataset.k, tt=y[k2]-16-12, tb2=y[k2]-16+t.offsetHeight+12, tw2=t.offsetWidth;
-          if(S(k2)>0){var edge=0;leftObs.forEach(function(o){if(o.b>tt&&o.t<tb2)edge=Math.max(edge,o.r);});lo=Math.max(lo,edge+28+tw2+gap+sz/2);}
-          else{var re=W-padR;if(nb.b>tt&&nb.t<tb2)re=Math.min(re,nb.l-28);hi=Math.min(hi,re-tw2-gap-sz/2);}
-        });
-        if(lo<=hi)break;
-      }
-      // the river section sits 55px further right, so the middle of the page stays open
-      cx=lo<=hi?Math.max(lo,Math.min(hi,cx+55)):(lo+hi)/2;
-    }else stops.style.removeProperty('--lw');
-    var T=phone?{x:W/2,y:tb.b+6}:{x:cx+A*1.9,y:-40};
-    var rbx=phone?rel(riverbox):null;
-    var E=phone?{x:W/2,y:rbx.b}:{x:-60,y:Math.min(H-28,Math.max(y[N-1]+d*0.62,bb.b+40))};
-    function S(k){return k%2===0?-1:1;}
-    function f(n){return n.toFixed(1);}
-    // the river: an S-curve through each stop, bending to alternate sides between stops
-    var p='M'+f(T.x)+' '+f(T.y)+' C'+f(T.x)+' '+f(T.y+d*0.35)+' '+f(cx+A*0.65)+' '+f(y[0]-d*0.125)+' '+f(cx)+' '+f(y[0]);
-    for(var k=0;k<N-1;k++){var s=S(k);p+=' C'+f(cx+s*A*1.3)+' '+f(y[k]+d*0.25)+' '+f(cx+s*A*1.3)+' '+f(y[k+1]-d*0.25)+' '+f(cx)+' '+f(y[k+1]);}
-    var sl=S(N-1);
-    p+=phone?(' C'+f(cx+sl*A*0.65)+' '+f(y[N-1]+d*0.125)+' '+f(E.x)+' '+f(E.y-d*0.45)+' '+f(E.x)+' '+f(E.y))
-            :(' C'+f(cx+sl*A*1.3)+' '+f(y[N-1]+d*0.35)+' '+f(cx+sl*A*0.6)+' '+f(E.y)+' '+f(cx-A*1.5)+' '+f(E.y)+' L'+f(E.x)+' '+f(E.y));
-    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    path.setAttribute('d',p);path.style.strokeWidth=bw;
-    stops.style.height=H+'px';
-    // each stop: the doodle sits on the river at the stop, like a crossing.
-    // Its name and line sit right beside it, on the bank the river is not bending towards.
-    var half=[];
-    [].forEach.call(stops.children,function(el){
-      var k=+el.dataset.k, s=S(k), yy=y[k];
-      if(el.classList.contains('hit'))return;
-      if(el.classList.contains('dd')){
-        var box=el._missing?el.firstChild:el.querySelector('.art');
-        if(el._missing){box.style.width=sz+'px';box.style.height=sz+'px';}
-        else if(el._nw)fit(box,el._nw,el._nh,sz,sz);
-        var w=box.offsetWidth||sz,h=box.offsetHeight||sz;
-        half[k]=w/2+pad;
-        el.style.left=f(cx-w/2-pad)+'px';
-        el.style.top=f(yy-h/2-pad)+'px';
-        el.style.transformOrigin='50% 50%';
-      }else{
-        var hw=(half[k]||sz/2+pad)+gap;
-        el.classList.toggle('l',s>0);
-        var lx=s>0?cx-hw-el.offsetWidth:cx+hw, ly=yy-16;
-        el.style.left=f(lx)+'px';el.style.top=f(ly)+'px';
-        el.style.transformOrigin=f(cx-lx)+'px '+f(yy-ly)+'px';
-      }
+  function render() {
+    const W = innerWidth, H = innerHeight;
+    const rowH = H * 0.5;
+    const R = Math.max(W * 0.95, 620);
+    const cx = W * 0.7;
+    const printH = prints[0].offsetHeight;
+    // the centre print fills the space between the title and the bottom bar
+    const rowTop = h1.getBoundingClientRect().bottom + Math.max(40, H * 0.09);
+    const titleH = Math.max(...rows.map((r) => r.offsetHeight));
+    const free0 = rowTop, free1 = H - 40;
+    // 0.86: the centre print sits a little smaller than the free space, with room around it
+    const sC = Math.max(0.7, Math.min(1.6, (free1 - free0) / printH) * 0.92);
+    const sSide = Math.min(sC, 1) * 0.96;
+    const cy = rowTop + printH * sC / 2 + R;
+
+    rows.forEach((el, i) => {
+      const d = i - pos;
+      const near = Math.min(1, Math.abs(d));
+      el.style.transform = `translate3d(0, ${rowTop + d * rowH}px, 0)`;
+      el.style.opacity = Math.max(0, d < 0 ? 1 + d * 5 : 1 - d * 1.7).toFixed(3);
+            el.setAttribute('aria-hidden', Math.abs(d) < 0.5 ? 'false' : 'true');
+      el.style.pointerEvents = Math.abs(d) < 0.5 ? 'auto' : 'none';
+      (el.querySelector('a') as HTMLAnchorElement).tabIndex = Math.abs(d) < 0.5 ? 0 : -1;
     });
-    // each hover area covers its doodle and text, with a little room around them
-    [].forEach.call(stops.querySelectorAll('.hit'),function(h){
-      var a=stops.querySelector('.dd[data-k="'+h.dataset.k+'"]'), b=stops.querySelector('.tx[data-k="'+h.dataset.k+'"]');
-      var l=Math.min(a.offsetLeft,b.offsetLeft)-10, t=Math.min(a.offsetTop,b.offsetTop)-10;
-      var r=Math.max(a.offsetLeft+a.offsetWidth,b.offsetLeft+b.offsetWidth)+10, bt=Math.max(a.offsetTop+a.offsetHeight,b.offsetTop+b.offsetHeight)+10;
-      h.style.left=l+'px';h.style.top=t+'px';h.style.width=(r-l)+'px';h.style.height=(bt-t)+'px';
+
+    prints.forEach((el, k) => {
+      const a = (k - pos) * STEP;
+      if (Math.abs(a) > 40) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible';
+      el.style.opacity = a < 0 ? Math.max(0, 1 + a / STEP * 1.3).toFixed(3) : '1';
+      el.style.pointerEvents = a < -STEP * 0.5 ? 'none' : 'auto';
+      const rad = a * Math.PI / 180;
+      const x = cx + R * Math.sin(rad);
+      const y = cy - R * Math.cos(rad) - printH / 2;
+      const near = Math.min(1, Math.abs(a) / STEP);
+      const s = sSide + (sC - sSide) * (1 - near);
+      const t = tilts[k];
+      t.x += (t.tx - t.x) * 0.14; t.y += (t.ty - t.y) * 0.14;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${a}deg) scale(${s}) perspective(900px) rotateX(${t.x.toFixed(2)}deg) rotateY(${t.y.toFixed(2)}deg)`;
+      el.style.zIndex = String(100 - Math.round(Math.abs(a)));
+      el.tabIndex = Math.abs(a) < STEP * 1.5 ? 0 : -1;
     });
-    // the animation box
-    if(video.videoWidth){var vw=vidBox.parentNode.clientWidth;fit(vidBox,video.videoWidth,video.videoHeight,vw,vw*1.2);}
-  }
 
-
-  // on a tab switch, each stop (doodle and text together) drops into place, top to bottom, landing with a small settle
-  function drop(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
-    [].forEach.call(stops.querySelectorAll('.dd,.tx'),function(el){
-      el.animate([{translate:'0 -90px',opacity:0},{translate:'0 6px',opacity:1,offset:.75},{translate:'0 0',opacity:1}],
-        {duration:520,delay:(+el.dataset.k)*120,easing:'cubic-bezier(.25,.6,.3,1)',fill:'backwards'});
-    });
-  }
-  function setTab(t,instant){
-    cur=t;
-    // which tab is chosen (and the grey block sliding to it) is handled by the design system script
-    if(instant){build();layout();return;}
-    stops.classList.add('swap');
-    setTimeout(function(){build();layout();stops.classList.remove('swap');drop();},250);
-  }
-  tabBtns.forEach(function(b){b.addEventListener('click',function(){if(b.dataset.tab!==cur)setTab(b.dataset.tab);});});
-
-  video.addEventListener('loadedmetadata',layout);
-  function ready(){vidBox.classList.add('ready');}
-  if(video.readyState>=2)ready();else video.addEventListener('loadeddata',ready);
-  // click (or Enter / Space) on the animation pauses it; again plays it
-  function toggle(){if(video.ended){again();return;}if(video.paused)video.play();else video.pause();}
-  function sync(){vidBox.setAttribute('aria-label',video.paused?'Play the animation':'Pause the animation');}
-  vidBox.addEventListener('click',toggle);
-  vidBox.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
-  video.addEventListener('play',sync);video.addEventListener('pause',sync);
-  // no loop: it plays once on every visit (also when the page comes back from the back button), then offers a replay
-  var replay=document.querySelector('.replay');
-  function again(){replay.classList.remove('show');replay.hidden=true;video.currentTime=0;var p=video.play();if(p&&p.catch)p.catch(function(){});}
-  video.addEventListener('ended',function(){replay.hidden=false;requestAnimationFrame(function(){replay.classList.add('show')});vidBox.setAttribute('aria-label','Play the animation again');});
-  replay.addEventListener('click',again);
-  addEventListener('pageshow',function(e){if(e.persisted)again();});
-
-  // hovering (or focusing) any part of a stop zooms the whole stop
-  function hot(k,on){[].forEach.call(stops.querySelectorAll('[data-k="'+k+'"]'),function(e){e.classList.toggle('hot',on);});}
-  stops.addEventListener('pointerover',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,true);});
-  stops.addEventListener('pointerout',function(e){var t=e.target.closest('[data-k]');if(t&&!(e.relatedTarget&&t.contains(e.relatedTarget)))hot(t.dataset.k,false);});
-  stops.addEventListener('focusin',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,true);});
-  stops.addEventListener('focusout',function(e){var t=e.target.closest('[data-k]');if(t)hot(t.dataset.k,false);});
-  // one stop at a time: the stop shows its line for 3s, 1s gap, then the next; after the last it starts over.
-  // It only runs while the mouse has been still for 3s: any mouse move stops it at once. Laptops with a mouse only.
-  (function(){
-    if(!matchMedia('(hover:hover) and (min-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    var i=0,k=null,timer=null,lastMove=Date.now();
-    function hovering(){return stops.querySelector('.tx:hover,.dd:hover,.tx:focus-within');}
-    function later(ms){clearTimeout(timer);timer=setTimeout(show,ms);}
-    function show(){
-      if(document.hidden||hovering()||Date.now()-lastMove<3000){later(500);return;}
-      var keys=[],seen={};[].forEach.call(stops.querySelectorAll('.tx[data-k]'),function(e){if(!seen[e.dataset.k]){seen[e.dataset.k]=1;keys.push(e.dataset.k);}});
-      if(!keys.length){later(1000);return;}
-      k=keys[i++%keys.length];hot(k,true);
-      timer=setTimeout(function(){hot(k,false);k=null;later(1000);},3000);
+    const now = clamp(Math.round(pos));
+    if (now !== active) {
+      active = now;
+      try { sessionStorage.setItem('ww-card', String(now)); } catch {}
+      live.textContent = `${pad2(now + 1)} of ${pad2(N)}. ${ITEMS[now].title}`;
     }
-    addEventListener('pointermove',function(){
-      lastMove=Date.now();
-      if(k){if(!hovering())hot(k,false);k=null;later(3000);}
-    },{passive:true});
-    later(3000);
-  })();
-  addEventListener('resize',layout);
-  setTab('all',true);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
-})();
+  }
+
+  function frame() {
+    const diff = target - pos;
+    if (reduce) pos = target;
+    else pos += Math.abs(diff) < 0.0005 ? diff : diff * 0.11;
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function nudge(delta: number) {
+    target = clamp(target + delta);
+    clearTimeout(idle);
+    idle = window.setTimeout(() => { target = Math.round(target); }, 160);
+  }
+
+  addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const unit = e.deltaMode === 1 ? 32 : 1;
+    const d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
+    nudge(Math.max(-1, Math.min(1, d / 300)));
+  }, { passive: false });
+
+  // Swipe up or down, or sideways: swiping left (or up) brings the next study, right (or down) the previous one.
+  let touchX: number | null = null, touchY: number | null = null;
+  addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (touchX == null || touchY == null) return;
+    const x = e.touches[0].clientX, y = e.touches[0].clientY;
+    const dx = touchX - x, dy = touchY - y;
+    nudge((Math.abs(dx) > Math.abs(dy) ? dx : dy) / 200);
+    touchX = x; touchY = y;
+  }, { passive: true });
+  addEventListener('touchend', () => { touchX = null; touchY = null; });
+
+  addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); target = clamp(Math.round(target) + 1); }
+    if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); target = clamp(Math.round(target) - 1); }
+  });
+
+  requestAnimationFrame(frame);
+
 </script>
 <script src="../design-system/components.js"></script>
 <script is:inline src="/kritikal-cursor.js" defer></script>

@@ -177,7 +177,7 @@ h3{margin:0 0 16px;font-family:Marcellus,Georgia,serif;font-weight:700;font-size
 <main class="sp">
 <div class="lf">
 <header class="top">
-<a class="back" id="back" href={WORK}>← Back to work</a>
+<a class="back" id="back" href={WORK}>← Work and Projects</a>
 <h1>{c.title}</h1>
 </header>
 <div class="bot">
@@ -219,13 +219,6 @@ h3{margin:0 0 16px;font-family:Marcellus,Georgia,serif;font-weight:700;font-size
 </div>
 
 <script is:inline>
-// "Back to work" and "See other work" go back through history when the reader came from the work page, so the folder and its scroll position return
-['back','back2'].forEach(function(id){
-  var a=document.getElementById(id);if(!a)return;
-  a.addEventListener('click',function(e){
-    if(/^\/work\/?$/.test((function(){try{return new URL(document.referrer).pathname}catch(e){return ''}})())&&history.length>1&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back();}
-  });
-});
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // TL;DR: Context unfurls by itself on arrival; clicking a heading opens it and closes the others
 (function(){
