@@ -100,7 +100,10 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
     .ww-top { position: relative; min-height: 58vh; min-height: 58svh; padding-top: 18px; padding-bottom: 36px; }
     .ww-headrow { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 22px; }
     .ww-top h1 { font-size: clamp(56px, 17vw, 80px); line-height: 1; margin: 0; }
-    .ww-btns { transform: none; flex-wrap: wrap; gap: 10px 18px; }
+    .ww-btns { transform: none; flex-wrap: nowrap; gap: 12px; }
+    .ww-btns .li, .ww-btns .kbtn { font-size: 13px; }
+    .ww-btns .kbtn { padding-left: 12px; padding-right: 12px; gap: 6px; }
+    .ww-btns .ext { width: 14px; height: 14px; }
     .ww-rows, .ww-wheel { inset: auto; left: 0; right: 0; top: 0; height: 0; overflow: hidden; }
     .ww-text { width: 100%; margin-top: 0; }
     .ww-row .ww-title { font-size: clamp(26px, 7.6vw, 32px); }
