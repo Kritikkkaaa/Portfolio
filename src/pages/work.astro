@@ -92,15 +92,18 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; -webkit-user-drag: none; }
     .ww-print:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
   .ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
-  /* phone: text first, then the card rising from the bottom with the next one peeking in from the right */
+  /* phone: first screen is the big title, second screen is the case title, text and card. The page scrolls; a sideways swipe turns the wheel. */
   @media (max-width: 700px) {
-    .ww { --ww-pad: 20px; --ww-print: min(62vw, 280px); }
-    .ww-top { padding-top: 18px; }
-    .ww-top h1 { font-size: 38px; margin-top: 12px; }
-    .ww-headrow { flex-direction: column; align-items: flex-start; gap: 14px; }
+    body { touch-action: auto; }
+    .ww { --ww-pad: 20px; --ww-print: min(62vw, 280px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+    .ww::before { position: fixed; }
+    .ww-top { position: relative; min-height: 58vh; min-height: 58svh; padding-top: 18px; padding-bottom: 36px; }
+    .ww-headrow { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 22px; }
+    .ww-top h1 { font-size: clamp(56px, 17vw, 80px); line-height: 1; margin: 0; }
     .ww-btns { transform: none; flex-wrap: wrap; gap: 10px 18px; }
+    .ww-rows, .ww-wheel { inset: auto; left: 0; right: 0; top: 0; height: 0; overflow: hidden; }
     .ww-text { width: 100%; margin-top: 0; }
-    .ww-row .ww-title { font-size: clamp(24px, 7vw, 30px); }
+    .ww-row .ww-title { font-size: clamp(26px, 7.6vw, 32px); }
     .ww-row .ww-desc { font-size: 16px; margin: 10px 0 18px; }
   }
 </style>
@@ -201,11 +204,15 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
     const titleH = Math.max(...rows.map((r) => r.offsetHeight));
     let rowTop: number, sC: number, sSide: number, cy: number;
     if (phone) {
-      // text under the header, the card below the text; it may run off the bottom edge
-      rowTop = (document.querySelector('.ww-top') as HTMLElement).getBoundingClientRect().bottom + 22;
+      // second screen: the rows and wheel live in a box below the title screen; coordinates are local to it
+      rowTop = 20;
       sC = 1; sSide = 0.92;
       cy = rowTop + titleH + 22 + printH / 2 + R;
+      const top = (document.querySelector('.ww-top') as HTMLElement).offsetHeight;
+      const stageH = Math.round(rowTop + titleH + 22 + printH + 40);
+      for (const el of [rowsEl, wheelEl]) { el.style.top = top + 'px'; el.style.height = stageH + 'px'; }
     } else {
+      for (const el of [rowsEl, wheelEl]) { el.style.top = ''; el.style.height = ''; }
       // the centre print fills the space between the title and the bottom bar
       rowTop = h1.getBoundingClientRect().bottom + Math.max(40, H * 0.09);
       const free0 = rowTop, free1 = H - 40;
@@ -265,6 +272,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   }
 
   addEventListener('wheel', (e) => {
+    if (innerWidth <= 700) return;
     e.preventDefault();
     const unit = e.deltaMode === 1 ? 32 : 1;
     const d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
@@ -272,13 +280,17 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   }, { passive: false });
 
   // Swipe up or down, or sideways: swiping left (or up) brings the next study, right (or down) the previous one.
-  let touchX: number | null = null, touchY: number | null = null;
-  addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  let touchX: number | null = null, touchY: number | null = null, axis: 'x' | 'y' | null = null;
+  addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; axis = null; }, { passive: true });
   addEventListener('touchmove', (e) => {
     if (touchX == null || touchY == null) return;
     const x = e.touches[0].clientX, y = e.touches[0].clientY;
     const dx = touchX - x, dy = touchY - y;
-    nudge((Math.abs(dx) > Math.abs(dy) ? dx : dy) / 200);
+    if (innerWidth <= 700) {
+      // phone: up/down scrolls the page, sideways turns the wheel
+      if (!axis && Math.abs(dx) + Math.abs(dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (axis === 'x') nudge(dx / 200);
+    } else nudge((Math.abs(dx) > Math.abs(dy) ? dx : dy) / 200);
     touchX = x; touchY = y;
   }, { passive: true });
   addEventListener('touchend', () => { touchX = null; touchY = null; });
