@@ -40,7 +40,8 @@ const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src 
 :root{--ease:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--mauve);color:var(--bordeaux);font-family:var(--body)}
-.stage{position:fixed;inset:0;--b:min(13vh,8.4vw);touch-action:none}
+/* the embossed damask from the home page, held back under a mauve wash so it only reads as texture */
+.stage{position:fixed;inset:0;--b:min(13vh,8.4vw);touch-action:none;background:linear-gradient(rgba(243,232,238,.82),rgba(243,232,238,.82)),url(/desk/damask.jpg) 0 0/360px auto repeat}
 html,body{overscroll-behavior:none}
 .back{position:absolute;top:22px;left:28px;z-index:5}
 .el{position:absolute;left:0;top:0;width:var(--b);height:var(--b);margin:calc(var(--b) / -2) 0 0 calc(var(--b) / -2);opacity:0;
@@ -53,7 +54,7 @@ html,body{overscroll-behavior:none}
 #intro h1{font-size:calc(var(--size-title)*.84)}
 @media (max-width:700px){#intro h1{font-size:calc(var(--size-title)*.6)}}
 #intro .kbtn{margin-top:28px}
-#hdr{display:none;position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(var(--mauve) 80%,rgba(243,232,238,0));z-index:3;pointer-events:none}
+#hdr{display:none;position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(rgba(243,232,238,.82),rgba(243,232,238,.82)),url(/desk/damask.jpg) 0 0/360px auto repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);z-index:3;pointer-events:none}
 #bar{position:absolute;left:50%;top:22px;transform:translate(-50%,-200%);background:var(--bordeaux);border-radius:6px;display:flex;gap:4px;padding:6px;transition:transform .7s cubic-bezier(.22,1,.36,1);z-index:4}
 #bar.up{transform:translate(-50%,0)}
 #bar .ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:6px;background:var(--mauve);opacity:0;pointer-events:none;
