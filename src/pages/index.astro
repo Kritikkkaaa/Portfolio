@@ -495,6 +495,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th.nav-open .th-menu .li:nth-child(3){transition-delay:0s}
 #th.nav-open .th-menu .li:nth-child(2){transition-delay:.14s}
 #th.nav-open .th-menu .li:nth-child(1){transition-delay:.28s}
+#th .th-menu .ph-only{display:none}
 #th .th-letter{position:absolute;right:48px;bottom:40px;z-index:3;width:270px;height:164px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(70,20,30,.28));transition:transform .25s ease}
 #th .th-letter{perspective:700px}
 #th .th-letter svg{transform-style:preserve-3d}
@@ -519,6 +520,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #th .th-menu .li{font-size:30px;transform:translateY(18px)}
   #th.nav-open .th-menu .li{transform:none}
   #th .th-nb{z-index:7}
+  #th .th-menu .ph-only{display:inline-flex}
+  #th.nav-open .th-menu .li:nth-child(4){transition-delay:.42s}
+  #th.nav-open .th-menu .li:nth-child(5){transition-delay:.56s}
   .l-quote p{font-size:34px}
   #land .li.l-go{position:absolute;left:50%;top:auto;bottom:15%;transform:translateX(-50%)}
   #th .th-c.tap .tag{opacity:1;transform:translate(-50%,-50%)}
@@ -590,7 +594,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <span class="ln" aria-hidden="true">remember.<a class="th-c near" href={COFFEE} aria-label="Recommendations"><img src="/desk/fries.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>5</b><span class="t">Recommendations</span></span></span></a></span>
 </h1>
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
-<nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a><a class="li" href={COVER}>Substack</a></nav>
+<nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a><a class="li" href={COVER}>Substack</a><a class="li ph-only" href={PLAYGROUND}>Playground</a><a class="li ph-only" href={COFFEE}>Recommendations</a></nav>
 <button class="th-letter" id="th-letter" type="button" aria-label="Replay the welcome letter"><span class="lab" aria-hidden="true">Read my letter again?</span><svg viewBox="-6 -6 572 358" aria-hidden="true"><defs><linearGradient id="thf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76263b"/><stop offset="1" stop-color="#5f1a2d"/></linearGradient></defs>
 <path d="M6 0H554Q560 0 560 6V334Q560 340 554 340H6Q0 340 0 334V6Q0 0 6 0Z" fill="#5a1626"/>
 <path d="M0 340L262 186M560 340L298 186" stroke="#f3e8ee" stroke-opacity=".2" stroke-width="2" fill="none"/>
