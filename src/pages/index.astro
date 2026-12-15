@@ -75,7 +75,7 @@ const NOTE = NOTE_HELLO + NOTE_ROLE + NOTE_TOP + NOTE_CTA + "\n" + NOTE_SIGN;
 <link rel="preload" as="image" href="/desk/traffic-pole.webp" type="image/webp">
 <link rel="preload" as="image" href="/desk/fries.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&amp;family=Caveat:wght@500&amp;family=Cinzel:wght@500;600&amp;family=Courier+Prime:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-<script is:inline define:vars={{ intro }}>window.__intro = intro; if (intro && location.hash !== '#desk') document.documentElement.classList.add('intro-on'); if (intro && location.hash !== '#desk' && matchMedia('(min-width: 768px) and (orientation: landscape)').matches) document.documentElement.classList.add('land-on'); else if (intro) { try { history.replaceState(null, '', '/home'); } catch (e) {} }</script>
+<script is:inline define:vars={{ intro }}>window.__intro = intro; if (intro && location.hash !== '#desk') document.documentElement.classList.add('intro-on'); if (intro && location.hash !== '#desk') document.documentElement.classList.add('land-on'); else if (intro) { try { history.replaceState(null, '', '/home'); } catch (e) {} }</script>
 <style is:inline>
 html,body{margin:0;height:100%;overflow:hidden;background:#efe7d6}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -402,7 +402,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #land{display:none;position:fixed;inset:0;z-index:40;background:#3a0f16;overflow:hidden;--head:Marcellus,Georgia,serif;--kc:1.4;--ks:1;--k:var(--kc);transition:opacity .6s ease}
 .land-on #land{display:block}
 .land-on .intro{display:none !important}
-#land.spread{--k:var(--ks)}
+#land.spread{--k:var(--ks);width:auto;height:auto}
 #land.gone{opacity:0;pointer-events:none}
 #land.leaving{transform:translateY(-101%);transition:transform .95s cubic-bezier(.7,0,.2,1)}
 #land::before,#land::after{content:"";position:absolute;top:0;bottom:0;width:36%;background:url(/desk/lotus-wall.jpg) left center/cover no-repeat;filter:saturate(.82) brightness(.88) contrast(.96);pointer-events:none}
@@ -448,17 +448,16 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 
 /* ===== type home (desktop landscape): replaces the desk; phones and portrait keep the desk ===== */
 #th{display:none}
-@media (min-width: 768px) and (orientation: landscape){
-  #stage,#edge{display:none !important}
-  #th{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;background:#f3e8ee;--bd:#5a1626;--sl:#333a45;font-family:Marcellus,Georgia,serif}
-}
+#stage,#edge,.intro,.m-intro{display:none !important}
+#th{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;background:#f3e8ee;--bd:#5a1626;--sl:#333a45;font-family:Marcellus,Georgia,serif}
+
 #th .th-bg{position:absolute;inset:0;background:url(/desk/damask.jpg) 0 0/360px auto repeat}
 #th .th-wash{position:absolute;inset:0;background:rgba(243,232,238,.82)}
 #th .th-h{position:absolute;left:8vw;top:50%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
 #th .th-h .ln{display:block;margin-bottom:.4em}
 #th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
 #th .th-c.near{margin:0 .42em 0 .06em}
-#th .th-c.mid{margin:0 .3em}
+#th .th-c.mid{margin:0 .56em 0 .04em}
 #th .th-c img{display:block;height:100%;width:auto;transition:opacity .3s ease}
 #th .th-c:hover img,#th .th-c:focus-visible img{opacity:.28}
 #th .th-c:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:6px}
@@ -507,7 +506,18 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-letter:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
 #th .th-letter svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion: reduce){#th .th-letter:hover svg{animation:none}#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
-</style>
+/* phone (first draft): the same type home, sized for a narrow screen */
+@media (max-width: 767px){
+  #land::before,#land::after{width:20%}
+  #th .th-h{left:7vw;right:7vw;top:44%;font-size:10.4vw;line-height:1.2;white-space:normal}
+  #th .th-h .ln{display:inline;margin:0}
+  #th .th-h .ln::after{content:" "}
+  #th .th-nb{right:14px;top:22px}
+  #th .th-menu{top:22px;gap:26px}
+  #th .th-menu .li{font-size:16px}
+  .l-quote p{font-size:34px}
+  #th .th-letter{right:18px;bottom:22px;width:168px;height:102px}
+}</style>
 <Analytics />
 </head>
 <body>
@@ -877,7 +887,7 @@ function turnEase(x){
 // everything tucks back in, the envelope closes and flies to the closed letter at the bottom right of the type home. That letter replays it.
 (function(){
   var root=document.documentElement,land=document.getElementById('land');
-  if(!land||!matchMedia('(min-width: 768px) and (orientation: landscape)').matches)return;
+  if(!land)return;
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var flip=land.querySelector('.l-flip'),quote=land.querySelector('.l-quote'),lw=land.querySelector('[data-lw]'),stage=land.querySelector('.l-stage'),card=land.querySelector('.l-card'),go=document.getElementById('l-go'),th=document.getElementById('th-letter');
   var started=false,finished=false,tGo,introDone=false;
@@ -885,7 +895,7 @@ function turnEase(x){
     function end(){if(fired)return;fired=true;el.removeEventListener('transitionend',on);clearTimeout(t);cb()}
     function on(e){if(e.target===el&&e.propertyName==='transform')end()}
     el.addEventListener('transitionend',on);t=setTimeout(end,reduce?0:3000)}
-  function size(){var w=innerWidth,h=innerHeight,kc=Math.min(1.7,w*.5/560,h*.55/340),ks=Math.min(kc,w*.92/840,h*.9/830);
+  function size(){var w=innerWidth,h=innerHeight,kc=Math.min(1.7,w*(w<768?.86:.5)/560,h*.55/340),ks=Math.min(kc,w*.92/840,h*.9/830);
     land.style.setProperty('--kc',kc);land.style.setProperty('--ks',ks)}
   size();addEventListener('resize',size);
   // 1. flip to the stamped side, then 2. tear it open (the envelope's own open sequence)
