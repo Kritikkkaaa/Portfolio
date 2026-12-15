@@ -1,0 +1,239 @@
+---
+// LOCAL PREVIEW ONLY: sample of the merged About page (Substack + Recommendations + more), in the Vitra "Office Chair Finder" style.
+// Load: the cut-outs fade in on two rings (inner and outer) that ease into place, then turn slowly in opposite directions.
+// "Come on in": every cut-out flies from where it is to its own place in the grid, all at once, from all sides.
+// Bottom bar (bordeaux card, mauve block slides to the picked tab): Roots / Interests / Circle pulls three cut-outs to the centre
+// (two on top, one below) and puts the rest on two rings around them (medium and small), like Vitra. Hover a centre cut-out for its story (a bordeaux card).
+// The cut-outs are RANDOM pieces from the site (public/desk), placed in Roots / Interests / Circle by guess, just to feel the motion.
+// Colours, type, buttons and cards come from the design system (src/design-system). Excluded from git via .git/info/exclude.
+import '../design-system/tokens.css';
+import '../design-system/components.css';
+const TABS = ['Roots', 'Interests', 'Circle'];
+// the first three of each tab come to the centre; the rest are sidelined
+const SETS = {
+  Roots: [
+    { src: '/desk/kritika-mirror.png', name: 'Mirror picture' }, { src: '/desk/brunch-croissant.png', name: 'Breakfast' }, { src: '/desk/tarot-reading.png', name: 'Tarot' },
+    { src: '/about/rasam.png', name: 'Rasam rice' }, { src: '/about/ponies.png', name: 'Ponies' }, { src: '/about/thinking.png', name: 'Thinking' },
+    { src: '/about/feelings.png', name: 'Feelings' }, { src: '/about/connection.png', name: 'Connection' }
+  ],
+  Interests: [
+    { src: '/desk/iced-latte.png', name: 'Coffee' }, { src: '/desk/fries.webp', name: 'Fries' }, { src: '/about/dessert.png', name: 'Dessert' },
+    { src: '/about/cookies.png', name: 'Cookies' }, { src: '/about/reading.png', name: 'Reading' }, { src: '/about/writing.png', name: 'Writing' },
+    { src: '/about/groceries.png', name: 'Groceries' }, { src: '/about/jewellery.png', name: 'Jewellery' }, { src: '/about/ocean.png', name: 'Ocean and sunset' }
+  ],
+  Circle: [
+    { src: '/about/vasu.png', name: 'Vasu' }, { src: '/about/dancing.png', name: 'Dancing' }, { src: '/about/beer.png', name: 'Beer' },
+    { src: '/about/shopping.png', name: 'Shopping' }, { src: '/about/mentor.png', name: 'Founder and mentor' }, { src: '/about/manager.png', name: 'Ex manager' }
+  ]
+};
+const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src + '?v=4', name: it.name, whole: !!it.whole, featured: i < 3 })));
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>About</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style is:inline>
+:root{--ease:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--mauve);color:var(--bordeaux);font-family:var(--body)}
+.stage{position:fixed;inset:0;--b:min(13vh,8.4vw);touch-action:none}
+html,body{overscroll-behavior:none}
+.back{position:absolute;top:22px;left:28px;z-index:5}
+.el{position:absolute;left:0;top:0;width:var(--b);height:var(--b);margin:calc(var(--b) / -2) 0 0 calc(var(--b) / -2);opacity:0;
+  transition:transform .85s var(--ease),opacity .45s ease;will-change:transform}
+.el.loop{transition:none}
+.el.fly{transition:transform 1.7s var(--ease),opacity .4s ease}
+.el img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 6px rgba(90,22,38,.18));user-select:none;-webkit-user-drag:none}
+.el.live{cursor:pointer}
+#intro{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);text-align:center;width:min(780px,90vw);transition:opacity .4s ease;z-index:3}
+#intro h1{font-size:calc(var(--size-title)*.84)}
+@media (max-width:700px){#intro h1{font-size:calc(var(--size-title)*.6)}}
+#intro .kbtn{margin-top:28px}
+#bar{position:absolute;left:50%;top:22px;transform:translate(-50%,-200%);background:var(--bordeaux);border-radius:6px;display:flex;gap:4px;padding:6px;transition:transform .7s cubic-bezier(.22,1,.36,1);z-index:4}
+#bar.up{transform:translate(-50%,0)}
+#bar .ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:6px;background:var(--mauve);opacity:0;pointer-events:none;
+  transition:transform .45s cubic-bezier(.3,.7,.2,1),width .45s cubic-bezier(.3,.7,.2,1),opacity .25s}
+#bar button{all:unset;cursor:pointer;position:relative;z-index:1;font-family:var(--head);font-size:18px;line-height:1.3;color:var(--mauve);padding:10px 28px;border-radius:6px;transition:color .3s}
+#bar button:hover{opacity:.85}
+#bar button.on{color:var(--bordeaux);opacity:1}
+#bar button:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+#tip{position:absolute;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s ease;width:290px}
+#tip h3{text-transform:capitalize;margin:0 0 6px;font-size:calc(var(--size-card)*.88)}
+#tip .desc{font-size:calc(var(--size-desc)*.88)}
+#tip .note{margin:10px 0 0;font-size:calc(var(--size-hand-m)*.9)}
+  .el img.whole{border-radius:14px;box-shadow:0 6px 18px rgba(90,22,38,.18)}
+  .el.scrolling{transition:none!important}
+.el{cursor:pointer}
+#story{position:absolute;left:50%;width:min(560px,50vw);transform:translateX(-50%);text-align:center;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s ease}
+#story .cap{font-family:var(--hand);font-size:28px;line-height:1.2;color:var(--ink);margin:0 0 8px;transform:rotate(-1.2deg);white-space:nowrap}
+#story .desc{font-family:var(--body);font-size:calc(var(--size-desc)*.95);line-height:1.65;color:var(--slate);margin:0 auto;max-width:440px}
+.stage button.li{background:none;border:0}
+#story .acts{display:flex;justify-content:center;gap:28px;margin-top:18px}
+#story .li{pointer-events:none}
+#story.on .li{pointer-events:auto}
+.el:not(.loop) img{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .6s ease}
+@media (hover:hover){.el:not(.loop):hover img{transform:translateY(-5px) scale(1.07);filter:drop-shadow(0 12px 14px rgba(90,22,38,.22))}}
+.el.dim img{filter:grayscale(1) drop-shadow(0 4px 6px rgba(90,22,38,.1))}
+@media (hover:hover){.el.dim:hover{opacity:.95!important}
+.el.dim:hover img{filter:grayscale(.15) drop-shadow(0 12px 14px rgba(90,22,38,.2))}}
+@media (max-width:700px){
+  #bar{top:56px;padding:5px}#bar button{font-size:15px;padding:9px 15px}
+  .back{left:18px}
+  #story{width:88vw}#story .cap{font-size:22px;white-space:normal}#story .desc{font-size:15px}
+  #story .acts{gap:22px}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <a class="li li-sm back" id="back" href="/home">← Home</a>
+  <div id="intro">
+    <h1 class="t-title">So you are interested in getting to know me, huh?</h1>
+    <button class="kbtn" id="go" type="button">Come on in, I will show you</button>
+  </div>
+  {ITEMS.map((it, i) => (
+    <div class="el" data-i={i} data-tab={it.tab} data-f={it.featured ? '1' : '0'} data-name={it.name}>
+      <img src={it.src} alt={it.name} draggable="false" class={it.whole ? 'whole' : ''} />
+    </div>
+  ))}
+  <div id="story"><p class="cap"></p><p class="desc"></p><div class="acts"><button id="next" class="li li-sm" type="button">Next</button><button id="close" class="li li-sm" type="button">Close</button></div></div>
+  <div id="tip" class="card on-bordeaux"><h3 class="t-card"></h3><p class="desc"></p><p class="note hand-m">(the story goes here)</p></div>
+  <div id="bar">
+    <span class="ind" id="ind"></span>
+    {TABS.map((t) => (<button type="button" data-tab={t}>{t}</button>))}
+  </div>
+</div>
+
+<script is:inline>
+(function(){
+  var stage=document.getElementById('stage'),intro=document.getElementById('intro'),bar=document.getElementById('bar'),ind=document.getElementById('ind'),tip=document.getElementById('tip');
+  var els=[].slice.call(document.querySelectorAll('.el')),N=els.length;
+  var btns=[].slice.call(bar.querySelectorAll('button'));
+  var cur=null,phase='intro',timers=[];
+  function later(f,ms){timers.push(setTimeout(f,ms));}
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function W(){return window.innerWidth;}function H(){return window.innerHeight;}
+  function isM(){return window.innerWidth<700;}
+  function B(){return isM()?Math.min(W()*.2,H()*.12):Math.min(H()*.13,W()*.084);}
+  function fit(){stage.style.setProperty('--b',B()+'px');}
+  function topPad(){return isM()?H()*.2:H()*.17;}
+  function pose(e,x,y,rot,s,o){e.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+s+')';e.style.opacity=o;}
+
+  // 1. two rings (inner 1/3, outer 2/3) that start wide, ease into place, then turn slowly in opposite directions and breathe
+  var RADIAL=false;             // true = each cut-out also turns with its ring (Vitra's chairs do); false = they stay upright
+  var INNER_DIR=1,OUTER_DIR=-1; // Vitra measured: both clockwise, outer faster. Here: opposite, as asked. Set both to 1 for Vitra's own.
+  var raf=null,t0=0,nIn=0,nOut=0;
+  els.forEach(function(e,i){if(i%3===0)nIn++;else nOut++;});
+  function ringFrame(now){
+    var t=(now-t0)/1000,p=Math.min(1,t/3.6),ease=1-Math.pow(1-p,3),Rout=isM()?Math.max(W()*.8,H()*.36):Math.max(H()*.68,W()*.3);
+    els.forEach(function(e,i){
+      var isIn=i%3===0,idx=isIn?i/3:i-Math.floor(i/3)-1,cnt=isIn?nIn:nOut,dir=isIn?INNER_DIR:OUTER_DIR,sp=isIn?1.45:2.4;
+      var R=(isIn?.71:1)*Rout*(1+.35*(1-ease))*(1+.04*Math.sin(t/26*6.2832+(isIn?0:1.5)));
+      var a=idx/cnt*360+dir*(sp*t+45*(1-ease)),r=a*Math.PI/180;
+      var x=W()/2+Math.cos(r)*R,y=H()*.49+Math.sin(r)*R;
+      e.style.transform='translate('+x+'px,'+y+'px) rotate('+(RADIAL?a+90:0)+'deg) scale(1)';
+      e.style.opacity=Math.max(0,Math.min(1,(t-.3-i*.06)/.9));
+    });
+    raf=requestAnimationFrame(ringFrame);}
+  function startRings(){els.forEach(function(e){e.classList.remove('fly');e.classList.add('loop');e.style.opacity=0;});t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(ringFrame);}
+  function stopRings(){cancelAnimationFrame(raf);raf=null;els.forEach(function(e){e.classList.remove('loop');});}
+
+  // 2. the grid: 3 rows, 6 columns on screen; more columns run off to the right and scroll sideways. Gap kept above the bar.
+  var gx=0;function vis(){return isM()?3:6;}
+  function gcols(){return Math.ceil(N/3);}
+  function gsx(){return Math.min(W()*(isM()?.9:.86)/vis(),(H()*.9-topPad())/3);} // one pitch for columns and rows, so the gaps are even
+  function gmax(){return Math.max(0,(gcols()-vis())*gsx());}
+  function grid(i){var cols=gcols(),r=Math.floor(i/cols),c=i%cols,P=gsx(),top=topPad()+((H()*.9-topPad())-3*P)/2,sc=Math.min(isM()?1.6:1.45,P*.86/B());
+    return [(W()-vis()*P)/2+P/2+c*P-gx,top+P*(r+.5),0,sc,1];}
+  function scrollTo(v){if(phase!=='grid')return;gx=Math.max(0,Math.min(gmax(),v));els.forEach(function(e){e.classList.add('scrolling');});place(grid);}
+  window.addEventListener('wheel',function(ev){if(phase!=='grid')return;ev.preventDefault();scrollTo(gx+(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY));},{passive:false});
+  window.addEventListener('keydown',function(ev){if(phase!=='grid')return;if(ev.key==='ArrowRight')scrollTo(gx+gsx());if(ev.key==='ArrowLeft')scrollTo(gx-gsx());});
+  var dragX=null,dragGx=0;
+  window.addEventListener('pointerdown',function(ev){if(phase==='grid'&&!ev.target.closest('#bar,a,button')){dragX=ev.clientX;dragGx=gx;}});
+  window.addEventListener('pointermove',function(ev){if(dragX!==null)scrollTo(dragGx-(ev.clientX-dragX));});
+  window.addEventListener('pointerup',function(){dragX=null;});
+
+  // 3. a tab picked, measured on Vitra's chair finder (1440x900): three big ones (two on top, one below, ~226% of the grid size),
+  // everything else on two rings centred on the page, one with medium ones and one with small ones. The rings run off the screen edges.
+  var TRI=[[.37,.35],[.63,.35],[.5,.68]],TWO=[[.38,.5],[.62,.5]],ONE=[[.5,.5]];
+  var MTRI=[[.27,.31],[.73,.31],[.5,.58]],MTWO=[[.5,.3],[.5,.58]],MONE=[[.5,.44]];
+  function focus(i){var e=els[i];
+    if(e.dataset.tab===cur&&e.dataset.f==='1'){var k=0,tot=0;els.forEach(function(x,j){if(x.dataset.tab===cur&&x.dataset.f==='1'){if(j<i)k++;tot++;}});
+      var pos=tot>=3?(isM()?MTRI:TRI):tot===2?(isM()?MTWO:TWO):(isM()?MONE:ONE);return [W()*pos[k][0],H()*pos[k][1],0,isM()?W()*.38/B():2.25,1];}
+    var others=[];els.forEach(function(x,j){if(!(x.dataset.tab===cur&&x.dataset.f==='1'))others.push(j);});
+    var n=others.indexOf(i),m=Math.floor(n/2),nMed=Math.ceil(others.length/2),nSml=Math.floor(others.length/2);
+    if(isM()){var am=(-90+(m+.5)/(n%2===0?nMed:nSml)*360)*Math.PI/180;return n%2===0?[W()*.5+Math.cos(am)*W()*.64,H()*.47+Math.sin(am)*H()*.5,0,.9,1]:[W()*.5+Math.cos(am)*W()*.78,H()*.47+Math.sin(am)*H()*.62,0,.6,1];}
+    var few=others.length<14; // with only a handful left, keep both rings on the screen (Vitra has ~45 and lets them run off the edges)
+    if(n%2===0){var a=(-90+m/nMed*360+15)*Math.PI/180;return few?[W()*.5+Math.cos(a)*W()*.31,H()*.5+Math.sin(a)*H()*.33,0,1.15,1]:[W()*.5+Math.cos(a)*W()*.36,H()*.55+Math.sin(a)*H()*.54,0,1.15,1];}
+    var b=(-90+m/nSml*360)*Math.PI/180;return few?[W()*.5+Math.cos(b)*W()*.43,H()*.47+Math.sin(b)*H()*.41,0,.7,1]:[W()*.5+Math.cos(b)*W()*.47,H()*.5+Math.sin(b)*H()*.66,0,.56,1];}  function place(fn){els.forEach(function(e,i){var p=fn(i);pose(e,p[0],p[1],p[2],p[3],p[4]);
+    e.classList.toggle('dim',fn===openLay&&i!==openIdx);e.classList.toggle('live',fn===focus&&e.dataset.tab===cur&&e.dataset.f==='1');});}
+
+  function moveInd(){var b=btns.filter(function(x){return x.classList.contains('on');})[0];
+    if(!b){ind.style.opacity=0;return;}
+    ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)';ind.style.opacity=1;}
+  function hideTip(){tip.style.opacity=0;}
+  // 4. one cut-out opened: it comes to the centre with a handwritten caption and a description under it; all the others wait still on two rings
+  var story=document.getElementById('story'),closeB=document.getElementById('close');
+  var openIdx=-1,backPhase='grid';
+  function bsz(){return B();}
+  function bigS(){return Math.min(300,H()*.36,isM()?W()*.7:9999);}
+  function cy(){return isM()?H()*.34:H()*.4;}
+  function bigH(i){var im=els[i].querySelector('img'),r=im.naturalWidth&&im.naturalHeight?Math.min(1,im.naturalHeight/im.naturalWidth):1;return bigS()*r;}
+  function openLay(i){
+    if(i===openIdx)return [W()/2,cy(),0,bigS()/bsz(),1];
+    var others=[];els.forEach(function(x,j){if(j!==openIdx)others.push(j);});
+    var k=others.indexOf(i),n=others.length,a=(-90+(k+.5)/n*360)*Math.PI/180;
+    // the rest wait far out, faded and grey, running off the edges, so only the opened one is in focus
+    if(k%2===0)return [W()*.5+Math.cos(a)*W()*.52,H()*.5+Math.sin(a)*H()*.62,0,1,.5];
+    return [W()*.5+Math.cos(a)*W()*.62,H()*.5+Math.sin(a)*H()*.74,0,.62,.5];}  function showStory(){var e=els[openIdx];story.querySelector('.cap').textContent='(one line caption for '+e.dataset.name.toLowerCase()+')';
+    story.querySelector('.desc').textContent='Placeholder: two or three lines in my own words about this, why it matters and where it comes from.';
+    story.style.top=(cy()+bigH(openIdx)/2+22)+'px';story.style.opacity=1;story.classList.add('on');}
+  function openItem(i){if(phase==='grid'||phase==='focus')backPhase=phase;phase='open';openIdx=i;story.style.opacity=0;
+    els.forEach(function(e){e.classList.remove('scrolling');});place(openLay);
+    later(showStory,450);}
+  function closeUI(){story.style.opacity=0;story.classList.remove('on');}
+  function closeOpen(){if(phase!=='open')return;closeUI();phase=backPhase;place(phase==='grid'?grid:focus);}
+  closeB.onclick=closeOpen;document.getElementById('next').onclick=function(){openItem((openIdx+1)%N);};
+  window.addEventListener('keydown',function(ev){if(phase!=='open')return;if(ev.key==='Escape')closeOpen();});
+  var moved=false;window.addEventListener('pointerdown',function(){moved=false;},true);window.addEventListener('pointermove',function(ev){if(dragX!==null&&Math.abs(ev.clientX-dragX)>6)moved=true;});
+  els.forEach(function(e,i){e.addEventListener('click',function(){if(moved)return;if(phase!=='grid'&&phase!=='focus'&&phase!=='open')return;if(phase==='open'&&i===openIdx)return;openItem(i);});});
+  function setTab(t){cur=t;els.forEach(function(e){e.classList.remove('scrolling');});btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});moveInd();
+    hideTip();closeUI();if(t===null){phase='grid';place(grid);}else{phase='focus';place(focus);}}
+
+  function start(){fit();setBack(true);closeUI();gx=0;els.forEach(function(e){e.classList.remove('scrolling');});clear();hideTip();cur=null;phase='intro';bar.classList.remove('up');btns.forEach(function(b){b.classList.remove('on');});ind.style.opacity=0;
+    intro.style.opacity=1;intro.style.pointerEvents='auto';startRings();}
+
+  // "Come on in": no fading out and in. Each cut-out glides from where it is on its ring to its own place, all together, from all sides.
+  document.getElementById('go').onclick=function(){if(phase!=='intro')return;phase='moving';setBack(false);
+    stopRings();els.forEach(function(e){e.classList.add('fly');});
+    intro.style.opacity=0;intro.style.pointerEvents='none';
+    place(grid);
+    later(function(){bar.classList.add('up');phase='grid';moveInd();},1500);
+    later(function(){els.forEach(function(e){e.classList.remove('fly');});},1900);};
+  bar.onclick=function(ev){var b=ev.target.closest('button');if(!b||phase==='intro'||phase==='moving')return;if(phase==='open')phase=backPhase;setTab(cur===b.dataset.tab?null:b.dataset.tab);};
+
+  // hover story on the three centre cut-outs: a bordeaux card beside the cut-out
+  els.forEach(function(e){
+    e.addEventListener('mouseenter',function(){return;
+      tip.querySelector('h3').textContent=e.dataset.name;tip.querySelector('.desc').textContent='Placeholder: one or two lines about this, in my own words.';
+      var r=e.getBoundingClientRect(),cx=r.left+r.width/2,right=cx<W()*.56&&!(Math.abs(cx-W()/2)<W()*.05)||Math.abs(cx-W()/2)<W()*.05;
+      var tw=290,x=right?r.right-r.width*.18:r.left-tw+r.width*.18;
+      tip.style.left=Math.max(12,Math.min(W()-tw-12,x))+'px';tip.style.top=Math.max(12,Math.min(H()-230,r.top+r.height*.25))+'px';tip.style.opacity=1;});
+    e.addEventListener('mouseleave',hideTip);});
+
+  var backL=document.getElementById('back');
+  function setBack(intro){backL.textContent=intro?'← Home':'← About';backL.setAttribute('href',intro?'/home':'#');}
+  backL.addEventListener('click',function(ev){if(phase==='intro')return;ev.preventDefault();start();});
+  window.addEventListener('resize',function(){fit();if(phase==='grid')place(grid);else if(phase==='focus')place(focus);else if(phase==='open'){place(openLay);showStory();}moveInd();});
+  var imgs=[].slice.call(document.images),left=imgs.length;
+  imgs.forEach(function(im){if(im.complete)left--;else im.onload=im.onerror=function(){if(--left<=0)start();};});
+  if(left<=0)start();
+})();
+</script>
+</body>
+</html>
