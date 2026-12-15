@@ -525,7 +525,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #th.nav-open .th-menu .li:nth-child(5){transition-delay:.56s}
   .l-quote p{font-size:34px}
   #land .li.l-go{position:absolute;left:50%;top:auto;bottom:15%;transform:translateX(-50%)}
-  #th .th-c.tap .tag{opacity:1;transform:translate(-50%,-50%)}
+  #th .th-c .tag{display:none !important}
   .lw.pfocus .it:not(.pf){opacity:.22}
   .lw.pfocus .it.pf{z-index:60 !important;filter:drop-shadow(0 18px 30px rgba(20,4,8,.5))}
   #th .th-letter{right:18px;bottom:22px;width:168px;height:102px}
@@ -981,15 +981,14 @@ function turnEase(x){
     autoOpen();var q=land.querySelector('.l-quote');if(q)q.focus({preventScroll:true})};
   if(th)th.addEventListener('click',function(){window.__replayLand()});
 })();
-// phone: tapping a sticker between the words doesn't go anywhere; it only shows its small label (tap again, or tap elsewhere, to hide it)
+// phone: tapping a sticker between the words does nothing: no page change and no label
 (function(){
   if(!matchMedia('(max-width: 767px)').matches)return;
   var cs=[].slice.call(document.querySelectorAll('#th .th-c'));
   // keep each sticker on the line of the word before it: wrap that word and the sticker together
   cs.forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' ');var w=t.textContent.slice(i+1);if(i>=0)t.textContent=t.textContent.slice(0,i+1);else t.textContent='';
     var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)});
-  cs.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();var on=c.classList.contains('tap');cs.forEach(function(o){o.classList.remove('tap')});if(!on)c.classList.add('tap')})});
-  document.addEventListener('click',function(e){if(!e.target.closest('#th .th-c'))cs.forEach(function(o){o.classList.remove('tap')})});
+  cs.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault()})});
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
 (function(){
