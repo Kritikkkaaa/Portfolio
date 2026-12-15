@@ -12,7 +12,7 @@ import '../design-system/tokens.css';
 import '../design-system/components.css';
 
 const UTM = 'utm_source=Portfolio&utm_medium=Lets+talk&utm_campaign=Portfolio+launch&utm_id=kritikal-work';
-const INK = '#6E1E2B';
+const INK = '#5a1626';
 const icon = (inner: string, extra = '') => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${INK}" stroke-width="1.8" ${extra}>${inner}</svg>`;
 
 // the channels. `btn` is the button shown on hover.
@@ -35,7 +35,7 @@ const faqs = [
   { q: 'What’s one con of working with you?', a: 'I have trouble meeting deadlines. I am working on it. 🤞🏻' }
 ];
 
-const T = '#6E1E2B';
+const T = '#5a1626';
 // the three pictures (public/contact/), used by the phone layout
 const ART: Record<string, { src: string; dark?: boolean }> = {
   laptop: { src: '/contact/heads.jpg', dark: true },
@@ -64,10 +64,10 @@ const KNOT = 'M215 335 C250 300 285 340 250 365 S190 360 205 330 S275 320 270 36
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
 <style is:inline>
-html,body{margin:0;background:#f6f1e8;color:#6E1E2B;font-family:Cinzel,serif}
+html,body{margin:0;background:#f3e8ee;color:#5a1626;font-family:Cinzel,serif}
 @media (min-width:768px){html,body{background:var(--mauve);color:var(--bordeaux)}}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid #6E1E2B;outline-offset:-4px}
+a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* phone layout pieces (the phone layout keeps its old look for now) */
 .m .strip .art.dk img{filter:invert(1);mix-blend-mode:screen}
@@ -75,23 +75,23 @@ a:focus-visible,button:focus-visible{outline:2px solid #6E1E2B;outline-offset:-4
 .m .strip .art img[src$="heads.jpg"]{transform:scale(1.45)}
 .m .z{position:absolute;inset:0;display:flex;flex-direction:column;box-sizing:border-box;border:0;margin:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;z-index:1;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
 .m .chn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;cursor:pointer}
-.m .chn .ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(90,22,38,.93);color:#f6f1e8;opacity:0;transition:opacity .25s ease}
+.m .chn .ov{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:rgba(90,22,38,.93);color:#f3e8ee;opacity:0;transition:opacity .25s ease}
 .m .chn:hover .ov,.m .chn:focus-visible .ov{opacity:1}
-.m .chn .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;background:#f6f1e8;color:#5a1626;font-family:Cinzel,serif;font-weight:600;font-size:13px;letter-spacing:.06em}
+.m .chn .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:999px;background:#f3e8ee;color:#5a1626;font-family:Cinzel,serif;font-weight:600;font-size:13px;letter-spacing:.06em}
 .m .chn .btn::after{content:'\2192';margin-left:8px}
 .m .chn.copied .btn::after{content:'\2713'}
 .m .chn .ic{display:block;line-height:0}
 .m .chn .ic svg{display:block}
-.m .sub{margin:-6px 0 14px;font-family:'Courier Prime',monospace;font-size:12.5px;color:#6E1E2B}
-.m .mail{margin:0 0 14px;font-family:'Courier Prime',monospace;font-size:14px;color:#6E1E2B;user-select:all;-webkit-user-select:all;word-break:break-all}
-.m .chn .tag{font-family:'Courier Prime',monospace;font-weight:700;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#6E1E2B}
-.m .qa{padding:28px 24px;color:#f6f1e8}
+.m .sub{margin:-6px 0 14px;font-family:'Courier Prime',monospace;font-size:12.5px;color:#5a1626}
+.m .mail{margin:0 0 14px;font-family:'Courier Prime',monospace;font-size:14px;color:#5a1626;user-select:all;-webkit-user-select:all;word-break:break-all}
+.m .chn .tag{font-family:'Courier Prime',monospace;font-weight:700;font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:#5a1626}
+.m .qa{padding:28px 24px;color:#f3e8ee}
 .m .qa .qh{display:flex;align-items:flex-start;gap:14px}
-.m .qa .cb{position:relative;flex:none;width:22px;height:22px;margin-top:6px;box-sizing:border-box;border:2px solid #f6f1e8;border-radius:4px}
-.m .qa.open .cb::after{content:'';position:absolute;left:5px;top:0;width:6px;height:12px;border:solid #f6f1e8;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.m .qa .q{display:block;font-family:'EB Garamond',serif;font-weight:500;font-size:29px;line-height:1.16;color:#fffaf0}
-.m .qa .a{display:block;white-space:pre-line;margin:14px 0 0 36px;font-family:'EB Garamond',serif;font-size:19px;line-height:1.35;color:#fffaf0}
-.m .back{font-family:'EB Garamond',serif;font-size:19px;color:#6E1E2B;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.m .qa .cb{position:relative;flex:none;width:22px;height:22px;margin-top:6px;box-sizing:border-box;border:2px solid #f3e8ee;border-radius:4px}
+.m .qa.open .cb::after{content:'';position:absolute;left:5px;top:0;width:6px;height:12px;border:solid #f3e8ee;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.m .qa .q{display:block;font-family:'EB Garamond',serif;font-weight:500;font-size:29px;line-height:1.16;color:#f3e8ee}
+.m .qa .a{display:block;white-space:pre-line;margin:14px 0 0 36px;font-family:'EB Garamond',serif;font-size:19px;line-height:1.35;color:#f3e8ee}
+.m .back{font-family:'EB Garamond',serif;font-size:19px;color:#5a1626;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 /* ---- laptop: the design system (tokens.css, components.css). Everything is scoped to .fold. ---- */
 .fold{position:relative;height:100vh;overflow:hidden;background:var(--mauve);color:var(--bordeaux)}
@@ -216,14 +216,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #6E1E2B;outline-offset:-4
 <h2>Where to find me</h2>
 <p class="mail">kritikaupadhyay2001@gmail.com</p>
 <div class="list sq">
-{channels.map((c) => <a class="z chn" data-cur="nav" data-copy={c.copy} href={c.href} aria-label={`${c.name}: ${c.btn}`} style="background: #f6f1e8" {...ext(c.href)}><span class="ov" aria-hidden="true"><span class="btn">{c.btn}</span></span><span class="ic" aria-hidden="true"><Fragment set:html={big(c.svg)} /></span><span class="tag">{c.name}</span></a>)}
+{channels.map((c) => <a class="z chn" data-cur="nav" data-copy={c.copy} href={c.href} aria-label={`${c.name}: ${c.btn}`} style="background: #f3e8ee" {...ext(c.href)}><span class="ov" aria-hidden="true"><span class="btn">{c.btn}</span></span><span class="ic" aria-hidden="true"><Fragment set:html={big(c.svg)} /></span><span class="tag">{c.name}</span></a>)}
 </div>
 <h2>FAQs</h2>
 <p class="sub">What people usually ask me on our first call</p>
 <div class="list">
 {faqs.map((f) => <button class="z qa" type="button" aria-expanded="false" style={`background: ${T}`}><span class="qh"><i class="cb" aria-hidden="true"></i><span class="q">{f.q}</span></span><span class="a">{f.a}</span></button>)}
 </div>
-<div class="strip" aria-hidden="true">{['laptop', 'phone', 'conversation'].map((k) => <span class={ART[k].dark ? 'art dk' : 'art'} style={`background: ${ART[k].dark ? '#6E1E2B' : '#f6f1e8'}`}><img src={ART[k].src} alt="" loading="lazy" decoding="async"></span>)}</div>
+<div class="strip" aria-hidden="true">{['laptop', 'phone', 'conversation'].map((k) => <span class={ART[k].dark ? 'art dk' : 'art'} style={`background: ${ART[k].dark ? '#5a1626' : '#f3e8ee'}`}><img src={ART[k].src} alt="" loading="lazy" decoding="async"></span>)}</div>
 </main>
 
 <div id="consent" role="dialog" aria-label="Cookie choice" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; max-width: 360px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #141319; border: 1px solid #3A3842; box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: #C9CDD5">
