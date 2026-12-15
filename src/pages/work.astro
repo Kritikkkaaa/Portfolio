@@ -92,6 +92,17 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; -webkit-user-drag: none; }
     .ww-print:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
   .ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+  /* phone: text first, then the card rising from the bottom with the next one peeking in from the right */
+  @media (max-width: 700px) {
+    .ww { --ww-pad: 20px; --ww-print: min(62vw, 280px); }
+    .ww-top { padding-top: 18px; }
+    .ww-top h1 { font-size: 38px; margin-top: 12px; }
+    .ww-headrow { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .ww-btns { transform: none; flex-wrap: wrap; gap: 10px 18px; }
+    .ww-text { width: 100%; margin-top: 0; }
+    .ww-row .ww-title { font-size: clamp(24px, 7vw, 30px); }
+    .ww-row .ww-desc { font-size: 16px; margin: 10px 0 18px; }
+  }
 </style>
 
 <script>
@@ -183,17 +194,25 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   function render() {
     const W = innerWidth, H = innerHeight;
     const rowH = H * 0.5;
-    const R = Math.max(W * 0.95, 620);
-    const cx = W * 0.7;
+    const phone = W <= 700;
+    const R = phone ? W * 1.88 : Math.max(W * 0.95, 620);
+    const cx = phone ? W * 0.5 : W * 0.7;
     const printH = prints[0].offsetHeight;
-    // the centre print fills the space between the title and the bottom bar
-    const rowTop = h1.getBoundingClientRect().bottom + Math.max(40, H * 0.09);
     const titleH = Math.max(...rows.map((r) => r.offsetHeight));
-    const free0 = rowTop, free1 = H - 40;
-    // 0.86: the centre print sits a little smaller than the free space, with room around it
-    const sC = Math.max(0.7, Math.min(1.6, (free1 - free0) / printH) * 0.92);
-    const sSide = Math.min(sC, 1) * 0.96;
-    const cy = rowTop + printH * sC / 2 + R;
+    let rowTop: number, sC: number, sSide: number, cy: number;
+    if (phone) {
+      // text under the header, the card below the text; it may run off the bottom edge
+      rowTop = (document.querySelector('.ww-top') as HTMLElement).getBoundingClientRect().bottom + 22;
+      sC = 1; sSide = 0.92;
+      cy = rowTop + titleH + 22 + printH / 2 + R;
+    } else {
+      // the centre print fills the space between the title and the bottom bar
+      rowTop = h1.getBoundingClientRect().bottom + Math.max(40, H * 0.09);
+      const free0 = rowTop, free1 = H - 40;
+      sC = Math.max(0.7, Math.min(1.6, (free1 - free0) / printH) * 0.92);
+      sSide = Math.min(sC, 1) * 0.96;
+      cy = rowTop + printH * sC / 2 + R;
+    }
 
     rows.forEach((el, i) => {
       const d = i - pos;
