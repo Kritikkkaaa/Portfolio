@@ -140,7 +140,7 @@ html,body{overscroll-behavior:none}
       e.style.opacity=Math.max(0,Math.min(1,(t-.3-i*.06)/.9));
     });
     raf=requestAnimationFrame(ringFrame);}
-  function startRings(){els.forEach(function(e){e.classList.remove('fly');e.classList.add('loop');e.style.opacity=0;});t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(ringFrame);}
+  function startRings(){els.forEach(function(e){e.classList.remove('fly','dim','live','scrolling');e.classList.add('loop');e.style.opacity=0;});t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(ringFrame);}
   function stopRings(){cancelAnimationFrame(raf);raf=null;els.forEach(function(e){e.classList.remove('loop');});}
 
   // 2. the grid: 3 rows, 6 columns on screen; more columns run off to the right and scroll sideways. Gap kept above the bar.
