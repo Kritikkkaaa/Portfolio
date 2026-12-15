@@ -482,8 +482,8 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 
 #th .th-bg{position:absolute;inset:0;background:url(/desk/damask.jpg) 0 0/360px auto repeat}
 #th .th-wash{position:absolute;inset:0;background:rgba(243,232,238,.82)}
-#th .th-h{position:absolute;left:8vw;top:50%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
-#th .th-h .ln{display:block;position:relative;padding:.14em 0 .2em;margin:-.14em 0 .2em}
+#th .th-h{position:absolute;left:8vw;top:45%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
+#th .th-h .ln{display:block;position:relative;padding:.14em 0 .2em;margin:-.14em 0 0}
 #th .ln.rolling{overflow:clip}
 #th .ln .cur,#th .ln .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
 #th .ln .nx{position:absolute;left:0;top:100%;padding-top:.14em}
@@ -532,8 +532,31 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th.nav-open .th-menu .li:nth-child(1){transition-delay:.28s}
 #th .th-menu .ph-only{display:none}
 #th .th-loop{position:absolute;right:48px;bottom:40px;z-index:3;width:250px;height:250px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#th .th-loop{overflow:hidden}
-#th .th-loop video{display:block;width:170%;height:170%;margin:-35%;max-width:none;object-fit:fill;filter:url(#th-ink);pointer-events:none}
+/* "message from Kritika" in her handwriting: "message from" sits on the top edge of the animation's frame, ending at its top-right corner; "Kritika" hangs down the right edge. Only while the animation rests. The frame is inset 11% inside the box. */
+#th .th-tag{--s:250px;position:absolute;right:48px;bottom:40px;width:var(--s);height:var(--s);z-index:3;pointer-events:none}
+#th .th-tag span{position:absolute;white-space:nowrap;font:400 calc(var(--s) * .12)/1 'Kritika Hand',Marcellus,cursive;color:#2f55e0;opacity:1;transition:opacity .5s ease 1.6s}
+#th .th-tag .tm{right:11%;bottom:calc(89% + 3px)}
+#th .th-tag .tk{left:calc(89% + 3px);top:11%;writing-mode:vertical-rl}
+#th.note-open .th-tag span{opacity:0;transition:opacity .25s ease}
+#th .th-loop{overflow:hidden;transition:transform 1.4s cubic-bezier(.65,0,.35,1) 1.1s}
+#th.note-open .th-loop{transition:transform 1.8s cubic-bezier(.65,0,.35,1);z-index:6}
+#th .th-h,#th .th-nb{transition:translate 1.4s cubic-bezier(.65,0,.35,1) 1.1s,opacity .35s ease}
+#th.note-open .th-h,#th.note-open .th-nb{translate:0 -125vh;transition-delay:0s}
+/* the open page: a slot for the animation, the handwritten note under it, the social icons last */
+#th .th-open{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g,22px);padding:4vh 5vw;box-sizing:border-box;pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
+#th.note-open .th-open{visibility:visible;transition:visibility 0s 0s}
+#th .th-slot{flex:none;width:var(--v,300px);height:var(--v,300px)}
+#th .th-nt{flex:none;width:min(100%,540px);font:400 var(--f,20px)/1.4 'Kritika Hand',Marcellus,cursive;color:#2f55e0;opacity:0;transition:opacity .3s ease}
+#th .th-nt p{margin:0 0 .8em}#th .th-nt p:last-child{margin:0}
+#th.note-open .th-nt{opacity:1;transition:opacity .8s ease 1.9s}
+#th .th-soc{flex:none;display:flex;gap:14px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#th.note-open .th-soc{opacity:1;pointer-events:auto;transition:opacity .7s ease 2.7s}
+#th .th-soc a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;color:var(--bd);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
+#th .th-soc a:hover,#th .th-soc a:focus-visible{transform:translateY(-6px);filter:drop-shadow(0 8px 8px rgba(70,20,30,.25))}
+#th .th-soc a:focus-visible{outline:2px solid var(--bd);outline-offset:4px}
+#th .th-soc svg{width:34px;height:34px}
+@media (prefers-reduced-motion: reduce){#th .th-h,#th .th-nb,#th .th-loop,#th .th-nt,#th .th-soc{transition-duration:.01s !important;transition-delay:0s !important}}
+#th .th-loop video{display:block;width:128%;height:128%;margin:-14%;max-width:none;object-fit:fill;filter:url(#th-ink);pointer-events:none}
 #th .th-loop:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
 
 @media (prefers-reduced-motion: reduce){#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
@@ -562,6 +585,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   .lw.pfocus .it:not(.pf){opacity:.22}
   .lw.pfocus .it.pf{z-index:60 !important;filter:drop-shadow(0 18px 30px rgba(20,4,8,.5))}
   #th .th-loop{right:18px;bottom:22px;width:150px;height:150px}
+  #th .th-tag{--s:150px;right:18px;bottom:22px}
 }</style>
 <Analytics />
 </head>
@@ -629,7 +653,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
 <nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="th-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .353  0 0 0 0 .086  0 0 0 0 .149  -1.6 0 0 0 1.3"/></filter></svg>
-<button class="th-loop" id="th-loop" type="button" aria-label="Pause the animation"><video src="/work-river/idea-loop.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></button>
+<div class="th-tag" aria-hidden="true"><span class="tm">message from</span><span class="tk">Kritika</span></div>
+<button class="th-loop" id="th-loop" type="button" aria-label="Open the note" aria-expanded="false"><video src="/work-river/idea-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></button>
+<div class="th-open" id="th-open"><div class="th-slot" id="th-slot"></div><div class="th-nt" id="th-nt"><p>Hey, I am Kritika!</p><p>Every portfolio has a story, and this is mine.</p><p>Take a look around, see what you like. Skim over the rest. And when you are done, we can chat on X about the weather. ;)</p><p>I am glad you came. See ya!</p></div><div class="th-soc" id="th-soc"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div></div>
 
 </div>
 <div id="edge" aria-hidden="true"></div>
@@ -1034,13 +1060,34 @@ function turnEase(x){
     land.style.transition='none';land.classList.remove('leaving');root.classList.add('land-on');void land.offsetWidth;land.style.transition='';mount();};
   if(root.classList.contains('land-on'))mount();
 })();
-// the loop at the bottom right: it plays on its own; a click pauses it and another click resumes it
+// the animation at the bottom right sits still on one frame; a click floats it to the centre, the handwritten note appears under it, then the social icons, and it plays.
+// clicking the animation pauses and resumes it; clicking anywhere else, or Esc, puts everything back.
 (function(){
-  var b=document.getElementById('th-loop'),v=b&&b.querySelector('video');if(!v)return;
-  function sync(){b.setAttribute('aria-label',v.paused?'Play the animation':'Pause the animation')}
-  b.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
+  var home=document.getElementById('th'),b=document.getElementById('th-loop'),v=b&&b.querySelector('video'),slot=document.getElementById('th-slot'),nt=document.getElementById('th-nt'),so=document.getElementById('th-soc'),ov=document.getElementById('th-open');
+  if(!home||!v||!slot)return;
+  var open=false,tm=0,STILL=.6;
+  function still(){try{v.currentTime=STILL}catch(e){}}
+  if(v.readyState>=2)still();else v.addEventListener('loadeddata',function(){if(!open)still()},{once:true});
+  // size the stack to the screen, then glide the animation from where it rests into its slot
+  function place(instant){
+    var H=innerHeight,W=innerWidth,t=b.style.transition;if(instant){b.style.transition='none';b.style.transform=''}
+    var f=Math.max(15,Math.min(22,H*.026)),g=Math.max(12,Math.min(26,H*.03));
+    ov.style.setProperty('--f',f+'px');ov.style.setProperty('--g',g+'px');
+    var avail=H-H*.16-nt.offsetHeight-so.offsetHeight-2*g;
+    ov.style.setProperty('--v',Math.round(Math.max(130,Math.min(avail,430,W*.8)))+'px');
+    var r=b.getBoundingClientRect(),s=slot.getBoundingClientRect(),k=s.width/r.width;
+    b.style.transform='translate('+(s.left+s.width/2-(r.left+r.width/2))+'px,'+(s.top+s.height/2-(r.top+r.height/2))+'px) scale('+k+')';
+    if(instant){void b.offsetWidth;b.style.transition=t}}
+  function set(o){open=o;home.classList.toggle('note-open',o);b.setAttribute('aria-expanded',o?'true':'false');clearTimeout(tm);
+    if(o){place();b.setAttribute('aria-label','Pause the animation');
+      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(function(){var p=v.play();if(p&&p.catch)p.catch(function(){})},2100)}
+    else{b.style.transform='';v.pause();still();b.setAttribute('aria-label','Open the note')}}
+  function sync(){if(open)b.setAttribute('aria-label',v.paused?'Play the animation':'Pause the animation')}
   v.addEventListener('play',sync);v.addEventListener('pause',sync);
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+  b.addEventListener('click',function(e){e.stopPropagation();if(!open){set(true);return}if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
+  document.addEventListener('click',function(e){if(open&&!(e.target.closest&&e.target.closest('#th-loop,.th-soc a')))set(false)});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
+  addEventListener('resize',function(){if(open)place(true)});
 })();
 // the headline: every 10 seconds the three lines roll up like a slot machine into a new statement; the stickers (About, Work, Contact) travel with their lines
 (function(){
@@ -1051,8 +1098,8 @@ function turnEase(x){
   // a line is words and @A/@W/@C stickers, in the order they sit on the line
   var S=[
     [['I','@A','turn hesitations into'],['messages','@W','people'],['trust.','@C']],
-    [['I','@A','analyse'],['customer data','@W','to'],['drive conversions.','@C']],
-    [['I','@A','experiment with'],['content to','@C','build an'],['audience.','@W']]];
+    [['I','@A','analyse'],['customer','@W','data to'],['drive conversions.','@C']],
+    [['I','@A','experiment with'],['content','@W','to build'],['an audience.','@C']]];
   function html(line){
     return line.map(function(p){return p.charAt(0)==='@'&&p.length===2?K[p.charAt(1)]:p}).join('')}
   function label(st){return st.map(function(l){return l.filter(function(p){return p.charAt(0)!=='@'||p.length!==2}).join(' ')}).join(' ').replace(/\s+/g,' ')}
@@ -1073,7 +1120,7 @@ function turnEase(x){
     setTimeout(function(){busy=false},still?50:1400)}
   // count only quiet seconds: not during the intro, not while the note or menu is open, not in a hidden tab
   setInterval(function(){
-    if(busy||document.hidden||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
+    if(busy||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
     if(++secs>=10){secs=0;swap()}},1000);
   window.__headSwap=swap;
 })();
