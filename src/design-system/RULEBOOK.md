@@ -4,6 +4,7 @@
 - Bordeaux background highlights the most important thing.
 - Mauve is for everything else.
 - Anything clickable is always grey, so people get used to it.
+- Handwriting is ink blue on mauve and light blue (`--ink-light`, #9fb4ff) on bordeaux, because ink blue is hard to read on bordeaux. Put `.on-bordeaux` on the bordeaux block and the note turns light blue by itself.
 
 ## 2. Type
 - Readability and formatting decide the text size.
@@ -21,8 +22,8 @@
 | Label above a block, small caps (Marcellus) | `.t-label` | 15px | later |
 | Caption under a number or a card (Figtree) | `.t-caption` | 15px | later |
 | Pill (Marcellus) | `.pill` | 16px | 16px |
-| Handwriting large (Kritika Hand, ink blue) | `.note.hand-l` | 26px | 22px |
-| Handwriting medium (Kritika Hand, ink blue) | `.note.hand-m` | 20px | 18px |
+| Handwriting large (Kritika Hand, ink blue; light blue on bordeaux) | `.note.hand-l` | 26px | 22px |
+| Handwriting medium (Kritika Hand, ink blue; light blue on bordeaux) | `.note.hand-m` | 20px | 18px |
 | Buttons (Marcellus) | `.kbtn`, `.li` / `-sm` | 18px / 15px | same |
 
 - Laptop sizes are for a 1440px wide window. Headings, numbers, descriptions, labels and captions scale with the window down to 80% at 1100px, so a page never needs its own scaling. Handwriting, pills and buttons stay fixed.

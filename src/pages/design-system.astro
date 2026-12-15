@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
 <style is:inline>
 @font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
-:root{--bordeaux:#5a1626;--mauve:#f3e8ee;--slate:#333a45;--ink:#3d6bff;--cream:#f6f1e8;
+:root{--bordeaux:#5a1626;--mauve:#f3e8ee;--slate:#333a45;--ink:#3d6bff;--ink-light:#9fb4ff;--cream:#f6f1e8;
   --head:Marcellus,Georgia,serif;--body:Figtree,system-ui,sans-serif;--hand:'Kritika Hand',Marcellus,cursive}
 *{box-sizing:border-box}
 body{margin:0;background:var(--mauve);color:var(--bordeaux);font-family:var(--body);font-size:16px;line-height:1.5}
@@ -181,7 +181,7 @@ h2{font-size:30px;margin:56px 0 4px;padding-top:24px;border-top:1px solid rgba(9
 .kbtn:hover{transform:translate(-2px,-2px);box-shadow:calc(var(--o) + 2px) 0 0 var(--sh),0 calc(var(--o) + 2px) 0 var(--sh),calc(var(--o) + 2px) calc(var(--o) + 2px) 0 var(--sh)}
 .kbtn:active,.kbtn.is-pressed{transform:translate(var(--o),var(--o));box-shadow:0 0 0 0 var(--sh)}
 .kbtn:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
-.kbtn-sm{--o:3px;min-height:38px;padding:8px 18px;font-size:15px}
+.kbtn-sm{--o:3px;min-height:32px;padding:4px 16px;font-size:15px}
 @media (prefers-reduced-motion:reduce){.kbtn{transition:none}}
 .li{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--slate);text-decoration:none;padding:4px 2px 8px;outline:none;cursor:pointer}
 .li-sm{font-size:15px;gap:6px}
@@ -247,6 +247,7 @@ h2{font-size:30px;margin:56px 0 4px;padding-top:24px;border-top:1px solid rgba(9
 .eyebrow{font-family:var(--head);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .desc{font-family:var(--body);font-size:20px;margin:0;max-width:34em}
 .note{font-family:var(--hand);font-size:26px;line-height:1.3;color:var(--ink)}
+.on-bordeaux .note{color:var(--ink-light)}
 .stoplbl{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:26px;color:var(--slate)}
 .arrow{font-family:var(--head);font-size:20px;color:var(--slate)}
 .back{font-family:var(--head);font-size:19px;color:var(--slate);text-decoration:none}
@@ -264,7 +265,7 @@ svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round
 <section class="pane" id="p-foundation">
 <h1>Foundation</h1>
 <h3 class="grp">Colours</h3>
-<div class="sw"><div class="swc"><div class="chip" style="background:#5a1626"></div><b>Bordeaux</b><span><code>#5a1626</code></span><span>Text on mauve, backgrounds, cards</span></div><div class="swc"><div class="chip" style="background:#f3e8ee"></div><b>Mauve</b><span><code>#f3e8ee</code></span><span>Page background, text on bordeaux</span></div><div class="swc"><div class="chip" style="background:#333a45"></div><b>Slate</b><span><code>#333a45</code></span><span>Buttons and clickable items only</span></div><div class="swc"><div class="chip" style="background:#3d6bff"></div><b>Ink blue</b><span><code>#3d6bff</code></span><span>Handwriting and arrows only</span></div><div class="swc"><div class="chip" style="background:#f6f1e8"></div><b>Cream</b><span><code>#f6f1e8</code></span><span>Text on grey buttons</span></div></div>
+<div class="sw"><div class="swc"><div class="chip" style="background:#5a1626"></div><b>Bordeaux</b><span><code>#5a1626</code></span><span>Text on mauve, backgrounds, cards</span></div><div class="swc"><div class="chip" style="background:#f3e8ee"></div><b>Mauve</b><span><code>#f3e8ee</code></span><span>Page background, text on bordeaux</span></div><div class="swc"><div class="chip" style="background:#333a45"></div><b>Slate</b><span><code>#333a45</code></span><span>Buttons and clickable items only</span></div><div class="swc"><div class="chip" style="background:#3d6bff"></div><b>Ink blue</b><span><code>#3d6bff</code></span><span>Handwriting on mauve, and arrows</span></div><div class="swc"><div class="chip" style="background:#9fb4ff"></div><b>Light blue</b><span><code>#9fb4ff</code></span><span>Handwriting on bordeaux</span></div><div class="swc"><div class="chip" style="background:#f6f1e8"></div><b>Cream</b><span><code>#f6f1e8</code></span><span>Text on grey buttons</span></div></div>
 <h3 class="grp">Button shades</h3>
 <div class="sw"><div class="swc"><div class="chip" style="background:#5a6270"></div><b>Button on bordeaux</b><span><code>#5a6270</code></span><span>Grey button fill on bordeaux</span></div><div class="swc"><div class="chip" style="background:#12151b"></div><b>Button shadow</b><span><code>#12151b</code></span><span>Hard shadow under buttons</span></div></div>
 <h3 class="grp">Corners</h3>

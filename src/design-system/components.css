@@ -5,7 +5,7 @@
 .kbtn:hover{transform:translate(-2px,-2px);box-shadow:calc(var(--o) + 2px) 0 0 var(--sh),0 calc(var(--o) + 2px) 0 var(--sh),calc(var(--o) + 2px) calc(var(--o) + 2px) 0 var(--sh)}
 .kbtn:active,.kbtn.is-pressed{transform:translate(var(--o),var(--o));box-shadow:0 0 0 0 var(--sh)}
 .kbtn:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
-.kbtn-sm{--o:3px;min-height:38px;padding:8px 18px;font-size:15px}
+.kbtn-sm{--o:3px;min-height:32px;padding:4px 16px;font-size:15px}
 @media (prefers-reduced-motion:reduce){.kbtn{transition:none}}
 .li{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--slate);text-decoration:none;padding:6px 4px 10px;outline:none;cursor:pointer}
 /* the padding is part of the link, so the whole box around the words is clickable (2px more on every side than the text needs) */
@@ -81,4 +81,5 @@ svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round
 
 /* on a bordeaux background */
 .on-bordeaux .li{color:var(--mauve)}
+.on-bordeaux .note{color:var(--ink-light)}
 .on-bordeaux .proof{box-shadow:none}

@@ -1,0 +1,103 @@
+---
+// Archived 12 Dec 2026: the CD drive slide from /home (slide 2). Kept to reuse on the playground later.
+// Needs the YouTube IFrame API (loaded lazily by the script). Paste the CSS, the markup and the script back to restore it.
+---
+<style>
+/* 2. the CD drive: mauve body on the left, slate tray sliding out to the right; her CDs piled on the right.
+   Drag a disc anywhere; drop it on the tray and the tray slides shut and it plays. */
+.cdp{position:absolute;inset:0}
+/* the drive is drawn at 1.6x; the CDs stay their size. Tray and body sit in two
+   matching scaled layers so a loaded disc can slide between them (above the tray, under the body). */
+.drv{position:absolute;left:0;top:0;width:1512px;height:740px;transform-origin:0 0;transform:translate(-264px,-222px) scale(1.6);pointer-events:none;z-index:2}
+.drv.b{z-index:5}.drv>*{pointer-events:auto}
+.cdp .tray{position:absolute;left:500px;top:226px;width:270px;height:288px;border-radius:0 6px 6px 0;background:#f3e8ee;box-shadow:0 14px 26px rgba(20,4,8,.45);transition:transform .7s cubic-bezier(.65,0,.35,1);z-index:2}
+.cdp .tray::before{content:"";position:absolute;left:37px;top:46px;width:196px;height:196px;border-radius:50%;background:rgba(51,58,69,.1);box-shadow:inset 0 0 0 1px rgba(51,58,69,.12)}
+.cdp .tray::after{content:"";position:absolute;left:127px;top:136px;width:16px;height:16px;border-radius:50%;background:rgba(51,58,69,.25)}
+.cdp.shut .tray{transform:translateX(-260px)}
+.cdp .body{position:absolute;left:240px;top:200px;width:280px;height:340px;box-sizing:border-box;padding:26px 24px;display:flex;flex-direction:column;justify-content:center;border-radius:8px;background:#333a45;box-shadow:0 18px 34px rgba(20,4,8,.5);z-index:5;font-family:Figtree,system-ui,sans-serif;color:#f3e8ee}
+.cdp .slot{position:absolute;left:24px;right:24px;top:26px;height:8px;border-radius:2px;background:rgba(243,232,238,.14)}
+.cdp .scr{position:relative;margin-top:0;height:62px;box-sizing:border-box;padding:12px 14px;border-radius:4px;background:#f3e8ee;color:#333a45;font:500 14px/1.3 Figtree,system-ui,sans-serif}
+.cdp .scr .tt{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:14px}
+.cdp .scr .sb{margin:4px 0 0;font-size:11px;opacity:.7}
+.cdp .scr .led{position:absolute;right:10px;top:10px;width:7px;height:7px;border-radius:50%;background:#333a45;opacity:.2;transition:opacity .3s}
+.cdp.playing .scr .led{opacity:1}
+.cdp .pg{margin-top:16px;height:4px;border-radius:2px;background:rgba(243,232,238,.2);overflow:hidden}
+.cdp .pg i{display:block;height:100%;width:0;background:#f3e8ee}
+.cdp .tm{margin:8px 0 0;font:500 12px Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cdp .btns{display:flex;gap:8px;margin-top:22px}
+.cdp .btns button{flex:1;display:flex;align-items:center;justify-content:center;height:34px;padding:0;border:1px solid rgba(243,232,238,.35);border-radius:4px;background:none;color:#f3e8ee;font:500 12px Figtree,system-ui,sans-serif;cursor:pointer}
+.cdp .btns svg{width:20px;height:16px;fill:#f3e8ee}
+.cdp .btns button:hover,.cdp .btns button:focus-visible{background:rgba(243,232,238,.1)}
+.cdp .hint{position:absolute;left:620px;top:615px;margin:0;font-family:'Kritika Hand',cursive;font-size:22px;color:#9fb4ff;transition:opacity .4s;z-index:1}
+.cdp.shut .hint{opacity:0}
+.cd{position:absolute;left:0;top:0;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#f6f4f6 0,#cfd4db 55%,#ecdcf2 78%,#b7c1cd 100%);box-shadow:0 0 0 1px rgba(143,152,163,.8),0 8px 16px rgba(20,4,8,.4);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.cd::before{content:"";position:absolute;left:61px;top:61px;width:58px;height:58px;border-radius:50%;background:#efe9e4;box-shadow:0 0 0 1px #a9a9a9}
+.cd::after{content:"";position:absolute;left:79px;top:79px;width:22px;height:22px;border-radius:50%;background:#4a121f}
+.cd span{position:absolute;left:24px;right:24px;top:20px;text-align:center;font-family:'Kritika Hand',cursive;font-size:17px;line-height:1.05;pointer-events:none}
+.cd span small{display:inline;font-size:13px;margin-left:5px}
+.cd.drag{cursor:grabbing;transition:box-shadow .2s;box-shadow:0 0 0 1px rgba(143,152,163,.8),0 20px 30px rgba(20,4,8,.45)}
+.cd.in{transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.ytw{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+/* music notes in blue ink (ink-light, the handwriting colour on bordeaux) */
+.mn{position:absolute;font-style:normal;font-family:'EB Garamond',serif;line-height:1;color:#9fb4ff;pointer-events:none;z-index:6;opacity:0;animation:mn 3s ease-out forwards}
+@keyframes mn{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-180px) rotate(calc(var(--r) * -1))}}
+</style>
+
+<div class="slide" aria-roledescription="slide" aria-label="2 of 4: what I am listening to"><div class="cdp" data-cdp>
+<div class="drv"><div class="tray" data-tray></div></div>
+<div class="drv b"><div class="body"><div class="slot"></div>
+<div class="scr"><p class="tt" data-tt>insert a disc</p><p class="sb" data-sb>drag one into the tray</p><i class="led"></i></div>
+<div class="pg"><i data-pg></i></div><p class="tm" data-tm>0:00 / 0:30</p>
+<div class="btns"><button type="button" data-vd aria-label="Volume down"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5h4l5-4v14l-5-4H2z"/><path d="M13 7h6v2h-6z"/></svg></button><button type="button" data-vu aria-label="Volume up"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 5h4l5-4v14l-5-4H2z"/><path d="M13 7h6v2h-6z"/><path d="M15 5h2v6h-2z"/></svg></button><button type="button" data-ej aria-label="Eject" data-ejb><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M10 1l8 9H2z"/><path d="M2 12h16v3H2z"/></svg></button></div></div>
+</div>
+<p class="hint">drop a disc in the tray</p>
+<div class="ytw" aria-hidden="true"><div data-ytp></div></div>
+<div class="cd" data-cd data-t="stop the wedding" role="button" tabindex="0" aria-label="CD: stop the wedding"><span style="color:#3d6bff">stop the wedding</span></div><div class="cd" data-cd data-t="my moon my man" role="button" tabindex="0" aria-label="CD: my moon my man"><span style="color:#333a45">my moon my man<small>finneas</small></span></div><div class="cd" data-cd data-t="show girl" role="button" tabindex="0" aria-label="CD: show girl"><span style="color:#5a1626">show girl</span></div><div class="cd" data-cd data-t="thanks for coming" role="button" tabindex="0" aria-label="CD: thanks for coming"><span style="color:#3d6bff">thanks for coming</span></div><div class="cd" data-cd data-t="nicole kidman" role="button" tabindex="0" aria-label="CD: nicole kidman"><span style="color:#333a45">nicole kidman</span></div>
+</div></div>
+
+<script is:inline>
+(function(){var car=document;
+  // the CD drive: drag any disc anywhere; drop it on the open tray and the tray slides shut and it plays.
+  // eject slides it back out. No audio yet: each song's part comes from Kritika's links later (LEN is a placeholder).
+  var cp=car.querySelector('[data-cdp]');if(!cp)return;
+  var q=function(a){return cp.querySelector(a)},tray=q('[data-tray]'),LEN=30,pos=0,vol=60,vt,loaded=null,top=10;
+  // the part of each song that plays: [YouTube id, start s, end s]. Discs without a link yet run a silent 30s placeholder.
+  var SRC={'stop the wedding':['BVR3k32x9h0',140,180],'my moon my man':['W-87miXZXPg',28,77],'show girl':['WXAoY9PpFEo',51,76],'thanks for coming':['2P-SGVh2S2A',20,39],'nicole kidman':['h-zuG75Ds-w',10,40]},yt=null,ytOk=false,ytQ=[];
+  function withYT(cb){if(ytOk)return cb();ytQ.push(cb);if(ytQ.length>1)return;var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(prev)prev();yt=new YT.Player(q('[data-ytp]'),{width:1,height:1,playerVars:{playsinline:1,controls:0},events:{onReady:function(){ytOk=true;ytQ.splice(0).forEach(function(f){f()})},onStateChange:function(e){if(e.data===0&&cp.classList.contains('playing'))finish()}}})};var sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+  function src(){return loaded&&SRC[loaded.dataset.t]}
+  function finish(){pos=LEN;draw();open()}
+  function start(){var r=src();if(!r)return;withYT(function(){if(!cp.classList.contains('playing')||src()!==r)return;yt.setVolume(vol);yt.loadVideoById({videoId:r[0],startSeconds:r[1]+pos,endSeconds:r[2]})})}
+  function stop(){if(ytOk)yt.pauseVideo()}
+  var TRAY={x:752,y:370},PILE=[[1100,250,-6],[1120,310,5],[1095,370,-3],[1118,430,6],[1102,490,-4]];
+  var discs=[].slice.call(cp.querySelectorAll('[data-cd]'));
+  function place(d){d.style.transform='translate('+d._x+'px,'+d._y+'px) rotate('+d._r+'deg)'}
+  discs.forEach(function(d,k){d._x=PILE[k][0];d._y=PILE[k][1];d._r=PILE[k][2];d._home=PILE[k];d.style.zIndex=k+6;d.style.transition='none';place(d);d.offsetWidth;d.style.transition=''});
+  function fmt(x){x=Math.max(0,Math.floor(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')}
+  function draw(){q('[data-pg]').style.width=(pos/LEN*100)+'%';q('[data-tm]').textContent=fmt(pos)+' / '+fmt(LEN)}
+  function screen(t,sb){q('[data-tt]').textContent=t;q('[data-sb]').textContent=sb}
+  var shut=function(){return cp.classList.contains('shut')};
+  window.__cdPlaying=function(){return cp.classList.contains('playing')};
+  setInterval(function(){if(!cp.classList.contains('playing'))return;var r=src();if(r){if(ytOk&&yt.getPlayerState()===1)pos=Math.max(0,yt.getCurrentTime()-r[1])}else{pos+=.25;if(pos>=LEN){finish();return}}draw()},250);
+  // while a song plays, blue-ink music notes drift up from the right of the drive (the tray is shut, so that side is empty)
+  var reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setInterval(function(){if(reduceM||document.hidden||!cp.classList.contains('playing'))return;var n=document.createElement('i');n.className='mn';n.textContent=Math.random()<.5?'\u266A':'\u266B';n.style.left=(610+Math.random()*220)+'px';n.style.top=(330+Math.random()*120)+'px';n.style.setProperty('--dx',(Math.random()*120-60)+'px');n.style.setProperty('--r',(Math.random()*40-20)+'deg');n.style.fontSize=(26+Math.random()*16)+'px';cp.appendChild(n);setTimeout(function(){n.remove()},3200)},650);
+  function close(){cp.classList.add('shut');if(loaded){loaded.classList.add('in');loaded._x=TRAY.x-416;place(loaded);setTimeout(function(){if(loaded&&shut()){if(pos>=LEN){pos=0;draw()}cp.classList.add('playing');screen(loaded.dataset.t,'playing');start()}},700)}else screen('insert a disc','drag one into the tray')}
+  function open(){stop();cp.classList.remove('shut','playing');if(loaded){loaded.classList.add('in');loaded._x=TRAY.x;place(loaded);screen(loaded.dataset.t,'paused, tray open')}}
+  function home(d){d.classList.remove('in');d._x=d._home[0];d._y=d._home[1];d._r=d._home[2];d.style.zIndex=4;place(d);setTimeout(function(){d.style.zIndex=++top},500)}
+  function load(d){if(loaded&&loaded!==d)home(loaded);loaded=d;pos=0;var r0=SRC[d.dataset.t];LEN=r0?r0[2]-r0[1]:30;draw();d._x=TRAY.x;d._y=TRAY.y;d.style.zIndex=3;place(d);setTimeout(close,450)}
+  q('[data-ej]').addEventListener('click',function(){shut()?open():close()});
+  function setVol(v){vol=Math.max(0,Math.min(100,v));var t=q('[data-tm]');clearTimeout(vt);t.textContent='volume '+vol;if(ytOk)yt.setVolume(vol);vt=setTimeout(draw,1200)}
+  q('[data-vd]').addEventListener('click',function(){setVol(vol-10)});q('[data-vu]').addEventListener('click',function(){setVol(vol+10)});
+  discs.forEach(function(d){
+    var sx,sy,ox,oy,sc,on=false;
+    d.addEventListener('pointerdown',function(e){if(d===loaded&&shut())return;e.preventDefault();sc=cp.getBoundingClientRect().width/1512;sx=e.clientX;sy=e.clientY;ox=d._x;oy=d._y;on=true;
+      if(d===loaded){loaded=null;screen('insert a disc','drag one into the tray')}
+      d.classList.remove('in');d.classList.add('drag');d.style.zIndex=++top+20;d.setPointerCapture(e.pointerId)});
+    d.addEventListener('pointermove',function(e){if(!on)return;d._x=Math.max(90,Math.min(1290,ox+(e.clientX-sx)/sc));d._y=Math.max(90,Math.min(650,oy+(e.clientY-sy)/sc));place(d)});
+    function up(){if(!on)return;on=false;d.classList.remove('drag');d.style.zIndex=++top;
+      if(!shut()&&Math.abs(d._x-TRAY.x)<190&&Math.abs(d._y-TRAY.y)<190)load(d)}
+    d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+    d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(shut())open();setTimeout(function(){load(d)},shut()?0:50)}});
+  });
+})();
+</script>

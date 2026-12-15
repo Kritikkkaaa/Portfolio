@@ -8,6 +8,7 @@
   --mauve:#f3e8ee;      /* page background; text on bordeaux */
   --slate:#333a45;      /* buttons and clickable items, always */
   --ink:#3d6bff;        /* handwriting and arrows only */
+  --ink-light:#9fb4ff;  /* handwriting on a bordeaux background (ink blue is hard to read there) */
   --cream:#f6f1e8;      /* cards (proof card instead of white), text on grey buttons */
   --btn-on-bordeaux:#5a6270; /* grey button fill on a bordeaux background */
   --btn-shadow:#12151b; /* hard shadow under buttons */

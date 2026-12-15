@@ -1,0 +1,19 @@
+---
+// The envelope: flap, stamp, pocket and the four pieces (letter, polaroid, pressed lotus, lace). Styles live in pages/index.astro.
+const uid = 'lin' + Math.random().toString(36).slice(2, 7);
+const { NOTE, NOTE_HELLO, NOTE_ROLE, NOTE_TOP, NOTE_CTA, NOTE_SIGN, PROJECTS } = Astro.props;
+---
+<div class="lw" data-lw>
+<div class="ev-in"></div>
+<div class="ev-flap" aria-hidden="true">
+<div class="fc ff"><svg viewBox="0 0 560 211" preserveAspectRatio="none"><defs><pattern id={uid + "a"} patternUnits="userSpaceOnUse" width="560" height="340"><image href="/landing/letter-mauve.jpg" width="560" height="340" preserveAspectRatio="xMidYMid slice"/></pattern></defs><path d="M0 6Q0 0 6 0H554Q560 0 560 6L298 186Q280 198 262 186Z" fill="#efe1e8"/><path d="M0 6Q0 0 6 0H554Q560 0 560 6L298 186Q280 198 262 186Z" fill={`url(#${uid}a)`} opacity=".6" style="mix-blend-mode:multiply"/><path d="M0 6L262 186Q280 198 298 186L560 6" fill="none" stroke="rgba(90,22,38,.25)" stroke-width="1.2"/></svg><div class="st st-top"><span></span></div></div>
+<div class="fc fb"><svg viewBox="0 0 560 211" preserveAspectRatio="none"><defs><pattern id={uid + "b"} patternUnits="userSpaceOnUse" width="560" height="340"><image href="/landing/letter-mauve.jpg" width="560" height="340" preserveAspectRatio="xMidYMid slice"/></pattern></defs><path d="M0 6Q0 0 6 0H554Q560 0 560 6L298 186Q280 198 262 186Z" fill="#e6d2dc"/><path d="M0 6Q0 0 6 0H554Q560 0 560 6L298 186Q280 198 262 186Z" fill={`url(#${uid}b)`} opacity=".6" style="mix-blend-mode:multiply"/><path d="M0 6L262 186Q280 198 298 186L560 6" fill="none" stroke="rgba(90,22,38,.22)" stroke-width="1.2"/></svg><div class="st st-top"><span></span></div></div>
+</div>
+<div class="it inside let" data-it><p class="nt" aria-label={NOTE}><span class="hello">{NOTE_HELLO}</span>{NOTE_ROLE}{NOTE_TOP}<a href={PROJECTS}>{NOTE_CTA}</a></p><p class="sg">{NOTE_SIGN}</p></div>
+<div class="it inside pol" data-it><img src="/desk/postcard-me.jpg" alt="kritika smiling in glasses, in front of a maroon wall hung with old Bengaluru paintings"><p class="cap">day out with Ishh!<br>20 • 11 • 2026</p></div>
+<div class="it inside flo" data-it aria-hidden="true"></div>
+<div class="it inside lac" data-it aria-hidden="true"></div>
+<div class="ev-pocket" aria-hidden="true"><svg viewBox="0 0 560 340"><defs><pattern id={uid + "c"} patternUnits="userSpaceOnUse" width="560" height="340"><image href="/landing/letter-mauve.jpg" width="560" height="340" preserveAspectRatio="xMidYMid slice"/></pattern></defs><path class="fr" d="M6 0H554Q560 0 560 6V334Q560 340 554 340H6Q0 340 0 334V6Q0 0 6 0Z" fill="#f3e8ee"/><path class="fr" d="M6 0H554Q560 0 560 6V334Q560 340 554 340H6Q0 340 0 334V6Q0 0 6 0Z" fill={`url(#${uid}c)`} opacity=".6" style="mix-blend-mode:multiply"/><path class="fvc" d="M0 0L266 250Q280 262 294 250L560 0V334Q560 340 554 340H6Q0 340 0 334Z" fill="#f3e8ee"/><path class="fvc" d="M0 0L266 250Q280 262 294 250L560 0V334Q560 340 554 340H6Q0 340 0 334Z" fill={`url(#${uid}c)`} opacity=".6" style="mix-blend-mode:multiply"/><path class="fx" d="M0 6L262 186Q280 198 298 186L560 6M0 340L262 186M560 340L298 186" fill="none" stroke="rgba(90,22,38,.2)" stroke-width="1.2"/></svg></div>
+<div class="st st-bot" aria-hidden="true"><span></span></div>
+<button class="ev-hit" type="button" aria-label="Open the envelope" data-open></button>
+</div>

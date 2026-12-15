@@ -6,6 +6,7 @@
 // turned, the address becomes /home, so the desk always reads as /home.
 const { intro = true } = Astro.props;
 import Analytics from '../components/Analytics.astro';
+import Envelope from '../components/Envelope.astro';
 const PROJECTS = '/work'; // the new work page
 const JOURNEY = '/roadmap', COFFEE = '/recommendations', COVER = '/substack', PLAYGROUND = '/playground', LETSTALK = '/contact';
 const LINKEDIN = 'https://www.linkedin.com/in/kritika-upadhyay-2001/';
@@ -74,7 +75,7 @@ const NOTE = NOTE_HELLO + NOTE_ROLE + NOTE_TOP + NOTE_CTA + "\n" + NOTE_SIGN;
 <link rel="preload" as="image" href="/desk/traffic-pole.webp" type="image/webp">
 <link rel="preload" as="image" href="/desk/fries.webp" type="image/webp">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&amp;family=Caveat:wght@500&amp;family=Cinzel:wght@500;600&amp;family=Courier+Prime:wght@400;700&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
-<script is:inline define:vars={{ intro }}>window.__intro = intro; if (intro && location.hash !== '#desk') document.documentElement.classList.add('intro-on'); else if (intro) { try { history.replaceState(null, '', '/home'); } catch (e) {} }</script>
+<script is:inline define:vars={{ intro }}>window.__intro = intro; if (intro && location.hash !== '#desk') document.documentElement.classList.add('intro-on'); if (intro && location.hash !== '#desk' && matchMedia('(min-width: 768px) and (orientation: landscape)').matches) document.documentElement.classList.add('land-on'); else if (intro) { try { history.replaceState(null, '', '/home'); } catch (e) {} }</script>
 <style is:inline>
 html,body{margin:0;height:100%;overflow:hidden;background:#efe7d6}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -317,6 +318,195 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   .intro-on .m-intro{display:block}
   .intro-on,.intro-on body{overflow:hidden}
 }
+
+/* the envelope alone on the left page, in place of the postcard */
+.envpage{position:absolute;left:0;top:0;width:756px;height:982px}
+/* 1. the envelope: closed until the visitor opens it (the browser remembers). Open, it holds the polaroid (front), the letter,
+   the lace and a pressed lotus. Hover one and it comes to the front; click one and everything comes out to read. */
+.lw{position:absolute;left:385px;top:211px;width:560px;height:340px;perspective:1600px;transition:translate .8s cubic-bezier(.22,1,.36,1)}
+.lw.open{translate:0 90px}
+.lw *{box-sizing:border-box}
+.ev-in{position:absolute;inset:0;border-radius:6px;background:#dcc6d1 url(/landing/letter-mauve.jpg) center/cover;background-blend-mode:multiply;box-shadow:0 14px 30px rgba(20,4,8,.45)}
+.ev-pocket{position:absolute;inset:0;z-index:10;filter:drop-shadow(0 -2px 3px rgba(20,4,8,.16));pointer-events:none}
+.ev-pocket svg{display:block;width:100%;height:100%}
+.ev-flap{position:absolute;left:0;top:0;width:560px;height:211px;transform-origin:50% 0;transform-style:preserve-3d;z-index:13;transition:transform .7s cubic-bezier(.4,.1,.3,1),z-index 0s linear .26s;pointer-events:none}
+.ev-flap .fc{position:absolute;inset:0;backface-visibility:hidden}
+.ev-flap .fc svg{display:block;width:100%;height:100%;overflow:visible}
+.ev-flap .fb{transform:rotateX(180deg)}
+.lw.open .ev-flap{transform:rotateX(180deg);z-index:1}
+/* the lotus stamp seals the tip; opening tears it: the top half rides up with the flap, the bottom half stays on the envelope */
+.st{position:absolute;width:60px;height:72px;padding:5px;background:#fbf8f2;box-shadow:0 2px 5px rgba(20,4,8,.3)}
+.st span{display:block;width:100%;height:100%;background:url(/desk/lotus-stamp.jpg) center/cover}
+.st-top{left:250px;top:175px;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,100% 52%,88% 47%,76% 55%,63% 46%,50% 54%,37% 46%,24% 55%,12% 47%,0 53%)}
+.ev-flap .fb svg{transform:scaleY(-1)}
+.ev-flap .fb .st-top{top:2px;transform:rotate(-5deg)}
+.st-bot{left:250px;top:175px;z-index:11;transform:rotate(-5deg);clip-path:polygon(0 53%,12% 47%,24% 55%,37% 46%,50% 54%,63% 46%,76% 55%,88% 47%,100% 52%,100% 100%,0 100%);pointer-events:none}
+.lw.open .st-bot{transform:rotate(-5deg) translateY(72px)}
+.ev-hit{position:absolute;inset:0;z-index:14;padding:0;border:0;background:none;cursor:pointer;border-radius:6px}
+.lw.open .ev-hit{display:none}
+.lw:not(.open):hover .ev-flap,.lw:not(.open):hover .ev-in,.lw:not(.open):hover .ev-pocket,.lw:not(.open):hover .st-bot{translate:0 -6px}
+.ev-in,.ev-pocket,.ev-flap,.st-bot{transition-property:transform,z-index,translate;transition-duration:.7s,0s,.35s}
+.ev-in,.ev-pocket,.ev-flap,.st-bot,.it{will-change:transform}
+/* the contents: hidden inside while closed */
+.it{position:absolute;cursor:pointer;opacity:0;pointer-events:none;transform:translate(var(--x),calc(var(--y) + 170px)) rotate(var(--r));transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .3s,z-index 0s linear .45s;z-index:var(--z)}
+.lw.open .it{opacity:1;pointer-events:auto;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+/* all pieces move together: they rise after the flap on opening, spread out together, tuck back together */
+.lw.opening .it{transition:transform .8s cubic-bezier(.22,1,.36,1) .6s,opacity .4s .6s,z-index 0s}
+.lw.moving .it{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s,z-index 0s}
+.lw.moving.back .it{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .3s,z-index 0s .5s}
+.lw.open .it:hover{transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .3s,z-index 0s}
+.lw.open .it.inside:hover{z-index:8}.lw.open .it:not(.inside):hover{z-index:20}
+.lw.open:not(.out) .it:hover{transform:translate(var(--x),calc(var(--y) - 16px)) rotate(var(--r)) scale(1.03)}
+.lw.out .it:hover{transform:translate(var(--sx),calc(var(--sy) - 8px)) rotate(var(--sr)) scale(calc(var(--ss,1) * 1.03))}
+.lw.out .it{transform:translate(var(--sx),var(--sy)) rotate(var(--sr)) scale(var(--ss,1))}
+.it.inside{z-index:calc(var(--z))}
+.lw.out .it.inside{z-index:calc(var(--z) + 10)}
+.lw.out .it.inside:hover{z-index:30}
+.lw.out .it.inside.lac{z-index:12}.lw.out .it.inside.let{z-index:14}
+/* polaroid */
+.pol{left:0;top:0;width:320px;height:240px;padding:12px 12px 0;background:#fbf9f3;box-shadow:0 10px 18px rgba(20,4,8,.4);--x:14px;--y:-150px;--r:-7deg;--z:4;--i:0;--ri:3;--sx:455px;--sy:-150px;--sr:5deg}
+.pol img{display:block;width:296px;height:162px;object-fit:cover}
+.pol .cap{display:block;box-sizing:border-box;padding-top:11px;height:66px;margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:20px;line-height:1.1;color:#3d6bff;text-align:center}
+@font-face{font-family:'Kritika Hand';src:url(/fonts/MyHandwriting2.ttf) format('truetype');font-display:swap}
+/* letter: plain cream paper, the note in her handwriting (ink blue) */
+.let{left:0;top:0;width:520px;height:320px;padding:28px 34px;background:#f3e8ee;border-radius:2px;box-shadow:0 10px 18px rgba(20,4,8,.35);--x:20px;--y:-128px;--r:2deg;--z:3;--i:1;--ri:2;--sx:-250px;--sy:-150px;--sr:-5deg}
+.let .nt{position:relative;margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:16px;line-height:1.35;color:#2f55e0;white-space:pre-line}
+.let .nt .hello{font-size:1.4em;line-height:1.2}
+.let .nt a{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.let .sg{position:absolute;right:34px;bottom:24px;margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:18px;color:#2f55e0}
+/* lace: peeks out at the front, on the right */
+.lac{left:0;top:0;width:210px;height:319px;background:url(/desk/lace.webp) center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(20,4,8,.3));--x:350px;--y:-120px;--r:28deg;--z:5;--i:2;--ri:1;--sx:-290px;--sy:30px;--sr:-30deg;--ss:1}
+/* pressed lotus: sits on the envelope's rim, in front */
+.flo{left:0;top:0;width:150px;height:168px;background:url(/desk/pressed-lotus.webp) center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(20,4,8,.4));--x:300px;--y:-138px;--r:12deg;--z:3;--i:3;--ri:0;--sx:470px;--sy:105px;--sr:10deg;--ss:1.15}
+.lw.noanim *{transition:none !important}
+/* closing: all pieces slide down into the pocket together, then the front, flap and stamp close over them */
+.lw.closing .it{transition:transform .6s cubic-bezier(.4,0,.6,1),opacity .25s .4s,z-index 0s}
+.lw.closing .ev-flap{transition:transform .7s cubic-bezier(.4,.1,.3,1) .6s,z-index 0s linear .86s}
+.lw.closing .st-bot{transition-delay:.6s}
+.lw.closing .ev-pocket .fx,.lw.closing .ev-pocket .fr{transition-delay:.5s}
+.lw.closing{transition-delay:.6s}
+
+/* sealed: a full front with its X of seams. open: the front is cut in a wide V, so the pieces show through it */
+.ev-pocket .fx,.ev-pocket .fr{transition:opacity .35s .3s}
+.lw.open .ev-pocket .fx,.lw.open .ev-pocket .fr{opacity:0}
+
+.envpage .lw{left:98px;top:321px}
+/* spread out on the left page (Kritika's annotation): letter over the top of the envelope, pressed lotus top right,
+   polaroid on the right, lace lying across the bottom by the stamp */
+.envpage .let,.l-env .let{--sx:-60px;--sy:-215px;--sr:-4deg;--ss:.86}
+.envpage .lac,.l-env .lac{--sx:425px;--sy:-336px;--sr:14deg;--ss:.8}
+.envpage .pol,.l-env .pol{--sx:345px;--sy:45px;--sr:6deg;--ss:.86}
+.envpage .flo,.l-env .flo{--sx:120px;--sy:180px;--sr:10deg;--ss:1.05}
+
+/* ---------- landing: the letter on the maroon lotus page; flips to the stamped envelope, tears open, pieces come out, then it carries to the desk ---------- */
+#land{display:none;position:fixed;inset:0;z-index:40;background:#3a0f16;overflow:hidden;--head:Marcellus,Georgia,serif;--kc:1.4;--ks:1;--k:var(--kc);transition:opacity .6s ease}
+.land-on #land{display:block}
+.land-on .intro{display:none !important}
+#land.spread{--k:var(--ks)}
+#land.gone{opacity:0;pointer-events:none}
+#land.leaving{transform:translateY(-101%);transition:transform .95s cubic-bezier(.7,0,.2,1)}
+#land::before,#land::after{content:"";position:absolute;top:0;bottom:0;width:36%;background:url(/desk/lotus-wall.jpg) left center/cover no-repeat;filter:saturate(.82) brightness(.88) contrast(.96);pointer-events:none}
+#land::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+#land::after{right:0;transform:scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.l-stage{position:absolute;left:50%;top:50%;width:0;height:0;scale:var(--k);transition:scale 2s cubic-bezier(.45,0,.25,1),translate 2s cubic-bezier(.45,0,.25,1),transform 1.1s cubic-bezier(.5,.05,.2,1);z-index:1}
+#land.spread .l-stage{translate:0 calc(var(--k) * 70px)}
+.l-card{position:absolute;left:-280px;top:-170px;width:560px;height:340px;perspective:1800px}
+.l-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.5,.05,.2,1)}
+#land.flipped .l-flip{transform:rotateY(180deg)}
+.l-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.l-quote{background:#f3e8ee url(/landing/letter-mauve.jpg) center/cover no-repeat;border-radius:6px;box-shadow:0 14px 30px rgba(20,4,8,.45);display:flex;align-items:center;justify-content:center;padding:40px 56px;text-align:center;cursor:pointer;outline:none}
+.l-quote p{margin:0;font-family:'Kritika Hand',Marcellus,cursive;font-size:26px;line-height:1.3;color:#2f55e0}
+.l-quote{transition:box-shadow .35s ease,filter .35s ease}
+.l-quote:hover{box-shadow:0 20px 40px rgba(20,4,8,.55);filter:brightness(1.04)}
+.l-quote:focus-visible{box-shadow:0 0 0 3px #f3e8ee,0 14px 30px rgba(20,4,8,.45)}
+.l-env{transform:rotateY(180deg)}
+.l-env .lw{left:0;top:0}
+#land .l-open,#land .l-go{position:absolute;z-index:2;transition:opacity .6s ease}
+/* Click to open: centred, just above the letter's top edge. Click to continue: upper left of the page */
+#land .l-open{left:50%;transform:translateX(-50%);top:calc(50% - var(--kc) * 170px - 56px)}
+#land .l-go{left:21%;top:18%;opacity:0;pointer-events:none}
+#land.ready .l-go{opacity:1;pointer-events:auto}
+#land.flipped .l-open{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#land,#land *{transition:none !important}}
+/* the small secondary (underlined) button from the design system, scoped to the landing */
+#land .li{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-size:15px;letter-spacing:.03em;color:#f6f1e8;text-decoration:none;padding:4px 2px 8px;outline:none;cursor:pointer}
+#land .li::after{content:"";position:absolute;left:2px;right:2px;bottom:3px;height:1px;background:currentColor;pointer-events:none}
+#land .li.js::after{display:none}
+#land .li svg.wv{position:absolute;left:2px;bottom:-4px;height:12px;overflow:visible;pointer-events:none}
+#land .li svg.wv path{fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+#land .li:focus-visible{outline:2px solid #f6f1e8;outline-offset:3px}
+#land .li .w{display:inline-block;white-space:nowrap}
+#land .li .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.3}
+#land .li .r{display:block}
+#land .li .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+#land .li .dn .r{transform:translateY(-1.3em)}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-1.3em)}}
+@keyframes rollback{from{transform:translateY(-1.3em)}to{transform:translateY(0)}}
+#land .li.go .r{animation:roll .75s cubic-bezier(.3,.7,.2,1) calc(var(--i)*18ms) 1 backwards}
+#land .li.go .dn .r{animation-name:rollback}
+@media (prefers-reduced-motion:reduce){#land .li.go .r{animation:none}}
+
+/* ===== type home (desktop landscape): replaces the desk; phones and portrait keep the desk ===== */
+#th{display:none}
+@media (min-width: 768px) and (orientation: landscape){
+  #stage,#edge{display:none !important}
+  #th{display:block;position:fixed;inset:0;z-index:5;overflow:hidden;background:#f3e8ee;--bd:#5a1626;--sl:#333a45;font-family:Marcellus,Georgia,serif}
+}
+#th .th-bg{position:absolute;inset:0;background:url(/desk/damask.jpg) 0 0/360px auto repeat}
+#th .th-wash{position:absolute;inset:0;background:rgba(243,232,238,.82)}
+#th .th-h{position:absolute;left:8vw;top:50%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
+#th .th-h .ln{display:block;margin-bottom:.4em}
+#th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
+#th .th-c.near{margin:0 .42em 0 .06em}
+#th .th-c.mid{margin:0 .3em}
+#th .th-c img{display:block;height:100%;width:auto;transition:opacity .3s ease}
+#th .th-c:hover img,#th .th-c:focus-visible img{opacity:.28}
+#th .th-c:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:6px}
+/* hover: a small bordeaux label plate with a cream inner border, like a museum label */
+#th .th-c .tag{left:50%;top:50%;width:max-content;height:auto;z-index:3;transform:translate(-50%,-44%);filter:drop-shadow(0 8px 10px rgba(70,20,30,.25));transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+#th .th-c .tag .str,#th .th-c .tag .hole{display:none}
+#th .th-c .tag .tcard{position:static;left:auto;top:auto;width:auto;display:flex;align-items:baseline;gap:10px;padding:11px 18px;background:#5a1626;border-radius:2px;clip-path:none;text-align:left;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(246,241,232,.14);outline:1px solid rgba(246,241,232,.4);outline-offset:-5px}
+#th .th-c .tag b{font:400 12px Marcellus,Georgia,serif;letter-spacing:.12em;color:rgba(246,241,232,.62)}
+#th .th-c .tag .t{margin:0;font:400 15px Marcellus,Georgia,serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#f6f1e8}
+#th .th-c:hover .tag,#th .th-c:focus-visible .tag{opacity:1;transform:translate(-50%,-50%);animation:none}
+/* the secondary button, as in the design system (components.css .li): slate, underlined; letters roll on click, one crest runs along the line on hover */
+#th .li{--head:Marcellus,Georgia,serif;position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--sl);text-decoration:none;padding:6px 4px 10px;outline:none;cursor:pointer}
+#th .li::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:1px;background:currentColor;pointer-events:none}
+#th .li.js::after{display:none}
+#th .li svg.wv{position:absolute;left:4px;bottom:-2px;height:12px;overflow:visible;pointer-events:none}
+#th .li svg.wv path{fill:none;stroke:currentColor;stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+#th .li:focus-visible{outline:2px solid var(--bd);outline-offset:3px}
+#th .li .w{display:inline-block;white-space:nowrap}
+#th .li .c{display:inline-block;overflow:hidden;height:1.3em;margin-bottom:-.12em;vertical-align:top;line-height:1.3}
+#th .li .r{display:block}
+#th .li .r i{display:block;font-style:normal;height:1.3em;white-space:pre}
+#th .li .dn .r{transform:translateY(-1.3em)}
+#th .li.go .r{animation:roll .75s cubic-bezier(.3,.7,.2,1) calc(var(--i)*18ms) 1 backwards}
+#th .li.go .dn .r{animation-name:rollback}
+@media (prefers-reduced-motion:reduce){#th .li.go .r{animation:none}}
+#th .th-nb{position:absolute;right:56px;top:36px;z-index:6;width:48px;height:48px;border:0;background:none;padding:0 8px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px;cursor:pointer}
+#th .th-nb i{display:block;height:2.5px;background:var(--bd);border-radius:2px;transition:transform .3s ease,opacity .2s ease}
+#th.nav-open .th-nb i:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+#th.nav-open .th-nb i:nth-child(2){opacity:0}
+#th.nav-open .th-nb i:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+#th .th-nb:focus-visible{outline:2px solid var(--bd);outline-offset:3px;border-radius:4px}
+#th .th-menu{position:absolute;left:0;right:0;top:36px;height:48px;z-index:5;display:flex;justify-content:center;align-items:center;gap:clamp(40px,6vw,96px);pointer-events:none}
+#th .th-menu .li{opacity:0;transform:translateX(38vw);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+#th.nav-open .th-menu .li{opacity:1;transform:none;pointer-events:auto}
+#th.nav-open .th-menu .li:nth-child(3){transition-delay:0s}
+#th.nav-open .th-menu .li:nth-child(2){transition-delay:.14s}
+#th.nav-open .th-menu .li:nth-child(1){transition-delay:.28s}
+#th .th-letter{position:absolute;right:48px;bottom:40px;z-index:3;width:270px;height:164px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(70,20,30,.28));transition:transform .25s ease}
+#th .th-letter{perspective:700px}
+#th .th-letter svg{transform-style:preserve-3d}
+/* hover: one gentle flip, then a small label pops up above the letter */
+#th .th-letter:hover svg,#th .th-letter:focus-visible svg{animation:thflip 1.1s cubic-bezier(.45,.05,.25,1) 1}
+@keyframes thflip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+#th .th-letter .lab{position:absolute;left:50%;bottom:100%;margin-bottom:12px;transform:translate(-50%,6px);white-space:nowrap;padding:10px 18px;background:#5a1626;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(246,241,232,.14),0 8px 10px rgba(70,20,30,.2);outline:1px solid rgba(246,241,232,.4);outline-offset:-5px;font:400 14px Marcellus,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#f6f1e8;opacity:0;pointer-events:none;transition:opacity .25s ease .35s,transform .35s cubic-bezier(.2,.8,.2,1) .35s}
+#th .th-letter:hover .lab,#th .th-letter:focus-visible .lab{opacity:1;transform:translate(-50%,0)}
+#th .th-letter:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
+#th .th-letter svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion: reduce){#th .th-letter:hover svg{animation:none}#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
 </style>
 <Analytics />
 </head>
@@ -345,20 +535,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <div class="spine" aria-hidden="true"></div>
 
 <div class="lotus" aria-hidden="true"><div class="img"></div><div class="dim"></div><div class="shine"></div></div>
-<div class="card-wrap"><div class="card">
-<div class="rule" aria-hidden="true"></div>
-<figure class="photo"><img src="/desk/postcard-me.jpg" alt="kritika smiling in glasses, in front of a maroon wall hung with old Bengaluru paintings"></figure>
-<p class="note" data-note aria-label={NOTE}><span class="hello">{NOTE_HELLO}</span>{NOTE_ROLE}{NOTE_TOP}<a href={PROJECTS}>{NOTE_CTA}</a></p>
-<svg class="postmark" viewBox="0 0 120 70" aria-hidden="true">
-  <circle cx="84" cy="35" r="26"/><circle cx="84" cy="35" r="19"/>
-  <path id="pm" d="M62 35 a22 22 0 0 1 44 0" />
-  <text><textPath href="#pm" startOffset="6">POSTAL SERVICE</textPath></text>
-  <text x="73" y="39">BLR</text>
-  <path d="M0 24 q6 -4 12 0 t12 0 t12 0 t12 0 M0 35 q6 -4 12 0 t12 0 t12 0 t12 0 M0 46 q6 -4 12 0 t12 0 t12 0 t12 0"/>
-</svg>
-<div class="stamp" aria-hidden="true"><div class="pic"><span></span></div><span class="val">₹5</span></div>
-<p class="signoff">{NOTE_SIGN}</p>
-</div></div>
+<div class="envpage"><Envelope NOTE={NOTE} NOTE_HELLO={NOTE_HELLO} NOTE_ROLE={NOTE_ROLE} NOTE_TOP={NOTE_TOP} NOTE_CTA={NOTE_CTA} NOTE_SIGN={NOTE_SIGN} PROJECTS={PROJECTS} /></div>
 
 <a href={COFFEE} data-cur="nav" class="cut tile" data-id="coffee" aria-label="Recommendations" style="left: 1194px; top: 646px">
 <div class="box" style="transform: rotate(2deg)"><img src="/desk/fries.webp" alt="black-and-white collage hands holding a paper bag of golden fries"></div>
@@ -387,7 +564,32 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 
 </div>
 </div>
+<div id="th" class="th">
+<div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
+<h1 class="th-h" aria-label="I turn stories into concepts people remember.">
+<span class="ln" aria-hidden="true">I turn<a class="th-c near" href={PLAYGROUND} aria-label="Playground"><img src="/desk/traffic-pole.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>4</b><span class="t">Playground</span></span></span></a>stories<a class="th-c near" href={COVER} aria-label="Substack"><img src="/desk/typewriter.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>2</b><span class="t">Substack</span></span></span></a>into</span>
+<span class="ln" aria-hidden="true">concepts<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>1</b><span class="t">Work</span></span></span></a>people<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>3</b><span class="t">Contact</span></span></span></a></span>
+<span class="ln" aria-hidden="true">remember.<a class="th-c near" href={COFFEE} aria-label="Recommendations"><img src="/desk/fries.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><b>5</b><span class="t">Recommendations</span></span></span></a></span>
+</h1>
+<button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
+<nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a><a class="li" href={COVER}>Substack</a></nav>
+<button class="th-letter" id="th-letter" type="button" aria-label="Replay the welcome letter"><span class="lab" aria-hidden="true">Read my letter again?</span><svg viewBox="-6 -6 572 358" aria-hidden="true"><defs><linearGradient id="thf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76263b"/><stop offset="1" stop-color="#5f1a2d"/></linearGradient></defs>
+<path d="M6 0H554Q560 0 560 6V334Q560 340 554 340H6Q0 340 0 334V6Q0 0 6 0Z" fill="#5a1626"/>
+<path d="M0 340L262 186M560 340L298 186" stroke="#f3e8ee" stroke-opacity=".2" stroke-width="2" fill="none"/>
+<path d="M0 6Q0 0 6 0H554Q560 0 560 6L298 186Q280 198 262 186Z" fill="url(#thf)"/>
+<path d="M0 6L262 186Q280 198 298 186L560 6" fill="none" stroke="#f3e8ee" stroke-opacity=".32" stroke-width="2"/>
+<g transform="rotate(-5 280 211)"><rect x="250" y="175" width="60" height="72" fill="#fbf8f2"/><image href="/desk/lotus-stamp.jpg" x="255" y="180" width="50" height="62" preserveAspectRatio="xMidYMid slice"/></g></svg></button>
+</div>
 <div id="edge" aria-hidden="true"></div>
+<div id="land" class="land" role="dialog" aria-label="Welcome">
+<div class="l-stage"><div class="l-card"><div class="l-flip">
+<div class="l-face l-quote" role="button" tabindex="0" aria-label="Open the letter"><p>learning to say the quiet part out loud, one story at a time...</p></div>
+<div class="l-face l-env"><Envelope NOTE={NOTE} NOTE_HELLO={NOTE_HELLO} NOTE_ROLE={NOTE_ROLE} NOTE_TOP={NOTE_TOP} NOTE_CTA={NOTE_CTA} NOTE_SIGN={NOTE_SIGN} PROJECTS={PROJECTS} /></div>
+</div></div></div>
+<a class="li li-sm l-open" href="#" id="l-open">Click to open</a>
+<a class="li li-sm l-go" href="#" id="l-go">Click to continue</a>
+</div>
+
 
 <main class="ph">
 <section class="ph-l">
@@ -551,6 +753,7 @@ function turnEase(x){
     if (!raf) raf = requestAnimationFrame(loop);
   }
   function finish(){ done = true; root.classList.remove('intro-on'); if (window.__intro) { try { history.replaceState(null, '', '/home'); } catch (e) {} } }
+  window.__introDone = function(){ clearTimeout(fin); finish(); };
   function turn(){ if (done) return; clearTimeout(snap); start = 0; p = 1; render(true); clearTimeout(fin); fin = setTimeout(finish, reduce ? 0 : 1150); }
   // On the spread nothing scrolls: any scroll (or arrow key) pulls attention to the five cutouts instead. Each one
   // pulses for a second, one after another (Work 1, Substack 2, Contact 3, Playground 4, Recommendations 5).
@@ -568,6 +771,7 @@ function turnEase(x){
     })();
   }
   function push(d, dx){
+    if (root.classList.contains('land-on')) return;
     if (done) { if (!phone.matches && (d || dx)) nudge(); return; }
     if (p >= 1 && d >= 0) return;
     clearTimeout(fin);
@@ -597,6 +801,7 @@ function turnEase(x){
   }, { passive: true });
   M.addEventListener('click', turn);
   addEventListener('keydown', function(e){
+    if (root.classList.contains('land-on')) return;
     if (!done && /^(ArrowDown|PageDown| |Spacebar)$/.test(e.key) && !(e.target.closest && e.target.closest('button,a'))) { e.preventDefault(); turn(); return; }
     var dirs = { ArrowDown: [0, 1], PageDown: [0, 1], ' ': [0, 1], ArrowUp: [0, -1], PageUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], Home: [0, -1], End: [0, 1] };
     if (done && !phone.matches && dirs[e.key] && !(e.target.closest && e.target.closest('input,textarea'))) { e.preventDefault(); nudge(); }
@@ -623,5 +828,143 @@ function turnEase(x){
 </script>
 <script is:inline src="/kritikal-cursor.js" defer></script>
 <script is:inline src="/stack.js?v=2" defer></script>
+<script is:inline>
+// the envelope on the left page
+(function(){var car=document;
+  // the envelope: sealed on every page load; opens on click and stays open until the page is refreshed. Hover a piece to bring it to the front; click a piece to bring
+  // everything out to read, click again to tuck it all back.
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // run cb once, when el's transform transition ends (a timer is only the safety net: zero when motion is reduced)
+  function whenDone(el,cb){var fired=false,t;
+    var own=el.closest('[data-lw]'),g0=own&&own.__gen||0;
+    function go(){if(fired)return;fired=true;el.removeEventListener('transitionend',on);clearTimeout(t);if((own&&own.__gen||0)!==g0)return;cb()}
+    function on(e){if(e.target===el&&e.propertyName==='transform')go()}
+    el.addEventListener('transitionend',on);t=setTimeout(go,reduce?0:4000)}
+  function num(el,v){return parseFloat(getComputedStyle(el).getPropertyValue(v))||0}
+  [].slice.call(car.querySelectorAll('[data-lw]')).forEach(function(l){
+    var items=[].slice.call(l.querySelectorAll('[data-it]')),flap=l.querySelector('.ev-flap');
+    var lastIn=items.slice().sort(function(a,b){return num(b,'--i')-num(a,'--i')})[0];      // the last piece to move out
+    var lastBack=items.slice().sort(function(a,b){return num(b,'--ri')-num(a,'--ri')})[0];  // the last piece to tuck back in
+    // closed > opening > open > moving > out > moving > closing > closed. A click that arrives mid-way waits for the step to finish, then closes.
+    var st='closed',wantClose=false;
+    function tell(){l.dispatchEvent(new CustomEvent('lwstate',{detail:st}))}
+    l.__close=function(){close()};
+    l.__reset=function(){l.__gen=(l.__gen||0)+1;l.classList.add('noanim');l.classList.remove('opening','open','moving','out','back','closing');l.offsetWidth;l.classList.remove('noanim');st='closed';wantClose=false};
+    l.__force=function(){l.classList.add('noanim','open','out');l.offsetWidth;l.classList.remove('noanim');st='out'};
+    function next(){if(wantClose&&(st==='open'||st==='out')){wantClose=false;close()}}
+    function open(){if(st!=='closed')return;st='opening';l.classList.add('opening','open');
+      whenDone(lastIn,function(){l.classList.remove('opening');st='open';tell();next()})}
+    function spread(){if(st!=='open')return;st='moving';l.classList.add('moving','out');tell();
+      whenDone(lastIn,function(){l.classList.remove('moving');st='out';tell();next()})}
+    function shut(){st='closing';l.classList.add('closing');l.classList.remove('open');
+      whenDone(flap,function(){l.classList.remove('closing');st='closed';tell();next()})}
+    function close(){
+      if(st==='out'){st='moving';l.classList.add('moving','back');l.classList.remove('out');
+        whenDone(lastBack,function(){l.classList.remove('moving','back');shut()})}
+      else if(st==='open')shut();
+      else if(st!=='closed')wantClose=true}
+    l.querySelector('[data-open]').addEventListener('click',open);
+    items.forEach(function(it){it.addEventListener('click',function(e){if(e.target.closest('a'))return;e.stopPropagation();
+      if(st==='open')spread();else if(st==='out')close()})});
+    var pg=l.closest('.envpage');
+    if(pg)pg.addEventListener('click',function(e){if(e.target.closest('a,[data-open],[data-it]'))return;close()});
+  });
+})();
+</script>
+<script is:inline>
+// Landing: the letter (quote side) sits on the maroon lotus page. "Click to open" (or a click on the letter) flips it to the stamped side, the stamp tears and the
+// envelope opens and, a moment later, everything comes out by itself; then "Click to continue" shows, and after 15s it carries on by itself:
+// everything tucks back in, the envelope closes and flies to the closed letter at the bottom right of the type home. That letter replays it.
+(function(){
+  var root=document.documentElement,land=document.getElementById('land');
+  if(!land||!matchMedia('(min-width: 768px) and (orientation: landscape)').matches)return;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var flip=land.querySelector('.l-flip'),quote=land.querySelector('.l-quote'),lw=land.querySelector('[data-lw]'),stage=land.querySelector('.l-stage'),card=land.querySelector('.l-card'),go=document.getElementById('l-go'),th=document.getElementById('th-letter');
+  var started=false,finished=false,tGo,introDone=false;
+  function whenDone(el,cb){var fired=false,t;
+    function end(){if(fired)return;fired=true;el.removeEventListener('transitionend',on);clearTimeout(t);cb()}
+    function on(e){if(e.target===el&&e.propertyName==='transform')end()}
+    el.addEventListener('transitionend',on);t=setTimeout(end,reduce?0:3000)}
+  function size(){var w=innerWidth,h=innerHeight,kc=Math.min(1.7,w*.5/560,h*.55/340),ks=Math.min(kc,w*.92/840,h*.9/830);
+    land.style.setProperty('--kc',kc);land.style.setProperty('--ks',ks)}
+  size();addEventListener('resize',size);
+  // 1. flip to the stamped side, then 2. tear it open (the envelope's own open sequence)
+  function start(){if(started)return;started=true;
+    land.classList.add('flipped');
+    whenDone(flip,function(){land.classList.add('spread');lw.querySelector('[data-open]').click()})}
+  quote.addEventListener('click',start);
+  quote.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
+  document.getElementById('l-open').addEventListener('click',function(e){e.preventDefault();start()});
+  // 3. the pieces spread by themselves; then the button shows and a 15s countdown starts
+  lw.addEventListener('lwstate',function(e){
+    if(e.detail==='open')setTimeout(function(){lw.querySelector('[data-it]').click()},reduce?0:600);
+    if(e.detail==='moving')land.classList.add('spread');
+    if(e.detail==='out'){land.classList.add('ready');tGo=setTimeout(carryOn,reduce?0:15000)}});
+  go.addEventListener('click',function(e){e.preventDefault()});
+  // a click anywhere carries on once everything is out; clicking fast (3 in 1.2s) skips every step and goes straight home
+  var clicks=[];
+  land.addEventListener('click',function(e){
+    if(!root.classList.contains('land-on')||land.classList.contains('leaving'))return;
+    var now=Date.now();clicks=clicks.filter(function(t){return now-t<1200});clicks.push(now);
+    if(clicks.length>=3){e.preventDefault();e.stopPropagation();skipAll();return}
+    if(land.classList.contains('ready')&&!(e.target.closest&&e.target.closest('.nt a'))){e.preventDefault();e.stopPropagation();carryOn()}
+  },true);
+  function skipAll(){if(finished)return;finished=true;started=true;clearTimeout(tGo);land.classList.remove('ready');slideUp()}
+  // 4. carry on: everything tucks back in, the envelope closes, then it flies to the closed letter at the bottom right
+  function carryOn(){if(finished)return;finished=true;clearTimeout(tGo);land.classList.remove('ready');
+    lw.addEventListener('lwstate',function h(e){if(e.detail==='closed'){lw.removeEventListener('lwstate',h);setTimeout(slideUp,reduce?0:450)}});
+    lw.__close()}
+  function end(){
+    setTimeout(function(){root.classList.remove('land-on');if(!introDone){introDone=true;if(window.__introDone)window.__introDone();else root.classList.remove('intro-on')}},0)}
+  function slideUp(){land.classList.add('leaving');whenDone(land,end)}
+  function fly(){
+    if(!th||reduce){end();return}
+    var cr=card.getBoundingClientRect(),tr=th.getBoundingClientRect();
+    var k=parseFloat(getComputedStyle(land).getPropertyValue('--ks'))||1,ox=innerWidth/2,oy=innerHeight/2+70*k,r=tr.width/cr.width;
+    var vx=((cr.left+cr.width/2)-ox)/k,vy=((cr.top+cr.height/2)-oy)/k;
+    var dx=((tr.left+tr.width/2)-ox)/k-r*vx,dy=((tr.top+tr.height/2)-oy)/k-r*vy;
+    stage.style.transform='translate('+dx+'px,'+dy+'px) scale('+r+')';
+    whenDone(stage,end)}
+  // replay (the letter at the bottom right): reset the landing without animating back, then show it
+  window.__replayLand=function(){if(root.classList.contains('land-on'))return;
+    started=false;finished=false;clearTimeout(tGo);clicks=[];if(lw.__reset)lw.__reset();
+    stage.style.transition='none';flip.style.transition='none';land.style.transition='none';stage.style.transform='';
+    land.classList.remove('flipped','spread','ready','leaving');land.classList.add('gone');
+    root.classList.add('land-on');size();void land.offsetWidth;
+    stage.style.transition='';flip.style.transition='';land.style.transition='';land.classList.remove('gone');
+    var q=land.querySelector('.l-quote');if(q)q.focus({preventScroll:true})};
+  if(th)th.addEventListener('click',function(){window.__replayLand()});
+})();
+// type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
+(function(){
+  var t=document.getElementById('th'),b=document.getElementById('th-nb');if(!t||!b)return;
+  function set(o){t.classList.toggle('nav-open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  b.addEventListener('click',function(){set(!t.classList.contains('nav-open'))});
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+// the small secondary (underlined) button: letters roll on click, one crest runs along the line on hover (from the design system)
+(function(){
+  var NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('#land .li, #th .li').forEach(function(a){var i=0;a.setAttribute('aria-label',a.textContent.trim());
+    function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){if(!c.textContent.trim())return;var f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function(w){if(w===''||/^\s+$/.test(w)){if(w)f.appendChild(document.createTextNode(w));return}
+          var ws=document.createElement('span');ws.className='w';ws.setAttribute('aria-hidden','true');
+          Array.from(w).forEach(function(ch){var c1=document.createElement('span');c1.className='c'+(i%2?' dn':'');c1.style.setProperty('--i',i);
+            var r=document.createElement('span');r.className='r';r.innerHTML='<i>'+ch+'</i><i>'+ch+'</i>';c1.appendChild(r);ws.appendChild(c1);i++});f.appendChild(ws)});
+        n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName.toLowerCase()!=='svg'){walk(c)}})}
+    walk(a);
+    var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','wv');svg.setAttribute('aria-hidden','true');var path=document.createElementNS(NS,'path');svg.appendChild(path);a.appendChild(svg);a.classList.add('js');
+    var W=0,H=12,Y=4,raf=0,tm=0;
+    function draw(c,amp){var d='M0 '+Y;if(amp<=0.01){d+=' L'+W+' '+Y}else{for(var x=0;x<=W;x+=2){var u=(x-c)/16;d+=' L'+x+' '+(Y+amp*Math.exp(-u*u)).toFixed(2)}}path.setAttribute('d',d)}
+    function size(){W=Math.max(1,a.offsetWidth-4);svg.setAttribute('width',W);svg.setAttribute('viewBox','0 0 '+W+' '+H);draw(0,0)}
+    function crest(){size();if(still)return;cancelAnimationFrame(raf);
+      var t0=null,D=1300,pad=40;function step(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/D);var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;draw(-pad+e*(W+2*pad),4);if(t<1)raf=requestAnimationFrame(step);else draw(0,0)}
+      raf=requestAnimationFrame(step)}
+    function roll(){cancelAnimationFrame(raf);size();if(still)return;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('go')},1800)}
+    setTimeout(size,0);a.addEventListener('mouseenter',crest);a.addEventListener('focus',crest);a.addEventListener('click',roll);
+  });
+})();
+</script>
 </body>
 </html>
