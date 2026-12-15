@@ -509,13 +509,21 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 /* phone (first draft): the same type home, sized for a narrow screen */
 @media (max-width: 767px){
   #land::before,#land::after{width:20%}
-  #th .th-h{left:7vw;right:7vw;top:44%;font-size:10.4vw;line-height:1.2;white-space:normal}
+  #land{--kc:.55;--ks:.4}
+  #th .th-h{left:7vw;right:7vw;top:44%;font-size:11.4vw;line-height:1.2;white-space:normal}
   #th .th-h .ln{display:inline;margin:0}
   #th .th-h .ln::after{content:" "}
   #th .th-nb{right:14px;top:22px}
-  #th .th-menu{top:22px;gap:26px}
-  #th .th-menu .li{font-size:16px}
+  #th .th-menu{inset:0;top:0;height:auto;flex-direction:column;gap:34px;background:linear-gradient(rgba(243,232,238,.82),rgba(243,232,238,.82)),url(/desk/damask.jpg) 0 0/360px auto repeat;opacity:0;transition:opacity .35s ease}
+  #th.nav-open .th-menu{opacity:1;pointer-events:auto}
+  #th .th-menu .li{font-size:30px;transform:translateY(18px)}
+  #th.nav-open .th-menu .li{transform:none}
+  #th .th-nb{z-index:7}
   .l-quote p{font-size:34px}
+  #land .li.l-go{position:absolute;left:50%;top:auto;bottom:15%;transform:translateX(-50%)}
+  #th .th-c.tap .tag{opacity:1;transform:translate(-50%,-50%)}
+  .lw.pfocus .it:not(.pf){opacity:.22}
+  .lw.pfocus .it.pf{z-index:60 !important;filter:drop-shadow(0 18px 30px rgba(20,4,8,.5))}
   #th .th-letter{right:18px;bottom:22px;width:168px;height:102px}
 }</style>
 <Analytics />
@@ -891,6 +899,21 @@ function turnEase(x){
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var flip=land.querySelector('.l-flip'),quote=land.querySelector('.l-quote'),lw=land.querySelector('[data-lw]'),stage=land.querySelector('.l-stage'),card=land.querySelector('.l-card'),go=document.getElementById('l-go'),th=document.getElementById('th-letter');
   var started=false,finished=false,tGo,introDone=false;
+  var phone=matchMedia('(max-width: 767px)').matches,interacted=false,focused=null,tAuto;
+  if(phone){var lo=document.getElementById('l-open'),lg=document.getElementById('l-go');if(lo)lo.textContent='Tap to open';if(lg)lg.textContent='Tap to continue'}
+  // phone: carry on by itself after 20s without a touch; once the visitor has touched anything, 30s after the last touch
+  function arm(){clearTimeout(tGo);tGo=setTimeout(carryOn,reduce?0:(phone&&interacted?30000:(phone?20000:15000)))}
+  // phone: a tapped piece (letter, polaroid, lace, lotus) comes to the centre, big enough to read; tap it again or the page to put it back
+  function unfocus(){if(!focused)return;var f=focused;focused=null;lw.classList.remove('pfocus');f.classList.remove('pf');f.style.transform='';f.style.zIndex=''}
+  function focusPiece(it){
+    if(focused===it){unfocus();return}
+    unfocus();focused=it;
+    var k=parseFloat(getComputedStyle(land).getPropertyValue('--ks'))||1,r=it.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var sx=parseFloat(getComputedStyle(it).getPropertyValue('--sx'))||0,sy=parseFloat(getComputedStyle(it).getPropertyValue('--sy'))||0;
+    var s=Math.min(innerWidth*.9/(it.offsetWidth*k),innerHeight*.62/(it.offsetHeight*k),3);
+    var dx=(innerWidth/2-cx)/k,dy=(innerHeight*.46-cy)/k;
+    lw.classList.add('pfocus');it.classList.add('pf');
+    it.style.transform='translate('+(sx+dx)+'px,'+(sy+dy)+'px) rotate(0deg) scale('+s+')'}
   function whenDone(el,cb){var fired=false,t;
     function end(){if(fired)return;fired=true;el.removeEventListener('transitionend',on);clearTimeout(t);cb()}
     function on(e){if(e.target===el&&e.propertyName==='transform')end()}
@@ -902,6 +925,8 @@ function turnEase(x){
   function start(){if(started)return;started=true;
     land.classList.add('flipped');
     whenDone(flip,function(){land.classList.add('spread');lw.querySelector('[data-open]').click()})}
+  function autoOpen(){clearTimeout(tAuto);if(phone&&!reduce)tAuto=setTimeout(function(){if(root.classList.contains('land-on'))start()},3000)}
+  autoOpen();
   quote.addEventListener('click',start);
   quote.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
   document.getElementById('l-open').addEventListener('click',function(e){e.preventDefault();start()});
@@ -909,19 +934,26 @@ function turnEase(x){
   lw.addEventListener('lwstate',function(e){
     if(e.detail==='open')setTimeout(function(){lw.querySelector('[data-it]').click()},reduce?0:600);
     if(e.detail==='moving')land.classList.add('spread');
-    if(e.detail==='out'){land.classList.add('ready');tGo=setTimeout(carryOn,reduce?0:15000)}});
+    if(e.detail==='out'){land.classList.add('ready');arm()}});
   go.addEventListener('click',function(e){e.preventDefault()});
   // a click anywhere carries on once everything is out; clicking fast (3 in 1.2s) skips every step and goes straight home
   var clicks=[];
   land.addEventListener('click',function(e){
     if(!root.classList.contains('land-on')||land.classList.contains('leaving'))return;
+    if(phone){
+      if(!land.classList.contains('ready'))return;
+      var piece=e.target.closest&&e.target.closest('[data-it]');
+      if(e.target.closest&&e.target.closest('#l-go')){e.preventDefault();e.stopPropagation();carryOn();return}
+      e.preventDefault();e.stopPropagation();interacted=true;arm();
+      if(piece)focusPiece(piece);else unfocus();
+      return}
     var now=Date.now();clicks=clicks.filter(function(t){return now-t<1200});clicks.push(now);
     if(clicks.length>=3){e.preventDefault();e.stopPropagation();skipAll();return}
     if(land.classList.contains('ready')&&!(e.target.closest&&e.target.closest('.nt a'))){e.preventDefault();e.stopPropagation();carryOn()}
   },true);
   function skipAll(){if(finished)return;finished=true;started=true;clearTimeout(tGo);land.classList.remove('ready');slideUp()}
   // 4. carry on: everything tucks back in, the envelope closes, then it flies to the closed letter at the bottom right
-  function carryOn(){if(finished)return;finished=true;clearTimeout(tGo);land.classList.remove('ready');
+  function carryOn(){if(finished)return;finished=true;clearTimeout(tGo);unfocus();land.classList.remove('ready');
     lw.addEventListener('lwstate',function h(e){if(e.detail==='closed'){lw.removeEventListener('lwstate',h);setTimeout(slideUp,reduce?0:450)}});
     lw.__close()}
   function end(){
@@ -937,13 +969,23 @@ function turnEase(x){
     whenDone(stage,end)}
   // replay (the letter at the bottom right): reset the landing without animating back, then show it
   window.__replayLand=function(){if(root.classList.contains('land-on'))return;
-    started=false;finished=false;clearTimeout(tGo);clicks=[];if(lw.__reset)lw.__reset();
+    started=false;finished=false;clearTimeout(tGo);unfocus();interacted=false;clicks=[];if(lw.__reset)lw.__reset();
     stage.style.transition='none';flip.style.transition='none';land.style.transition='none';stage.style.transform='';
     land.classList.remove('flipped','spread','ready','leaving');land.classList.add('gone');
     root.classList.add('land-on');size();void land.offsetWidth;
     stage.style.transition='';flip.style.transition='';land.style.transition='';land.classList.remove('gone');
-    var q=land.querySelector('.l-quote');if(q)q.focus({preventScroll:true})};
+    autoOpen();var q=land.querySelector('.l-quote');if(q)q.focus({preventScroll:true})};
   if(th)th.addEventListener('click',function(){window.__replayLand()});
+})();
+// phone: tapping a sticker between the words doesn't go anywhere; it only shows its small label (tap again, or tap elsewhere, to hide it)
+(function(){
+  if(!matchMedia('(max-width: 767px)').matches)return;
+  var cs=[].slice.call(document.querySelectorAll('#th .th-c'));
+  // keep each sticker on the line of the word before it: wrap that word and the sticker together
+  cs.forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' ');var w=t.textContent.slice(i+1);if(i>=0)t.textContent=t.textContent.slice(0,i+1);else t.textContent='';
+    var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)});
+  cs.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();var on=c.classList.contains('tap');cs.forEach(function(o){o.classList.remove('tap')});if(!on)c.classList.add('tap')})});
+  document.addEventListener('click',function(e){if(!e.target.closest('#th .th-c'))cs.forEach(function(o){o.classList.remove('tap')})});
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
 (function(){
