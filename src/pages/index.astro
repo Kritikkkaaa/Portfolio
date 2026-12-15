@@ -931,7 +931,7 @@ function turnEase(x){
   function start(){if(started)return;started=true;
     land.classList.add('flipped');
     whenDone(flip,function(){land.classList.add('spread');lw.querySelector('[data-open]').click()})}
-  function autoOpen(){clearTimeout(tAuto);if(phone&&!reduce)tAuto=setTimeout(function(){if(root.classList.contains('land-on'))start()},3000)}
+  function autoOpen(){clearTimeout(tAuto);if(phone&&!reduce)tAuto=setTimeout(function(){if(root.classList.contains('land-on'))start()},10000)}
   autoOpen();
   quote.addEventListener('click',start);
   quote.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
