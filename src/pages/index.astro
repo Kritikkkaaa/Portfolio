@@ -483,16 +483,16 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-bg{position:absolute;inset:0;background:url(/desk/damask.jpg) 0 0/360px auto repeat}
 #th .th-wash{position:absolute;inset:0;background:rgba(243,232,238,.82)}
 #th .th-h{position:absolute;left:8vw;top:50%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
-#th .th-h .ln{display:block;margin-bottom:.4em}
-#th .rl{display:inline-block;position:relative;overflow:clip;padding:.14em 0 .2em;margin:-.14em 0 -.2em;white-space:nowrap;vertical-align:baseline;transition:width .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
-#th .rl .cur,#th .rl .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
-#th .rl .nx{position:absolute;left:0;top:100%;padding-top:.14em}
-#th .rl.go .cur,#th .rl.go .nx{transform:translateY(-1.34em)}
-#th .rl.nt,#th .rl.nt .cur,#th .rl.nt .nx{transition:none !important}
+#th .th-h .ln{display:block;position:relative;padding:.14em 0 .2em;margin:-.14em 0 .2em}
+#th .ln.rolling{overflow:clip}
+#th .ln .cur,#th .ln .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+#th .ln .nx{position:absolute;left:0;top:100%;padding-top:.14em}
+#th .ln.go .cur,#th .ln.go .nx{transform:translateY(-1.34em)}
+#th .ln.nt .cur,#th .ln.nt .nx{transition:none !important}
 #th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
-#th .th-c.near{margin:0 .42em 0 .06em}
-#th .th-c.mid{margin:0 .27em 0 .33em}
-#th .th-c.girl{height:.96em;margin:0 .3em 0 .12em;vertical-align:-.1em}
+#th .th-c.near{margin:0 .26em}
+#th .th-c.mid{margin:0 .26em}
+#th .th-c.girl{height:.96em;margin:0 .26em;vertical-align:-.1em}
 #th .th-c img{display:block;height:100%;width:auto;transition:opacity .3s ease}
 #th .th-c:hover img,#th .th-c:focus-visible img{opacity:.28}
 #th .th-c:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:6px}
@@ -568,11 +568,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #land{--kc:.55;--ks:.4}
   #th .th-h{left:7vw;right:7vw;top:44%;font-size:11.4vw;line-height:1.2;white-space:normal}
   #th .th-h .ln{display:inline;margin:0}
-  #th .rl{display:inline;overflow:visible;padding:0;margin:0;white-space:normal}
-  #th .rl .cur{display:inline}
-  #th .rl .nx{display:none}
-  #th .th-h .ln::after{content:" "}
-  #th .th-nb{right:14px;top:22px}
+  #th .th-h .ln{padding:0}
+  #th .ln .cur{display:inline}
+  #th .ln .nx{display:none}
   #th .th-menu{inset:0;top:0;height:auto;flex-direction:column;gap:34px;background:linear-gradient(rgba(243,232,238,.82),rgba(243,232,238,.82)),url(/desk/damask.jpg) 0 0/360px auto repeat;opacity:0;transition:opacity .35s ease}
   #th.nav-open .th-menu{opacity:1;pointer-events:auto}
   #th .th-menu .li{font-size:30px;transform:translateY(18px)}
@@ -647,16 +645,16 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <div id="th" class="th">
 <div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
 <h1 class="th-h" aria-label="I turn hesitations into messages people trust." id="th-h">
-<span class="ln" aria-hidden="true"><span class="rl" data-a="I" data-b="I"><span class="cur">I</span></span><a class="th-c girl" href={ABOUT} aria-label="About"><img src="/desk/mirror-girl.png" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">About</span></span></span></a><span class="rl" data-a="turn hesitations into" data-b="analyse"><span class="cur">turn hesitations into</span></span></span>
-<span class="ln" aria-hidden="true"><span class="rl" data-a="messages" data-b="customer data"><span class="cur">messages</span></span><a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Work</span></span></span></a><span class="rl" data-a="people" data-b="to"><span class="cur">people</span></span></span>
-<span class="ln" aria-hidden="true"><span class="rl" data-a="trust." data-b="drive conversions."><span class="cur">trust.</span></span><a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Contact</span></span></span></a></span>
+<span class="ln" aria-hidden="true"><span class="cur">I<a class="th-c girl" href={ABOUT} aria-label="About"><img src="/desk/mirror-girl.png" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">About</span></span></span></a>turn hesitations into</span></span>
+<span class="ln" aria-hidden="true"><span class="cur">messages<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Work</span></span></span></a>people</span></span>
+<span class="ln" aria-hidden="true"><span class="cur">trust.<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Contact</span></span></span></a></span></span>
 </h1>
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
 <nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
 <button class="th-letter" id="th-letter" type="button" aria-label="Open the note" aria-expanded="false"><svg viewBox="-6 -6 572 358" aria-hidden="true" style="overflow:visible"><defs><linearGradient id="thn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a0c18" stop-opacity=".32"/></linearGradient></defs>
 <image href="/landing/lace-flap-open.webp" x="0" y="-228" width="560" height="234.7" preserveAspectRatio="none"/>
-<g class="np"><g transform="rotate(-1.5 280 -20)"><rect x="109" y="-160" width="341" height="490" fill="#f3e8ee"/><image href="/landing/letter-mauve.jpg" x="109" y="-160" width="341" height="490" preserveAspectRatio="xMidYMid slice" opacity=".6" style="mix-blend-mode:multiply"/><rect x="109" y="-160" width="341" height="490" fill="url(#thn)" opacity=".5"/><text class="ncover" x="279.5" y="-62" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" text-anchor="middle" font-size="46">Read later!?</text><g class="nbody" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" font-size="22"><text x="136" y="-100">Hey, I'm Kritika.</text><text x="136" y="-46">Every portfolio belongs to</text><text x="136" y="-18">a person. Take your time,</text><text x="136" y="10">read what you like, skip</text><text x="136" y="38">what you don't. And when</text><text x="136" y="66">you want to share your</text><text x="136" y="94">story, you can find me</text><text x="136" y="122">on X.</text><text x="136" y="176">I'm glad you came. See</text><text x="136" y="204">you around.</text><path d="M421 -140l14 14M435 -140l-14 14" fill="none" stroke="#333a45" stroke-width="2.4" stroke-linecap="round"/></g></g></g>
-<image href="/landing/lace-pocket-open.webp" x="0" y="-114.5" width="560" height="458" preserveAspectRatio="none"/></svg></button>
+<g class="np"><g transform="rotate(-1.5 280 -20)"><rect x="80" y="-160" width="400" height="490" fill="#f3e8ee"/><image href="/landing/letter-mauve.jpg" x="80" y="-160" width="400" height="490" preserveAspectRatio="xMidYMid slice" opacity=".6" style="mix-blend-mode:multiply"/><rect x="80" y="-160" width="400" height="490" fill="url(#thn)" opacity=".5"/><text class="ncover" x="280" y="-62" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" text-anchor="middle" font-size="50">Read later!?</text><g class="nbody" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" font-size="22"><text x="106" y="-100">Hey, I'm Kritika.</text><text x="106" y="-46">Every portfolio belongs to a</text><text x="106" y="-18">person. Take your time, read</text><text x="106" y="10">what you like, skip what you</text><text x="106" y="38">don't. And when you want to</text><text x="106" y="66">share your story, you can</text><text x="106" y="94">find me on X.</text><text x="106" y="148">I'm glad you came. See you</text><text x="106" y="176">around.</text><path d="M439 -140l14 14M453 -140l-14 14" fill="none" stroke="#333a45" stroke-width="2.4" stroke-linecap="round"/></g></g></g>
+<image href="/landing/lace-pocket-open.webp" x="0" y="-114.5" width="560" height="458" preserveAspectRatio="none"/><image href="/landing/lace-pocket-front.webp" x="0" y="-114.5" width="560" height="458" preserveAspectRatio="none"/></svg></button>
 <div class="th-soc" id="th-soc"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div>
 </div>
 <div id="edge" aria-hidden="true"></div>
@@ -1084,35 +1082,43 @@ function turnEase(x){
   addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
   addEventListener('resize',function(){if(open)place(true)});
 })();
-// the headline: every 15 seconds the words roll up like a slot machine into a new statement (the stickers stay put)
+// the headline: every 15 seconds the three lines roll up like a slot machine into a new statement; the stickers (About, Work, Contact) travel with their lines
 (function(){
   var h=document.getElementById('th-h'),home=document.getElementById('th');if(!h||!home)return;
-  var rls=[].slice.call(h.querySelectorAll('.rl')),lab=['I turn hesitations into messages people trust.','I analyse customer data to drive conversions.'];
-  var st=0,busy=false,secs=0,root=document.documentElement;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(max-width: 767px)').matches;
+  var phone=matchMedia('(max-width: 767px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches||phone;
+  var lns=[].slice.call(h.querySelectorAll('.ln')),root=document.documentElement;
+  var K={};[].slice.call(h.querySelectorAll('.th-c')).forEach(function(a){K[a.getAttribute('aria-label')==='About'?'A':a.getAttribute('aria-label')==='Work'?'W':'C']=a.outerHTML});
+  // a line is words and @A/@W/@C stickers, in the order they sit on the line
+  var S=[
+    [['I','@A','turn hesitations into'],['messages','@W','people'],['trust.','@C']],
+    [['I','@A','analyse'],['customer data','@W','to'],['drive conversions.','@C']],
+    [['I','@C','turn support chats'],['into','@A','campaign'],['ideas.','@W']],
+    [['I take on','@W','work which'],['has no','@C','clear'],['ownership.','@A']],
+    [['I','@A','experiment with'],['content to','@C','build an'],['audience.','@W']],
+    [['I','@C','build'],['products','@W','from'],['scratch.','@A']]];
+  function html(line){
+    return line.map(function(p){return p.charAt(0)==='@'&&p.length===2?K[p.charAt(1)]:p}).join('')}
+  function label(st){return st.map(function(l){return l.filter(function(p){return p.charAt(0)!=='@'||p.length!==2}).join(' ')}).join(' ').replace(/\s+/g,' ')}
+  // phone: keep each sticker on the line of the word before it, and a tap on a sticker does nothing
+  function wrapPhone(el){if(!phone)return;
+    [].slice.call(el.querySelectorAll('.th-c')).forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' '),w=t.textContent.slice(i+1);t.textContent=i>=0?t.textContent.slice(0,i+1):'';
+      var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)})}
+  if(phone){wrapPhone(h);h.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.th-c'))e.preventDefault()})}
+  var cur=0,bag=[],busy=false,secs=0;
+  function next(){if(!bag.length){bag=S.map(function(_,i){return i}).filter(function(i){return i!==cur});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}}return bag.pop()}
   function swap(){
-    st=1-st;h.setAttribute('aria-label',lab[st]);busy=true;var last=0,n=0;
-    rls.forEach(function(r){var t=st?r.dataset.b:r.dataset.a,cur=r.firstElementChild;if(cur.textContent===t)return;
-      if(still){cur.textContent=t;return}
-      var nx=r.querySelector('.nx');if(!nx){nx=document.createElement('span');nx.className='nx';r.appendChild(nx)}
-      nx.textContent=t;r.style.setProperty('--d',(n*.14)+'s');last=Math.max(last,n*.14+.8);n++;
-      r.style.width=r.getBoundingClientRect().width+'px';void r.offsetWidth;
-      r.classList.add('go');r.style.width=nx.offsetWidth+'px';
-      setTimeout(function(){r.classList.add('nt');cur.textContent=t;nx.textContent='';r.classList.remove('go');r.style.width='';void r.offsetWidth;r.classList.remove('nt')},(n-1)*140+850)});
-    setTimeout(function(){busy=false},(last||0.1)*1000+100)}
-  // count only quiet seconds: not during the intro, not while the note is open, not in a hidden tab
+    var to=next(),st=S[to];cur=to;h.setAttribute('aria-label',label(st));busy=true;
+    lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
+      if(still){c.innerHTML=m;wrapPhone(c);return}
+      var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;ln.appendChild(nx);
+      ln.style.setProperty('--d',(i*.16)+'s');ln.classList.add('rolling');void ln.offsetWidth;ln.classList.add('go');
+      setTimeout(function(){ln.classList.add('nt');c.innerHTML=m;ln.removeChild(nx);ln.classList.remove('go','rolling');void ln.offsetWidth;ln.classList.remove('nt')},i*160+850)});
+    setTimeout(function(){busy=false},still?50:1400)}
+  // count only quiet seconds: not during the intro, not while the note or menu is open, not in a hidden tab
   setInterval(function(){
     if(busy||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
     if(++secs>=15){secs=0;swap()}},1000);
-})();
-// phone: tapping a sticker between the words does nothing: no page change and no label
-(function(){
-  if(!matchMedia('(max-width: 767px)').matches)return;
-  var cs=[].slice.call(document.querySelectorAll('#th .th-c'));
-  // keep each sticker on the line of the word before it: wrap that word and the sticker together
-  cs.forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' ');var w=t.textContent.slice(i+1);if(i>=0)t.textContent=t.textContent.slice(0,i+1);else t.textContent='';
-    var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)});
-  cs.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault()})});
+  window.__headSwap=swap;
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
 (function(){
