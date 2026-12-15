@@ -531,35 +531,12 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th.nav-open .th-menu .li:nth-child(2){transition-delay:.14s}
 #th.nav-open .th-menu .li:nth-child(1){transition-delay:.28s}
 #th .th-menu .ph-only{display:none}
-#th .th-letter{position:absolute;right:48px;bottom:40px;z-index:3;width:270px;height:164px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(70,20,30,.28));transition:transform .25s ease}
-#th .th-letter{perspective:700px}
-#th .th-letter svg{transform-style:preserve-3d}
-/* hover: one gentle flip, then a small label pops up above the letter */
-#th .th-letter.spin svg,#th .th-letter:hover svg,#th .th-letter:focus-visible svg{animation:thflip 1.1s cubic-bezier(.45,.05,.25,1) 1}
-@keyframes thflip{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
-#th .th-letter:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
-#th .th-letter svg{display:block;width:100%;height:100%}
-/* the note: click the envelope, the page scrolls up, the envelope floats to the centre and the note slides out; click again to put it back */
-#th .th-h,#th .th-nb{transition:translate 1.4s cubic-bezier(.65,0,.35,1) 1.1s,opacity .35s ease}
-#th.note-open .th-h,#th.note-open .th-nb{translate:0 -125vh;transition-delay:0s}
-#th .th-letter{transition:transform 1.8s cubic-bezier(.65,0,.35,1) 1.1s}
-#th.note-open .th-letter{transition-delay:0s;z-index:6}
-#th .th-letter .np{transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
-#th.note-open .th-letter .np{transform:translateY(-190px);transition-delay:1.7s}
-#th .th-letter .nbody{opacity:0;transition:opacity .3s ease}
-#th.note-open .th-letter .nbody{opacity:1;transition:opacity .6s ease 2.6s}
-#th.note-open .th-letter svg,#th.note-back .th-letter svg{animation:none !important}
-#th .th-letter .ncover{opacity:1;transition:opacity .5s ease 1.2s}
-#th.note-open .th-letter .ncover{opacity:0;transition:opacity .45s ease 1.6s}
-#th .th-soc{position:absolute;left:50%;top:0;z-index:6;display:flex;gap:14px;translate:-50% 0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s}
-#th.note-open .th-soc{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s ease 2.9s,visibility 0s 2.9s}
-#th .th-soc a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;color:var(--bd);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
-#th .th-soc a:hover,#th .th-soc a:focus-visible{transform:translateY(-6px);filter:drop-shadow(0 8px 8px rgba(70,20,30,.25))}
-#th .th-soc a:focus-visible{outline:2px solid var(--bd);outline-offset:4px}
-#th .th-soc svg{width:34px;height:34px}
-@media (prefers-reduced-motion: reduce){#th .th-h,#th .th-nb,#th .th-letter,#th .th-letter .np,#th .th-letter .nbody,#th .th-letter .ncover,#th .th-soc{transition-duration:.01s !important;transition-delay:0s !important}}
+#th .th-loop{position:absolute;right:48px;bottom:40px;z-index:3;width:250px;height:250px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#th .th-loop{overflow:hidden}
+#th .th-loop video{display:block;width:170%;height:170%;margin:-35%;max-width:none;object-fit:fill;filter:url(#th-ink);pointer-events:none}
+#th .th-loop:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
 
-@media (prefers-reduced-motion: reduce){#th .th-letter:hover svg{animation:none}#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion: reduce){#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
 /* phone (first draft): the same type home, sized for a narrow screen */
 @media (max-width: 767px){
   #land::before,#land::after{width:20%}
@@ -584,7 +561,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #th .th-c .tag{display:none !important}
   .lw.pfocus .it:not(.pf){opacity:.22}
   .lw.pfocus .it.pf{z-index:60 !important;filter:drop-shadow(0 18px 30px rgba(20,4,8,.5))}
-  #th .th-letter{right:18px;bottom:22px;width:168px;height:102px}
+  #th .th-loop{right:18px;bottom:22px;width:150px;height:150px}
 }</style>
 <Analytics />
 </head>
@@ -651,11 +628,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 </h1>
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
 <nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
-<button class="th-letter" id="th-letter" type="button" aria-label="Open the note" aria-expanded="false"><svg viewBox="-6 -6 572 358" aria-hidden="true" style="overflow:visible"><defs><linearGradient id="thn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a0c18" stop-opacity=".32"/></linearGradient></defs>
-<image href="/landing/lace-flap-open.webp" x="0" y="-228" width="560" height="234.7" preserveAspectRatio="none"/>
-<g class="np"><g transform="rotate(-1.5 280 -20)"><rect x="80" y="-160" width="400" height="490" fill="#f3e8ee"/><image href="/landing/letter-mauve.jpg" x="80" y="-160" width="400" height="490" preserveAspectRatio="xMidYMid slice" opacity=".6" style="mix-blend-mode:multiply"/><rect x="80" y="-160" width="400" height="490" fill="url(#thn)" opacity=".5"/><text class="ncover" x="280" y="-62" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" text-anchor="middle" font-size="50">Read later!?</text><g class="nbody" font-family="'Kritika Hand',Marcellus,cursive" fill="#2f55e0" font-size="22"><text x="106" y="-100">Hey, I'm Kritika.</text><text x="106" y="-46">Every portfolio belongs to a</text><text x="106" y="-18">person. Take your time, read</text><text x="106" y="10">what you like, skip what you</text><text x="106" y="38">don't. And when you want to</text><text x="106" y="66">share your story, you can</text><text x="106" y="94">find me on X.</text><text x="106" y="148">I'm glad you came. See you</text><text x="106" y="176">around.</text><path d="M439 -140l14 14M453 -140l-14 14" fill="none" stroke="#333a45" stroke-width="2.4" stroke-linecap="round"/></g></g></g>
-<image href="/landing/lace-pocket-open.webp" x="0" y="-114.5" width="560" height="458" preserveAspectRatio="none"/><image href="/landing/lace-pocket-front.webp" x="0" y="-114.5" width="560" height="458" preserveAspectRatio="none"/></svg></button>
-<div class="th-soc" id="th-soc"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="th-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .353  0 0 0 0 .086  0 0 0 0 .149  -1.6 0 0 0 1.3"/></filter></svg>
+<button class="th-loop" id="th-loop" type="button" aria-label="Pause the animation"><video src="/work-river/idea-loop.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></button>
+
 </div>
 <div id="edge" aria-hidden="true"></div>
 <div id="land" class="land" role="dialog" aria-label="Welcome"><div id="pz"></div>
@@ -956,7 +931,7 @@ function turnEase(x){
 (function(){
   var root=document.documentElement,land=document.getElementById('land'),pz=document.getElementById('pz');
   if(!land||!pz)return;
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,th=document.getElementById('th-letter');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var W=1440,H=900,COLS=15,ROWS=8,CW=W/COLS,CH=H/ROWS,MC=8,MR=2;
   var IMG='/intro-jazz-maroon.png',IMG2='/intro-jazz-dusty.png',NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink';
   var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
@@ -1053,36 +1028,21 @@ function turnEase(x){
   addEventListener('resize',layout);addEventListener('orientationchange',layout);
   // leave: the screen rolls up like a curtain onto the desk
   function next(){if(leaving)return;leaving=true;timers.forEach(clearTimeout);land.classList.add('leaving');whenDone(land,end);}
-  function end(){setTimeout(function(){root.classList.remove('land-on');if(!introDone){introDone=true;if(window.__introDone)window.__introDone();else root.classList.remove('intro-on');if(th&&!reduce){setTimeout(function(){th.classList.add('spin');th.querySelector('svg').addEventListener('animationend',function(){th.classList.remove('spin')},{once:true})},500)}}},0)}
+  function end(){setTimeout(function(){root.classList.remove('land-on');if(!introDone){introDone=true;if(window.__introDone)window.__introDone();else root.classList.remove('intro-on');}},0)}
   // replay (the letter at the bottom right): start the puzzle again, then show it
   window.__replayLand=function(){if(root.classList.contains('land-on'))return;
     land.style.transition='none';land.classList.remove('leaving');root.classList.add('land-on');void land.offsetWidth;land.style.transition='';mount();};
   if(root.classList.contains('land-on'))mount();
 })();
-// the note: the envelope at the bottom right opens a quiet page with the note out in the centre; click it again (or Esc) to put it back
+// the loop at the bottom right: it plays on its own; a click pauses it and another click resumes it
 (function(){
-  var home=document.getElementById('th'),b=document.getElementById('th-letter');if(!home||!b)return;
-  var open=false;
-  // measure from where the envelope rests and glide it to the centre; only a resize jumps (no transition)
-  function place(instant){
-    var t=b.style.transition;if(instant){b.style.transition='none';b.style.transform=''}
-    var r=b.getBoundingClientRect();
-    var k=Math.min(1.7,innerHeight*.78/(695*.472),innerWidth*.86/270),u=.472*k;
-    var dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight/2+172*u-(r.top+r.height/2);
-    b.style.transform='translate('+dx+'px,'+dy+'px) scale('+k+')';
-    var so=document.getElementById('th-soc');if(so)so.style.top=Math.round(innerHeight/2+172*u+178*u+18)+'px';
-    if(instant){void b.offsetWidth;b.style.transition=t}}
-  function set(o){open=o;home.classList.toggle('note-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Put the note back':'Open the note');
-    if(o){home.classList.remove('note-back');place()}
-    else{ // on its way home it must not spin, even with the cursor on it: hold that until it has settled
-      home.classList.add('note-back');b.style.transform='';
-      var done=function(e){if(e&&e.target!==b)return;b.removeEventListener('transitionend',done);clearTimeout(tm);home.classList.remove('note-back')};
-      var tm=setTimeout(done,3600);b.addEventListener('transitionend',done)}}
-  b.addEventListener('click',function(){set(!open)});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&open)set(false)});
-  addEventListener('resize',function(){if(open)place(true)});
+  var b=document.getElementById('th-loop'),v=b&&b.querySelector('video');if(!v)return;
+  function sync(){b.setAttribute('aria-label',v.paused?'Play the animation':'Pause the animation')}
+  b.addEventListener('click',function(){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
+  v.addEventListener('play',sync);v.addEventListener('pause',sync);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 })();
-// the headline: every 15 seconds the three lines roll up like a slot machine into a new statement; the stickers (About, Work, Contact) travel with their lines
+// the headline: every 10 seconds the three lines roll up like a slot machine into a new statement; the stickers (About, Work, Contact) travel with their lines
 (function(){
   var h=document.getElementById('th-h'),home=document.getElementById('th');if(!h||!home)return;
   var phone=matchMedia('(max-width: 767px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches||phone;
@@ -1092,10 +1052,7 @@ function turnEase(x){
   var S=[
     [['I','@A','turn hesitations into'],['messages','@W','people'],['trust.','@C']],
     [['I','@A','analyse'],['customer data','@W','to'],['drive conversions.','@C']],
-    [['I','@C','turn support chats'],['into','@A','campaign'],['ideas.','@W']],
-    [['I take on','@W','work which'],['has no','@C','clear'],['ownership.','@A']],
-    [['I','@A','experiment with'],['content to','@C','build an'],['audience.','@W']],
-    [['I','@C','build'],['products','@W','from'],['scratch.','@A']]];
+    [['I','@A','experiment with'],['content to','@C','build an'],['audience.','@W']]];
   function html(line){
     return line.map(function(p){return p.charAt(0)==='@'&&p.length===2?K[p.charAt(1)]:p}).join('')}
   function label(st){return st.map(function(l){return l.filter(function(p){return p.charAt(0)!=='@'||p.length!==2}).join(' ')}).join(' ').replace(/\s+/g,' ')}
@@ -1116,8 +1073,8 @@ function turnEase(x){
     setTimeout(function(){busy=false},still?50:1400)}
   // count only quiet seconds: not during the intro, not while the note or menu is open, not in a hidden tab
   setInterval(function(){
-    if(busy||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
-    if(++secs>=15){secs=0;swap()}},1000);
+    if(busy||document.hidden||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
+    if(++secs>=10){secs=0;swap()}},1000);
   window.__headSwap=swap;
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
