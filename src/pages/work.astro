@@ -33,7 +33,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
 <header class="ww-top">
 <a class="ww-back" id="ww-back" href="/home">← Back</a>
 <div class="ww-headrow">
-<h1 id="ww-h1">Work and Projects</h1>
+<h1 id="ww-h1">Work &amp; Projects</h1>
 <div class="ww-btns">
 <a class="li li-sm" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
 <a class="kbtn kbtn-sm" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
@@ -52,6 +52,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww {
     --ww-pad: clamp(30px, 4.5vw, 72px);
     --ww-print: min(clamp(280px, 29vw, 475px), 54vh);
+    --ww-h1: clamp(64px, 7vw, 112px);
     position: fixed; inset: 0; overflow: hidden;
     background: var(--bordeaux); color: var(--mauve); font-family: var(--body);
   }
@@ -61,11 +62,11 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; padding: 28px var(--ww-pad) 0; display: flex; flex-direction: column; align-items: flex-start; }
   .ww-back { display: inline-block; font-family: var(--head); font-size: 19px; letter-spacing: .03em; padding: 4px 0; border-bottom: 1px solid currentColor; }
   .ww-back:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
-  .ww-top h1 { margin: 18px 0 0; font-family: var(--head); font-weight: 400; font-size: clamp(52px, 5.6vw, 88px); line-height: 1.02; -webkit-text-stroke: .028em var(--mauve); /* same weight as the home page heading */ }
+  .ww-top h1 { margin: 18px 0 0; font-family: var(--head); font-weight: 400; font-size: var(--ww-h1); line-height: 1.02; -webkit-text-stroke: .028em var(--mauve); /* same weight as the home page heading */ }
   .ww .kbtn { --btn: var(--btn-on-bordeaux); }
   .ww-headrow { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   /* the heading's box includes room for the descender of the j, so its letters sit above the box centre: nudge the buttons down to the letters' centre */
-  .ww-btns { transform: translateY(calc(clamp(52px, 5.6vw, 88px) * .095)); display: flex; flex-direction: row; align-items: center; gap: clamp(16px, 2vw, 32px); }
+  .ww-btns { transform: translateY(calc(var(--ww-h1) * .095)); display: flex; flex-direction: row; align-items: center; gap: clamp(16px, 2vw, 32px); }
   .ww-btns .kbtn, .ww-btns .li { flex: none; white-space: nowrap; }
   .ww-btns .kbtn { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
   .ww-btns .ext { flex: none; }
@@ -95,11 +96,13 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   /* phone: first screen is the big title, second screen is the case title, text and card. The page scrolls; a sideways swipe turns the wheel. */
   @media (max-width: 700px) {
     body { touch-action: auto; }
-    .ww { --ww-pad: 20px; --ww-print: min(62vw, 280px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
-    .ww::before { position: fixed; }
-    .ww-top { position: relative; min-height: 58vh; min-height: 58svh; padding-top: 18px; padding-bottom: 36px; }
-    .ww-headrow { margin-top: auto; flex-direction: column; align-items: flex-start; gap: 22px; }
-    .ww-top h1 { font-size: clamp(56px, 17vw, 80px); line-height: 1; margin: 0; }
+    .ww { --ww-pad: 20px; --ww-print: min(62vw, 280px); --ww-h1: clamp(60px, 22.5vw, 96px); overflow-y: auto; overflow-x: hidden; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+    /* the damask as plain backgrounds (no blend-mode layer, which iOS Safari draws without the bordeaux under it): half bordeaux over damask-times-bordeaux */
+    .ww::before { display: none; }
+    .ww { background-color: var(--bordeaux); background-image: linear-gradient(color-mix(in srgb, var(--bordeaux) 50%, transparent), color-mix(in srgb, var(--bordeaux) 50%, transparent)), url(/desk/damask.jpg), linear-gradient(var(--bordeaux), var(--bordeaux)); background-size: auto, 360px auto, auto; background-repeat: no-repeat, repeat, no-repeat; background-blend-mode: normal, multiply, normal; background-attachment: local; }
+    .ww-top { position: relative; padding-top: 18px; padding-bottom: 40px; }
+    .ww-headrow { flex-direction: column; align-items: flex-start; gap: 22px; margin-top: 22px; }
+    .ww-top h1 { line-height: 1; margin: 0; }
     .ww-btns { transform: none; flex-wrap: nowrap; gap: 12px; }
     .ww-btns .li, .ww-btns .kbtn { font-size: 13px; }
     .ww-btns .kbtn { padding-left: 12px; padding-right: 12px; gap: 6px; }
