@@ -484,6 +484,13 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-wash{position:absolute;inset:0;background:rgba(243,232,238,.82)}
 #th .th-h{position:absolute;left:8vw;top:45%;transform:translateY(-54%);margin:0;font:400 clamp(56px,7vw,120px)/1 Marcellus,Georgia,serif;color:var(--bd);-webkit-text-stroke:.028em var(--bd);white-space:nowrap;transition:opacity .35s ease}
 #th .th-h .ln{display:block;position:relative;padding:.14em 0 .2em;margin:-.14em 0 0}
+/* the handwritten line above the statement (design system hand-l: Kritika Hand, ink blue on mauve); it rolls with line 1 */
+#th .th-h .nl{display:block;position:relative;font:400 26px/30px 'Kritika Hand',Marcellus,cursive;letter-spacing:0;color:var(--ink,#3d6bff);-webkit-text-stroke:0;padding:0 0 6px;margin:0 0 0 2px}
+#th .nl.rolling{overflow:clip}
+#th .nl .cur,#th .nl .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+#th .nl .nx{position:absolute;left:0;top:100%}
+#th .nl.go .cur,#th .nl.go .nx{transform:translateY(-36px)}
+#th .nl.nt .cur,#th .nl.nt .nx{transition:none !important}
 #th .ln.rolling{overflow:clip}
 #th .ln .cur,#th .ln .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
 #th .ln .nx{position:absolute;left:0;top:100%;padding-top:.14em}
@@ -504,7 +511,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-c .tag .t{margin:0;font:400 15px Marcellus,Georgia,serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#f6f1e8}
 #th .th-c:hover .tag,#th .th-c:focus-visible .tag{opacity:1;transform:translate(-50%,-50%);animation:none}
 /* the secondary button, as in the design system (components.css .li): slate, underlined; letters roll on click, one crest runs along the line on hover */
-#th .li{--head:Marcellus,Georgia,serif;position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--sl);text-decoration:none;padding:6px 4px 10px;outline:none;cursor:pointer}
+#th .li{--head:Marcellus,Georgia,serif;background:none;border:0;position:relative;display:inline-flex;align-items:center;gap:7px;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--sl);text-decoration:none;padding:6px 4px 10px;outline:none;cursor:pointer}
 #th .li::after{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:1px;background:currentColor;pointer-events:none}
 #th .li.js::after{display:none}
 #th .li svg.wv{position:absolute;left:4px;bottom:-2px;height:12px;overflow:visible;pointer-events:none}
@@ -538,6 +545,12 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-tag .tm{right:11%;bottom:calc(89% + 3px)}
 #th .th-tag .tk{left:calc(89% + 3px);top:11%;writing-mode:vertical-rl}
 #th.note-open .th-tag span{opacity:0;transition:opacity .25s ease}
+/* hover label on the doodle, the same bordeaux museum plate as the sticker labels; laptop only */
+#th .th-hint{display:none}
+@media (hover:hover) and (min-width:768px){
+#th .th-hint{display:block;position:absolute;right:calc(48px + 125px);bottom:calc(40px + 125px);z-index:4;transform:translate(50%,50%) translateY(6px);padding:11px 18px;background:#5a1626;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(246,241,232,.14);outline:1px solid rgba(246,241,232,.4);outline-offset:-5px;filter:drop-shadow(0 8px 10px rgba(70,20,30,.25));font:400 15px Marcellus,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#f6f1e8;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+#th:not(.note-open) .th-loop:hover~.th-hint{opacity:1;transform:translate(50%,50%)}
+}
 #th .th-loop{overflow:hidden;transition:transform 1.4s cubic-bezier(.65,0,.35,1) 1.1s}
 #th.note-open .th-loop{transition:transform 1.8s cubic-bezier(.65,0,.35,1);z-index:6}
 #th .th-h,#th .th-nb{transition:translate 1.4s cubic-bezier(.65,0,.35,1) 1.1s,opacity .35s ease}
@@ -549,7 +562,8 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-nt{flex:none;width:min(100%,540px);font:400 var(--f,20px)/1.4 'Kritika Hand',Marcellus,cursive;color:#2f55e0;opacity:0;transition:opacity .3s ease}
 #th .th-nt p{margin:0 0 .8em}#th .th-nt p:last-child{margin:0}
 #th.note-open .th-nt{opacity:1;transition:opacity .8s ease 1.9s}
-#th .th-soc{flex:none;display:flex;gap:14px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#th .th-soc{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+#th .th-ico{display:flex;gap:14px}
 #th.note-open .th-soc{opacity:1;pointer-events:auto;transition:opacity .7s ease 2.7s}
 #th .th-soc a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;color:var(--bd);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
 #th .th-soc a:hover,#th .th-soc a:focus-visible{transform:translateY(-6px);filter:drop-shadow(0 8px 8px rgba(70,20,30,.25))}
@@ -567,6 +581,8 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   main.ph{display:none}
   #land{--kc:.55;--ks:.4}
   #th .th-h{left:7vw;right:7vw;top:44%;font-size:11.4vw;line-height:1.2;white-space:normal}
+  #th .th-h .nl{font-size:22px;line-height:26px;padding-bottom:8px}
+  #th .th-h .nl .nx{display:none}
   #th .th-h .ln{display:inline;margin:0}
   #th .th-h .ln{padding:0}
   #th .ln .cur{display:inline}
@@ -645,7 +661,8 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 </div>
 <div id="th" class="th">
 <div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
-<h1 class="th-h" aria-label="I turn hesitations into messages people trust." id="th-h">
+<h1 class="th-h" aria-label="ICP to Positioning, then messaging: I turn hesitations into messages people trust." id="th-h">
+<span class="nl" id="th-nl" aria-hidden="true"><span class="cur">ICP to Positioning, then messaging</span></span>
 <span class="ln" aria-hidden="true"><span class="cur">I<a class="th-c girl" href={ABOUT} aria-label="About"><img src="/desk/mirror-girl.png" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">About</span></span></span></a>turn hesitations into</span></span>
 <span class="ln" aria-hidden="true"><span class="cur">messages<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Work</span></span></span></a>people</span></span>
 <span class="ln" aria-hidden="true"><span class="cur">trust.<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Contact</span></span></span></a></span></span>
@@ -655,7 +672,8 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="th-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .353  0 0 0 0 .086  0 0 0 0 .149  -1.6 0 0 0 1.3"/></filter></svg>
 <div class="th-tag" aria-hidden="true"><span class="tm">message from</span><span class="tk">Kritika</span></div>
 <button class="th-loop" id="th-loop" type="button" aria-label="Open the note" aria-expanded="false"><video src="/work-river/idea-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></button>
-<div class="th-open" id="th-open"><div class="th-slot" id="th-slot"></div><div class="th-nt" id="th-nt"><p>Hey, I am Kritika!</p><p>Every portfolio has a story, and this is mine.</p><p>Take a look around, see what you like. Skim over the rest. And when you are done, we can chat on X about the weather. ;)</p><p>I am glad you came. See ya!</p></div><div class="th-soc" id="th-soc"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div></div>
+<div class="th-hint" aria-hidden="true">Click to read</div>
+<div class="th-open" id="th-open"><div class="th-slot" id="th-slot"></div><div class="th-nt" id="th-nt"><p>Hey, I am Kritika!</p><p>Every portfolio has a story, and this is mine.</p><p>Take a look around, see what you like. Skim over the rest. And when you are done, we can chat on X about the weather. ;)</p><p>I am glad you came. See ya!</p></div><div class="th-soc" id="th-soc"><div class="th-ico"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div><button class="li" id="th-close" type="button">Close</button></div></div>
 
 </div>
 <div id="edge" aria-hidden="true"></div>
@@ -1076,10 +1094,12 @@ function turnEase(x){
     ov.style.setProperty('--f',f+'px');ov.style.setProperty('--g',g+'px');
     var avail=H-H*.16-nt.offsetHeight-so.offsetHeight-2*g;
     ov.style.setProperty('--v',Math.round(Math.max(130,Math.min(avail,430,W*.8)))+'px');
-    var r=b.getBoundingClientRect(),s=slot.getBoundingClientRect(),k=s.width/r.width;
-    b.style.transform='translate('+(s.left+s.width/2-(r.left+r.width/2))+'px,'+(s.top+s.height/2-(r.top+r.height/2))+'px) scale('+k+')';
+    // measure where the button rests, even if it is mid-glide (Esc and a click together): undo its current transform first
+    var r=b.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(b).transform),s=slot.getBoundingClientRect(),
+      rw=r.width/(m.a||1),rcx=r.left+r.width/2-m.e,rcy=r.top+r.height/2-m.f,k=s.width/rw;
+    b.style.transform='translate('+(s.left+s.width/2-rcx)+'px,'+(s.top+s.height/2-rcy)+'px) scale('+k+')';
     if(instant){void b.offsetWidth;b.style.transition=t}}
-  function set(o){open=o;home.classList.toggle('note-open',o);b.setAttribute('aria-expanded',o?'true':'false');clearTimeout(tm);
+  function set(o){open=o;if(!o&&document.activeElement===b)b.blur();home.classList.toggle('note-open',o);b.setAttribute('aria-expanded',o?'true':'false');clearTimeout(tm);
     if(o){place();b.setAttribute('aria-label','Pause the animation');
       if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setTimeout(function(){var p=v.play();if(p&&p.catch)p.catch(function(){})},2100)}
     else{b.style.transform='';v.pause();still();b.setAttribute('aria-label','Open the note')}}
@@ -1103,6 +1123,7 @@ function turnEase(x){
     [['I','@A','experiment with'],['content','@W','to build'],['an audience.','@C']]];
   function html(line){
     return line.map(function(p){return p.charAt(0)==='@'&&p.length===2?K[p.charAt(1)]:p}).join('')}
+  var N=['ICP to Positioning, then messaging','Performance analytics','Content strategy'],nl=document.getElementById('th-nl');
   function label(st){return st.map(function(l){return l.filter(function(p){return p.charAt(0)!=='@'||p.length!==2}).join(' ')}).join(' ').replace(/\s+/g,' ')}
   // phone: keep each sticker on the line of the word before it, and a tap on a sticker does nothing
   function wrapPhone(el){if(!phone)return;
@@ -1112,7 +1133,12 @@ function turnEase(x){
   var cur=0,bag=[],busy=false,secs=0;
   function next(){if(!bag.length){bag=S.map(function(_,i){return i}).filter(function(i){return i!==cur});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}}return bag.pop()}
   function swap(){
-    var to=next(),st=S[to];cur=to;h.setAttribute('aria-label',label(st));busy=true;
+    var to=next(),st=S[to];cur=to;h.setAttribute('aria-label',N[to]+': '+label(st));busy=true;
+    if(nl){var nc=nl.querySelector('.cur');
+      if(still)nc.textContent=N[to];
+      else{var nn=document.createElement('span');nn.className='nx';nn.textContent=N[to];nl.appendChild(nn);
+        nl.style.setProperty('--d','0s');nl.classList.add('rolling');void nl.offsetWidth;nl.classList.add('go');
+        setTimeout(function(){nl.classList.add('nt');nc.textContent=N[to];nl.removeChild(nn);nl.classList.remove('go','rolling');void nl.offsetWidth;nl.classList.remove('nt')},850)}}
     lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
       if(still){c.innerHTML=m;wrapPhone(c);return}
       var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;ln.appendChild(nx);
