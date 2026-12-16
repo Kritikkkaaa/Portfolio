@@ -215,6 +215,7 @@ html,body{overscroll-behavior:none}
   </div>
 </div>
 
+<script src="../design-system/components.js"></script>
 <script is:inline>
 (function(){
   var stage=document.getElementById('stage'),intro=document.getElementById('intro'),bar=document.getElementById('bar'),ind=document.getElementById('ind'),tip=document.getElementById('tip');
@@ -393,7 +394,7 @@ html,body{overscroll-behavior:none}
     e.addEventListener('mouseleave',hideTip);});
 
   var backL=document.getElementById('back');
-  function setBack(intro){backL.textContent=intro?'← Home':'← About';backL.setAttribute('href',intro?'/home':'#');}
+  function setBack(intro){var lb=intro?'← Home':'← About';if(backL.getAttribute('aria-label')!==lb){backL.textContent=lb;backL.setAttribute('aria-label',lb);backL.classList.remove('js','go');}backL.setAttribute('href',intro?'/home':'#');}
   backL.addEventListener('click',function(ev){if(phase==='intro')return;ev.preventDefault();start();});
   window.addEventListener('resize',function(){fit();if(phase==='intro')cardPose('intro');else if(phase==='grid')place(grid);else if(phase==='focus'){place(focus);showRingClose(true);}else if(phase==='open'){place(openLay);showStory();}moveInd();});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeCard();if(phase==='grid')place(grid);});
