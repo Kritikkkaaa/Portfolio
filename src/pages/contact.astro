@@ -35,6 +35,20 @@ const faqs = [
   { q: 'What’s one con of working with you?', a: 'I have trouble meeting deadlines. I am working on it. 🤞🏻' }
 ];
 
+// laptop cards: what I do, in three steps each, each with a small doodle (top right of the card)
+const services = [
+  { q: 'Content strategy', steps: ['Find what’s working, and why.', 'Pick one goal and put a number on it.', 'Make a one-week plan, then watch the numbers.'],
+    doodle: '/contact/doodle-strategy.webp' },
+  { q: 'Audience research', steps: ['Read what customers complain about: Reddit, comments, support chats.', 'Note what your competitors miss.', 'Split your audience by the stage they’re at.'],
+    doodle: '/contact/doodle-research.webp' },
+  { q: 'Performance analytics', steps: ['Spot where people drop off.', 'Find out why they hesitate: PostHog, comments, reviews.', 'Fix it, test it, track the lift.'],
+    doodle: '/contact/doodle-analytics.webp' },
+  { q: 'Copywriting', steps: ['Write five versions on paper.', 'Mark what isn’t working, then fix it.', 'Cut until only the best one is left.'],
+    doodle: '/contact/doodle-copy.webp' },
+  { q: 'Website', steps: ['Dig into how you built your brand.', 'Find the competition and study how they sell.', 'Pin down who it’s for, then shape the concept.'],
+    doodle: '/contact/doodle-website.webp' }
+];
+
 const T = '#5a1626';
 // the three pictures (public/contact/), used by the phone layout
 const ART: Record<string, { src: string; dark?: boolean }> = {
@@ -97,9 +111,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
 .fold::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.04),rgba(20,2,8,.28))}
 .fold>*{z-index:1}
 /* the two effects from estrela: move-blur (rise out of a blur) and clip (wipe down) */
-@keyframes kMoveBlur{from{opacity:0;transform:translateY(var(--y,100%));filter:blur(20px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes kMoveBlur{from{opacity:0;transform:translateY(var(--y,100%));filter:blur(32px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes kClip{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.fold .mb{animation:kMoveBlur 1.2s cubic-bezier(.22,1,.36,1) var(--d,0s) backwards}
+.fold .mb{animation:kMoveBlur 1.2s cubic-bezier(.165,.84,.44,1) var(--d,0s) backwards}
 /* nav: only the four icons, grey, no background */
 .fold .nav{position:absolute;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px;--y:-60%}
 .fold .sc{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;color:var(--icon-on-bordeaux);outline:none;transition:transform .5s cubic-bezier(.16,1,.3,1)}
@@ -109,34 +123,44 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
 .fold .sc:active{transform:translateY(0) scale(.96)}
 .fold .sc:focus-visible{outline:2px solid var(--mauve);outline-offset:2px;border-radius:6px}
 .fold .sc .ck{display:none}
-.fold .sc.copied .mail{display:none}.fold .sc.copied .ck{display:block}
+/* after a click on the envelope: a mauve label with bordeaux text, just below the icons */
+.fold .sc .tip{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-6px);padding:6px 14px;border-radius:6px;background:var(--mauve);color:var(--bordeaux);font-family:var(--head);font-size:var(--size-caption);letter-spacing:.03em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.16,1,.3,1)}
+.fold .sc .tip.on{opacity:1;transform:translate(-50%,0)}
+.fold .sc.copied > svg:not(.ck){display:none}.fold .sc.copied .ck{display:block}
 .fold .home{position:absolute;left:24px;top:18px;color:var(--mauve)}
 .fold .home:focus-visible{outline-color:var(--mauve)}
 .fold .home svg.ar{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* headline: top left, as on estrela (32vh from the top). The top line and the bottom line each slide sideways with the mouse. */
-.fold .ht{position:absolute;top:32vh;left:0;width:100%}
+.fold .ht{position:absolute;top:26vh;left:0;width:100%}
 .fold .ht h1{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
 .fold .ht-top{display:flex;align-items:center;padding:0 calc(var(--r) * 2);will-change:transform}
+.fold .cta{position:absolute;left:0;right:0;display:flex;justify-content:center;top:calc(26vh + var(--size-title) * 2 + 32px);z-index:3}
+.fold .cta .kbtn-sm{padding:8px 24px}
 .fold .ht-bottom{padding:0 calc(var(--r) * 2);will-change:transform}
 .fold .ht-bi{display:block}
 .fold .ht-icon{display:block;width:.62em;height:.62em;margin:0 calc(var(--r) * 1.8);flex:none}
 .fold .ht-icon svg{display:block;width:100%;height:100%;will-change:transform}
-.fold .ht-icon path{fill:none;stroke:var(--mauve);stroke-width:4;stroke-linecap:square}
-.fold .ht-icon circle{fill:var(--mauve)}
+.fold .ht-icon path{fill:none;stroke:var(--btn-on-bordeaux);stroke-width:4;stroke-linecap:square}
+.fold .ht-icon circle{fill:var(--btn-on-bordeaux)}
 /* five FAQ cards, bottom aligned. JS sets each card's x, width and height. Info card: mauve on a bordeaux page. */
 .fold .fcards{position:absolute;left:calc(var(--r) * 2);right:calc(var(--r) * 2);bottom:calc(var(--r) * 2);height:0}
-.fold .fc{position:absolute;left:0;bottom:0;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:22px 24px;border-radius:6px;background:var(--mauve);color:var(--bordeaux);box-shadow:0 18px 36px rgba(20,2,8,.4);outline:none;will-change:transform,width,height;animation:kClip 1s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * .05s + var(--base,0s)) backwards}
+.fold .fc{position:absolute;left:0;bottom:0;box-sizing:border-box;overflow:hidden;border-radius:6px;background:var(--mauve);color:var(--bordeaux);box-shadow:0 18px 36px rgba(20,2,8,.4);outline:none;will-change:transform,width,height;animation:kClip 1s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * .05s + var(--base,0s)) backwards}
 .fold .fc:focus-visible{box-shadow:0 0 0 2px var(--mauve),0 18px 36px rgba(20,2,8,.4)}
-.fold .fc .t-label{opacity:.7}
-.fold .fc .t-card{color:var(--bordeaux)}
-.fold .fc .ans{margin:0;opacity:var(--o,0);max-height:calc(var(--o,0) * 9em);overflow:hidden;padding-top:calc(var(--o,0) * 10px);color:var(--bordeaux)}
-@media (prefers-reduced-motion:reduce){.fold .mb,.fold .fc{animation:none}.fold .sc{transition:none}}
+/* the card's content is laid out once at the open size and scaled as a whole (JS sets --s), so words never move or re-wrap */
+.fold .fc .fi{position:absolute;left:0;top:0;box-sizing:border-box;width:var(--fw);height:var(--fh);padding:calc(var(--fw) * .0524) calc(var(--fw) * .0571);transform-origin:0 0;transform:scale(var(--s,1));will-change:transform}
+.fold .fc .dsp{float:right;width:calc(var(--fw) * .2143);height:calc(var(--fw) * .2143);margin:0 0 calc(var(--fw) * .019) calc(var(--fw) * .0286)}
+.fold .fc .doodle{--dw:calc(var(--fw) * (.40 - .1857 * var(--g,0)));position:absolute;width:var(--dw);height:var(--dw);left:calc((1 - var(--g,0)) * (var(--fw) - var(--dw)) / 2 + var(--g,0) * (var(--fw) * .9429 - var(--dw)));top:calc((1 - var(--g,0)) * var(--fw) * .34 + var(--g,0) * var(--fw) * .0524);object-fit:contain;object-position:center;pointer-events:none}
+.fold .fc .t-card{display:flow-root;margin:0;font-size:calc(var(--fw) * .0762);line-height:1.15;color:var(--bordeaux)}
+/* underline grows with the card (--g goes 0 to 1) */
+.fold .fc .t-card::after{content:'';display:block;height:calc(var(--fw) * .005);margin-top:calc(var(--fw) * .019);background:var(--bordeaux);width:calc(var(--g,0) * 100%)}
+.fold .fc .ans{list-style:decimal;margin:calc(var(--fw) * .0286) 0 0;padding-left:1.4em;font-size:calc(var(--fw) * .0514);opacity:var(--o,0);color:var(--bordeaux)}
+.fold .fc .ans li{margin:0}
+.fold .fc .ans li + li{margin-top:.5em}
+@media (prefers-reduced-motion:reduce){.fold .mb,.fold .fc{animation:none}.fold .sc,.fold .sc .tip{transition:none}}
 
 /* phones: one column */
 .m{display:none}
 @media (max-width: 767px){
-  .fold{display:none}
-  .m{display:block;padding:48px 16px 40px;box-sizing:border-box}
   .m .back{position:static;display:inline-block;min-height:32px}
   .m h2{margin:22px 0 14px;font-family:'EB Garamond',serif;font-weight:500;font-size:30px}
   .m .list{display:grid;gap:14px}
@@ -164,6 +188,33 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
   .m .strip .art{position:relative;display:block;aspect-ratio:252/327;overflow:hidden}
   .m .qa .a{display:block;font-size:18px;line-height:1.4;opacity:1;margin-top:12px}
 }
+
+/* ---- phone (under 768px): one column, nothing follows the mouse. Same markup as the laptop. ---- */
+@media (max-width:767px){
+  html,body{background:var(--bordeaux);color:var(--mauve)}
+  /* one gap (40px) between icons, heading, button and cards */
+  .fold{display:flex;flex-direction:column;gap:40px;height:auto;min-height:100vh;min-height:100svh;overflow:visible;padding:76px 20px 44px;box-sizing:border-box}
+  .fold::before{opacity:.2}
+  .fold .home{left:20px;top:20px}
+  .fold .nav{position:relative;top:auto;left:auto;transform:none;justify-content:center;margin:0 auto}
+  .fold .sc{width:52px;height:52px}
+  .fold .ht{position:relative;top:auto;margin:0;color:var(--mauve)}
+  .fold .ht h1{font-size:var(--size-title-m);color:var(--mauve)}
+  .fold .ht-top,.fold .ht-bottom{display:block;padding:0;will-change:auto}
+  .fold .ht-tl{display:inline}
+  .fold .ht-icon{display:none}
+  .fold .cta{position:relative;top:auto;margin:0}
+  /* the cards scroll sideways, each one open */
+  .fold .fcards{position:relative;left:auto;right:auto;bottom:auto;height:auto;display:flex;gap:16px;margin:0 -20px -36px;padding:0 20px 36px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fold .fcards::-webkit-scrollbar{display:none}
+  .fold .fc{position:relative;left:auto;bottom:auto;flex:0 0 min(300px,80vw);width:auto;height:auto;scroll-snap-align:start;--g:1;--o:1;--s:1;will-change:auto}
+  .fold .fc .fi{position:relative;width:auto;height:auto;padding:20px;transform:none;will-change:auto}
+  .fold .fc .dsp{width:72px;height:72px;margin:0 0 8px 12px}
+  .fold .fc .doodle{position:absolute;top:18px;right:18px;left:auto;width:72px;height:72px}
+  .fold .fc .t-card{font-size:var(--size-card)}
+  .fold .fc .t-card::after{height:2px;margin-top:8px;width:100%}
+  .fold .fc .ans{margin-top:12px;font-size:16px;opacity:1}
+}
 .cb-yes,.cb-no{min-height:40px;padding:0 20px;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer}
 .cb-yes{border:0;background:#E8EBF0;color:#0B0A0F;font-weight:600}
 .cb-no{background:none;border:1px solid #3A3842;color:#E8EBF0}
@@ -174,34 +225,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
 <section class="fold" aria-label="Let's talk!">
 <a class="li home" href="/home"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Home</a>
 <nav class="nav mb" style="--d:.5s" aria-label="Where to find me">
-  {channels.map((c) => <a class="sc" data-cur="nav" data-copy={c.copy} href={c.href} aria-label={`${c.name}: ${c.btn}`} {...ext(c.href)}><Fragment set:html={c.svg.replace('class="','class="')} />{c.copy && <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>}</a>)}
+  {channels.map((c) => <a class="sc" data-cur="nav" data-copy={c.copy} href={c.href} aria-label={`${c.name}: ${c.btn}`} {...ext(c.href)}><Fragment set:html={c.svg.replace('class="','class="')} />{c.copy && <svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>}{c.copy && <span class="tip" aria-live="polite"></span>}</a>)}
 </nav>
 <div class="ht">
   <h1 class="t-title">
-    <span class="ht-top"><span class="ht-tl mb">A people-first</span><span class="ht-icon mb" style="--d:0s" aria-hidden="true"><svg viewBox="11 11 42 42" aria-hidden="true"><path d="M14 23V14H23M41 14H50V23M50 41V50H41M23 50H14V41"/><circle cx="32" cy="32" r="5"/></svg></span><span class="ht-tr mb" style="--d:.07s">digital studio</span></span>
-    <span class="ht-bottom"><span class="ht-bi mb" style="--d:.1s">who build with heart.</span></span>
+    <span class="ht-top"><span class="ht-tl mb" style="--y:60%">Attention isn’t revenue.</span><span class="ht-icon mb" style="--d:0s" aria-hidden="true"><svg viewBox="11 11 42 42" aria-hidden="true"><path d="M14 23V14H23M41 14H50V23M50 41V50H41M23 50H14V41"/><circle cx="32" cy="32" r="5"/></svg></span></span>
+    <span class="ht-bottom"><span class="ht-bi mb" style="--d:.1s;--y:60%">Let’s get your brand customers.</span></span>
   </h1>
 </div>
+<div class="cta mb" style="--d:.3s;--y:60%"><a class="kbtn kbtn-sm" style="--btn:var(--btn-on-bordeaux)" data-cur="nav" href={ch.linkedin.href} target="_blank" rel="noopener">Tell me about your brand<svg class="bi" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
 <div class="fcards">
-  {faqs.map((f, i) => <div class="fc" tabindex="0" role="group" aria-label={f.q} style={`--i:${i}`}><span class="t-label">{String(i + 1).padStart(2, '0')}</span><div><h2 class="t-card">{f.q}</h2><p class="desc ans">{f.a}</p></div></div>)}
+  {services.map((f, i) => <div class="fc" tabindex="0" role="group" aria-label={f.q} style={`--i:${i}`}><div class="fi"><span class="dsp" aria-hidden="true"></span><img class="doodle" src={f.doodle} alt="" width="90" height="90" decoding="async" /><h2 class="t-card">{f.q}</h2><ol class="desc ans">{f.steps.map((st) => <li>{st}</li>)}</ol></div></div>)}
 </div>
 </section>
 
-<main class="m">
-<a class="back" href="/home">Back</a>
-<h1 class="sr">Let's talk!</h1>
-<h2>Where to find me</h2>
-<p class="mail">kritikaupadhyay2001@gmail.com</p>
-<div class="list sq">
-{channels.map((c) => <a class="z chn" data-cur="nav" data-copy={c.copy} href={c.href} aria-label={`${c.name}: ${c.btn}`} style="background: #f3e8ee" {...ext(c.href)}><span class="ov" aria-hidden="true"><span class="btn">{c.btn}</span></span><span class="ic" aria-hidden="true"><Fragment set:html={big(c.svg)} /></span><span class="tag">{c.name}</span></a>)}
-</div>
-<h2>FAQs</h2>
-<p class="sub">What people usually ask me on our first call</p>
-<div class="list">
-{faqs.map((f) => <button class="z qa" type="button" aria-expanded="false" style={`background: ${T}`}><span class="qh"><i class="cb" aria-hidden="true"></i><span class="q">{f.q}</span></span><span class="a">{f.a}</span></button>)}
-</div>
-<div class="strip" aria-hidden="true">{['laptop', 'phone', 'conversation'].map((k) => <span class={ART[k].dark ? 'art dk' : 'art'} style={`background: ${ART[k].dark ? '#5a1626' : '#f3e8ee'}`}><img src={ART[k].src} alt="" loading="lazy" decoding="async"></span>)}</div>
-</main>
 
 <div id="consent" role="dialog" aria-label="Cookie choice" hidden style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 55; max-width: 360px; box-sizing: border-box; padding: 18px 20px; border-radius: 16px; background: #141319; border: 1px solid #3A3842; box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: #C9CDD5">
 <p style="margin: 0 0 14px">Allow cookies on your visit so I know what you resonate with. No ads, I promise.</p>
@@ -217,6 +254,8 @@ document.querySelectorAll('a[data-copy]').forEach(function(a){a.addEventListener
   var txt=a.getAttribute('data-copy');if(!txt||!navigator.clipboard)return;
   e.preventDefault();
   navigator.clipboard.writeText(txt).then(function(){
+    var tip=a.querySelector('.tip');
+    if(tip){tip.textContent='Email copied to clipboard!';tip.classList.add('on');a.classList.add('copied');clearTimeout(a._t);a._t=setTimeout(function(){tip.classList.remove('on');a.classList.remove('copied');setTimeout(function(){tip.textContent=''},300)},2200);return}
     var b=a.querySelector('.btn');if(!b)return;var old=b.getAttribute('data-old')||b.textContent;b.setAttribute('data-old',old);
     b.textContent='Copied';a.classList.add('copied');if(a.closest('.m'))a.classList.add('on');
     clearTimeout(a._t);a._t=setTimeout(function(){b.textContent=old;a.classList.remove('copied')},1600);
@@ -235,13 +274,13 @@ var fold=document.querySelector('.fold');if(!fold||matchMedia('(max-width: 767px
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var top=fold.querySelector('.ht-top'),bot=fold.querySelector('.ht-bottom'),mark=fold.querySelector('.ht-icon svg');
 var box=fold.querySelector('.fcards'),cards=[].slice.call(fold.querySelectorAll('.fc')),n=cards.length;
-var ASPECT=1.25; // width / height of a closed card (estrela uses 1.6, taller here so the questions fit)
-var W,r,imgW,imgScale,baseH,gap,topOff,botOff,mx=0,t=0,tx=0,bx=0,rot=0,forced=null;
+var ASPECT=1.25; // width / height of a closed card (estrela uses 1.6, taller here so the questions fit). Windows under 860px use 1 so the longest answer fits.
+var X0,STEP,W,r,imgW,imgScale,baseH,gap,topOff,botOff,FW,mx=0,t=0,t2=0,tx=0,bx=0,rot=0,forced=null;
 function measure(){
-  W=innerWidth;r=W/144;gap=r;
-  var inner=W-4*r,large=42*r;
+  W=innerWidth;r=W/144;gap=r;ASPECT=W<860?1:1.25;
+  var inner=W-4*r,large=42*r;FW=large;box.style.setProperty('--fw',large+'px');box.style.setProperty('--fh',(large/ASPECT)+'px');
   imgW=(inner-large-gap*(n-1))/(n-1);
-  imgScale=large/imgW-1;baseH=imgW/ASPECT;
+  imgScale=large/imgW-1;baseH=imgW/ASPECT;X0=2*r+large/2;STEP=imgW+gap;
   topOff=Math.max(0,W-top.offsetWidth);botOff=Math.max(0,W-bot.offsetWidth);
   layout(t);
 }
@@ -251,7 +290,7 @@ function layout(f){
   var inv=sum>0?1/sum:0,he=0;
   for(i=0;i<n;i++){
     var ue=1+imgScale*(w[i]*inv),x=i*(imgW+gap)+imgW*he,c=cards[i],o=Math.max(0,Math.min(1,((ue-1)/imgScale-.45)/.4));
-    c.style.width=(imgW*ue)+'px';c.style.height=(baseH*ue)+'px';
+    c.style.width=(imgW*ue)+'px';c.style.height=(baseH*ue)+'px';c.style.setProperty('--s',(imgW*ue/FW).toFixed(4));c.style.setProperty('--g',Math.max(0,Math.min(1,(ue-1)/imgScale)).toFixed(3));
     c.style.transform='translate3d('+x+'px,0,0)';c.style.setProperty('--o',o.toFixed(3));
     he+=ue-1;
   }
@@ -263,12 +302,13 @@ measure();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 function lerp(a,b,k){return a+(b-a)*k}
 function loop(){
-  var p=Math.max(0,Math.min(1,mx/W)),tgt=forced!==null?forced:p*(n-1);
+  var p=Math.max(0,Math.min(1,mx/W)),tgt=forced!==null?forced:Math.max(0,Math.min(n-1,(mx-X0)/STEP));
   if(reduce){t=tgt;tx=topOff*p;bx=botOff*p}
   else{t=lerp(t,tgt,.15);tx=lerp(tx,topOff*p,.025);bx=lerp(bx,botOff*p,.025);rot=lerp(rot,p*180,.025)}
   top.style.transform='translate3d('+tx+'px,0,0)';bot.style.transform='translate3d('+bx+'px,0,0)';
   if(mark&&!reduce)mark.style.transform='rotate('+rot+'deg)';
-  layout(t);
+  t2=reduce?t:lerp(t2,t,.3);
+  layout(t2);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
