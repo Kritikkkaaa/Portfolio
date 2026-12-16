@@ -674,11 +674,11 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 </div>
 <div id="th" class="th">
 <div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
-<h1 class="th-h" aria-label="Copywriting: I turn hesitations into messages people trust." id="th-h">
+<h1 class="th-h" aria-label="Copywriting: I turn hesitations into messages people trust" id="th-h">
 <span class="nl" id="th-nl" aria-hidden="true"><span class="cur">Copywriting</span></span>
 <span class="ln" aria-hidden="true"><span class="cur">I<a class="th-c girl" href={ABOUT} aria-label="About"><img src="/desk/mirror-girl.png" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">About</span></span></span></a>turn hesitations into</span></span>
 <span class="ln" aria-hidden="true"><span class="cur">messages<a class="th-c mid" href={PROJECTS} aria-label="Work"><img src="/desk/work-illustration.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Work</span></span></span></a>people</span></span>
-<span class="ln" aria-hidden="true"><span class="cur">trust.<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Contact</span></span></span></a></span></span>
+<span class="ln" aria-hidden="true"><span class="cur">trust<a class="th-c near" href={LETSTALK} aria-label="Contact"><img src="/desk/rotary-phone.webp" alt=""><span class="tag" aria-hidden="true"><span class="str"></span><span class="tcard"><i class="hole"></i><span class="t">Contact</span></span></span></a></span></span>
 </h1>
 <button class="th-nb" id="th-nb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="th-menu"><i></i><i></i><i></i></button>
 <nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
@@ -1140,9 +1140,9 @@ function turnEase(x){
   var K={};[].slice.call(h.querySelectorAll('.th-c')).forEach(function(a){K[a.getAttribute('aria-label')==='About'?'A':a.getAttribute('aria-label')==='Work'?'W':'C']=a.outerHTML});
   // a line is words and @A/@W/@C stickers, in the order they sit on the line
   var S=[
-    [['I','@A','turn hesitations into'],['messages','@W','people'],['trust.','@C']],
-    [['I','@A','analyse'],['customer','@W','data to'],['drive conversions.','@C']],
-    [['I','@A','experiment with'],['content','@W','to build'],['an audience.','@C']]];
+    [['I','@A','turn hesitations into'],['messages','@W','people'],['trust','@C']],
+    [['I','@A','analyse'],['customer','@W','data to'],['drive conversions','@C']],
+    [['I','@A','experiment with'],['content','@W','to build'],['an audience','@C']]];
   function html(line){
     return line.map(function(p){return p.charAt(0)==='@'&&p.length===2?K[p.charAt(1)]:p}).join('')}
   var N=['Copywriting','Performance analytics','Content strategy'],nl=document.getElementById('th-nl');
