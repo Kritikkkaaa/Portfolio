@@ -41,7 +41,7 @@
 ## 4. Interaction
 - Every clickable element animates on hover or click.
 - The cursor never focuses on anything. Clickable elements show their own hover and click animation.
-- Moving between pages is a camera shutter: a round iris closes to the point that was clicked (0.25s), the screen is bordeaux for an instant, and the next page opens from that same point (0.25s). Every page loads `kritikal-shutter.js` first thing in its head. Laptop only for now, and off for reduced motion. Links that leave the site, and new-tab clicks, have no shutter.
+- Moving between pages is a camera shutter: a round iris closes to the point that was clicked (0.25s), the screen is bordeaux for an instant, and the next page opens from that same point (0.25s). Every page loads `kritikal-shutter.js` first thing in its head. On laptop and phone (it closes to where you tapped), and off for reduced motion. Links that leave the site, and new-tab clicks, have no shutter.
 
 ## 5. Building pages
 - A new page uses only the design system and nothing else. If something is unclear or conflicts, call out the conflict and ask.

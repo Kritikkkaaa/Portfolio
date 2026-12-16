@@ -179,9 +179,13 @@ html,body{overscroll-behavior:none}
 .el.dim:hover img{filter:grayscale(.15) drop-shadow(0 12px 14px rgba(90,22,38,.2))}}
 @media (max-width:700px){
   #hdr{display:block}
-  #bar{top:76px;padding:4px;gap:2px}#bar button{font-size:13.5px;padding:9px 11px;white-space:nowrap}
+  /* phone: the bar sits under the card, scrolls up with the page and stays at the top once it gets there (script sets its top) */
+  #bar{top:76px;padding:4px;gap:2px;transform:translate(-50%,24px);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,visibility 0s .7s,top .5s var(--ease)}
+  #bar.up{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease,visibility 0s 0s,top .5s var(--ease)}
+  #bar.scrolling{transition:none!important}
+  #hdr{transition:opacity .3s ease}#bar button{font-size:13.5px;padding:9px 11px;white-space:nowrap}
   .card.acard.m{padding:20px;display:flex}
-  .acard.m .ph{height:auto;aspect-ratio:5/3}
+  .acard.m .ph{height:auto;aspect-ratio:2/1}
   .acard.m .desc{font-size:14px;line-height:1.6;margin-top:18px}
   .acard.m .desc + .desc{margin-top:10px}
   .back{left:18px}
@@ -229,7 +233,7 @@ html,body{overscroll-behavior:none}
   function isM(){return window.innerWidth<700;}
   function B(){return isM()?Math.min(W()*.2,H()*.12):Math.min(H()*.13,W()*.084);}
   function fit(){stage.style.setProperty('--b',B()+'px');sizeCard();}
-  function topPad(){return isM()?150:H()*.17;}
+  function topPad(){return isM()?96:H()*.17;}
   function pose(e,x,y,rot,s,o){e.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+s+')';e.style.opacity=o;}
 
   // 1. two rings (inner 1/3, outer 2/3) that start wide, ease into place, then turn slowly in opposite directions and breathe
@@ -262,8 +266,9 @@ html,body{overscroll-behavior:none}
   // One set of numbers for the grid AND the opening card, so their edges always line up (card top = top of row 1's cut-outs, card bottom = bottom of row 3's).
   function GL(){
     var P,sc;
-    if(isM()){P=W()*.9/3;sc=Math.min(1.6,P*.86/B());   // phone: the card first, then the cut-outs in 3 columns under it, all scrolling up together
-      return {mobile:true,P:P,sc:sc,cardL:W()*.05,cardW:W()*.9,cardT:topPad(),cardH:mCardH,top:topPad()+mCardH+24};}
+    if(isM()){P=W()*.9/3;sc=Math.min(1.6,P*.64/B());   // phone: the card first, then the cut-outs in 3 columns under it, all scrolling up together
+      var barY=topPad()+mCardH+24;
+      return {mobile:true,P:P,sc:sc,cardL:W()*.05,cardW:W()*.9,cardT:topPad(),cardH:mCardH,barY:barY,top:barY+(bar.offsetHeight||44)+8};}
     P=Math.min(H()*.267,W()/6);sc=Math.min(1.45,P*.86/B());   // one pitch for columns and rows, so the gaps are even
     var icon=B()*sc,top=H()*.131,cardL=W()*.0625,cardW=W()*.3;
     return {mobile:false,P:P,sc:sc,top:top,cardL:cardL,cardW:cardW,cardT:top+(P-icon)/2,cardH:2*P+icon,gridX:cardL+cardW+W()*.0333,padR:cardL};}
@@ -290,7 +295,11 @@ html,body{overscroll-behavior:none}
     else if(state==='away')x=-g.cardW-60;   // slides off the left edge
     else{x=W()/2-g.cardW/2;y=H()*.49-g.cardH/2;s=.2;o=0;}
     card.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';card.style.opacity=o;}
-  function noAnim(on){els.forEach(function(e){e.classList.toggle('scrolling',on);});card.classList.toggle('scrolling',on);}
+  function noAnim(on){els.forEach(function(e){e.classList.toggle('scrolling',on);});card.classList.toggle('scrolling',on);bar.classList.toggle('scrolling',on);}
+  // phone: the bar waits under the card, rides up with the page, and stays at the top (76px) once it gets there; the top fade only shows once you have scrolled
+  var hdr=document.getElementById('hdr');
+  function sticky(fn){if(!isM()){bar.style.top='';hdr.style.opacity='';return;}var g=GL();
+    bar.style.top=(fn===grid?Math.max(76,g.barY-gx):76)+'px';hdr.style.opacity=fn===grid?Math.min(1,gx/60):1;}
   function scrollTo(v){if(phase!=='grid')return;gx=Math.max(0,Math.min(gmax(),v));noAnim(true);place(grid);}
   window.addEventListener('wheel',function(ev){if(phase!=='grid')return;ev.preventDefault();scrollTo(gx+(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY));},{passive:false});
   window.addEventListener('keydown',function(ev){if(phase!=='grid')return;if(ev.key==='ArrowRight')scrollTo(gx+gsx());if(ev.key==='ArrowLeft')scrollTo(gx-gsx());});
@@ -331,7 +340,7 @@ html,body{overscroll-behavior:none}
     e.addEventListener('mouseleave',function(){hovering=false;});});
 
   function place(fn){els.forEach(function(e,i){var p=fn(i);pose(e,p[0],p[1],p[2],p[3],p[4]);
-    e.classList.toggle('dim',fn===openLay&&i!==openIdx);e.classList.toggle('live',fn===focus&&e.dataset.tab===cur);});cardPose(fn===grid?'rest':'away');}
+    e.classList.toggle('dim',fn===openLay&&i!==openIdx);e.classList.toggle('live',fn===focus&&e.dataset.tab===cur);});cardPose(fn===grid?'rest':'away');sticky(fn);}
 
   function moveInd(){var b=btns.filter(function(x){return x.classList.contains('on');})[0];
     if(!b){ind.style.opacity=0;return;}
@@ -373,13 +382,19 @@ html,body{overscroll-behavior:none}
   function setTab(t){cur=t;noAnim(false);btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});moveInd();
     hideTip();closeUI();stopSpin();if(t===null){phase='grid';place(grid);}else{phase='focus';enterFocus();}}
 
-  function start(){fit();setBack(true);closeUI();stopSpin();gx=0;noAnim(false);clear();hideTip();cur=null;phase='intro';bar.classList.remove('up');btns.forEach(function(b){b.classList.remove('on');});ind.style.opacity=0;
+  function start(){fit();setBack(true);closeUI();stopSpin();gx=0;noAnim(false);clear();hideTip();cur=null;phase='intro';bar.classList.remove('up');bar.style.top='';hdr.style.opacity='';btns.forEach(function(b){b.classList.remove('on');});ind.style.opacity=0;
     intro.style.opacity=1;intro.style.pointerEvents='auto';cardPose('intro');startRings();}
 
   // "Come on in": no fading out and in. Each cut-out glides from where it is on its ring to its own place, all together, from all sides.
   document.getElementById('go').onclick=function(){if(phase!=='intro')return;phase='moving';setBack(false);
     stopRings();els.forEach(function(e){e.classList.add('fly');});card.classList.add('fly');
     intro.style.opacity=0;intro.style.pointerEvents='none';
+    if(isM()){els.forEach(function(e){e.style.opacity=0;});cardPose('rest');hdr.style.opacity=0;   // phone: the card first, then the tab bar, then the cut-outs
+      later(function(){sticky(grid);bar.classList.add('up');moveInd();},1100);
+      later(function(){place(grid);},1800);
+      later(function(){phase='grid';},3000);
+      later(function(){els.forEach(function(e){e.classList.remove('fly');});card.classList.remove('fly');},3600);
+      return;}
     place(grid);
     later(function(){bar.classList.add('up');phase='grid';moveInd();},1500);
     later(function(){els.forEach(function(e){e.classList.remove('fly');});card.classList.remove('fly');},1900);};

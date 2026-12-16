@@ -496,6 +496,13 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .ln .nx{position:absolute;left:0;top:100%;padding-top:.14em}
 #th .ln.go .cur,#th .ln.go .nx{transform:translateY(-1.34em)}
 #th .ln.nt .cur,#th .ln.nt .nx{transition:none !important}
+/* phone: the three lines flow as one paragraph, so they roll up together */
+#th .grp{display:block;position:relative;box-sizing:border-box;padding-bottom:.16em}
+#th .grp.rolling{overflow:clip;transition:height .8s cubic-bezier(.7,0,.2,1)}
+#th .grp .gcur,#th .grp .gnx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+#th .grp .gnx{position:absolute;left:0;right:0;top:var(--sh,0)}
+#th .grp.go .gcur,#th .grp.go .gnx{transform:translateY(calc(-1 * var(--sh,0px)))}
+#th .grp.nt,#th .grp.nt .gcur,#th .grp.nt .gnx{transition:none !important}
 #th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
 #th .th-c.near{margin:0 .26em}
 #th .th-c.mid{margin:0 .26em}
@@ -541,7 +548,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-loop{position:absolute;right:48px;bottom:40px;z-index:3;width:250px;height:250px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* "message from Kritika" in her handwriting: "message from" sits on the top edge of the animation's frame, ending at its top-right corner; "Kritika" hangs down the right edge. Only while the animation rests. The frame is inset 11% inside the box. */
 #th .th-tag{--s:250px;position:absolute;right:48px;bottom:40px;width:var(--s);height:var(--s);z-index:3;pointer-events:none}
-#th .th-tag span{position:absolute;white-space:nowrap;font:400 calc(var(--s) * .12)/1 'Kritika Hand',Marcellus,cursive;color:#2f55e0;opacity:1;transition:opacity .5s ease 1.6s}
+#th .th-tag span{position:absolute;white-space:nowrap;font:400 calc(var(--s) * .12)/1 'Kritika Hand',Marcellus,cursive;color:#2f55e0;opacity:1;transition:opacity .5s ease .7s}
 #th .th-tag .tm{right:11%;bottom:calc(89% + 3px)}
 #th .th-tag .tk{left:calc(89% + 3px);top:11%;writing-mode:vertical-rl}
 #th.note-open .th-tag span{opacity:0;transition:opacity .25s ease}
@@ -551,9 +558,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-hint{display:block;position:absolute;right:calc(48px + 125px);bottom:calc(40px + 125px);z-index:4;transform:translate(50%,50%) translateY(6px);padding:11px 18px;background:#5a1626;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(246,241,232,.14);outline:1px solid rgba(246,241,232,.4);outline-offset:-5px;filter:drop-shadow(0 8px 10px rgba(70,20,30,.25));font:400 15px Marcellus,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:#f6f1e8;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 #th:not(.note-open) .th-loop:hover~.th-hint{opacity:1;transform:translate(50%,50%)}
 }
-#th .th-loop{overflow:hidden;transition:transform 1.4s cubic-bezier(.65,0,.35,1) 1.1s}
+#th .th-loop{overflow:hidden;transition:transform .8s cubic-bezier(.65,0,.35,1) .1s}
 #th.note-open .th-loop{transition:transform 1.8s cubic-bezier(.65,0,.35,1);z-index:6}
-#th .th-h,#th .th-nb{transition:translate 1.4s cubic-bezier(.65,0,.35,1) 1.1s,opacity .35s ease}
+#th .th-h,#th .th-nb{transition:translate .9s cubic-bezier(.65,0,.35,1) .15s,opacity .35s ease}
 #th.note-open .th-h,#th.note-open .th-nb{translate:0 -125vh;transition-delay:0s}
 /* the open page: a slot for the animation, the handwritten note under it, the social icons last */
 #th .th-open{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g,22px);padding:4vh 5vw;box-sizing:border-box;pointer-events:none;visibility:hidden;transition:visibility 0s .5s}
@@ -571,6 +578,12 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-ico svg{width:34px;height:34px}
 @media (prefers-reduced-motion: reduce){#th .th-h,#th .th-nb,#th .th-loop,#th .th-nt,#th .th-soc{transition-duration:.01s !important;transition-delay:0s !important}}
 #th .th-loop video{display:block;width:128%;height:128%;margin:-14%;max-width:none;object-fit:fill;filter:url(#th-ink);pointer-events:none}
+/* touch screens: the video is only a source; the picture is a transparent still, and a canvas while it plays (no white box) */
+#th .th-loop .th-still,#th .th-loop .th-cv{display:none;width:128%;height:128%;margin:-14%;max-width:none;pointer-events:none}
+#th.th-soft .th-loop .th-still{display:block}
+#th.th-soft .th-loop video{position:absolute;left:0;top:0;opacity:0;filter:none}
+#th.th-soft .th-loop.cv-on .th-cv{display:block}
+#th.th-soft .th-loop.cv-on .th-still{display:none}
 #th .th-loop:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
 
 @media (prefers-reduced-motion: reduce){#th *{transition:none !important}#th .th-c:hover .tag{transform:translate(-50%,-50%)}}
@@ -582,7 +595,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #land{--kc:.55;--ks:.4}
   #th .th-h{left:7vw;right:7vw;top:44%;font-size:11.4vw;line-height:1.2;white-space:normal}
   #th .th-h .nl{font-size:22px;line-height:26px;padding-bottom:8px}
-  #th .th-h .nl .nx{display:none}
+  #th .nl.go .cur,#th .nl.go .nx{transform:translateY(-34px)}
   #th .th-h .ln{display:inline;margin:0}
   #th .th-h .ln{padding:0}
   #th .ln .cur{display:inline}
@@ -591,7 +604,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #th.nav-open .th-menu{opacity:1;pointer-events:auto}
   #th .th-menu .li{font-size:30px;transform:translateY(18px)}
   #th.nav-open .th-menu .li{transform:none}
-  #th .th-nb{z-index:7}
+  #th .th-nb{z-index:7;right:54px;top:34px}
   #th .th-menu .ph-only{display:inline-flex}
   #th.nav-open .th-menu .li:nth-child(4){transition-delay:.42s}
   #th.nav-open .th-menu .li:nth-child(5){transition-delay:.56s}
@@ -671,7 +684,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 <nav class="th-menu" id="th-menu" aria-label="Main"><a class="li" href={ABOUT}>About</a><a class="li" href={PROJECTS}>Work</a><a class="li" href={LETSTALK}>Contact</a></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="th-ink" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .353  0 0 0 0 .086  0 0 0 0 .149  -1.6 0 0 0 1.3"/></filter></svg>
 <div class="th-tag" aria-hidden="true"><span class="tm">message from</span><span class="tk">Kritika</span></div>
-<button class="th-loop" id="th-loop" type="button" aria-label="Open the note" aria-expanded="false"><video src="/work-river/idea-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></button>
+<button class="th-loop" id="th-loop" type="button" aria-label="Open the note" aria-expanded="false"><img class="th-still" src="/work-river/idea-still.webp" alt="" width="720" height="720" aria-hidden="true"><canvas class="th-cv" width="540" height="540" aria-hidden="true"></canvas><video src="/work-river/idea-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video></button>
 <div class="th-hint" aria-hidden="true">Click to read</div>
 <div class="th-open" id="th-open"><div class="th-slot" id="th-slot"></div><div class="th-nt" id="th-nt"><p>Hey, I am Kritika!</p><p>Every portfolio has a story, and this is mine.</p><p>Take a look around, see what you like. Skim over the rest. And when you are done, we can chat on X about the weather. ;)</p><p>I am glad you came. See ya!</p></div><div class="th-soc" id="th-soc"><div class="th-ico"><a href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path></svg></a><a href="https://x.com/verykritikal" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path></svg></a><a href="https://www.instagram.com/verykritikal/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"  aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"></circle></svg></a></div><button class="li" id="th-close" type="button">Close</button></div></div>
 
@@ -1085,7 +1098,16 @@ function turnEase(x){
   var home=document.getElementById('th'),b=document.getElementById('th-loop'),v=b&&b.querySelector('video'),slot=document.getElementById('th-slot'),nt=document.getElementById('th-nt'),so=document.getElementById('th-soc'),ov=document.getElementById('th-open');
   if(!home||!v||!slot)return;
   var open=false,tm=0,STILL=.6;
-  function still(){try{v.currentTime=STILL}catch(e){}}
+  var soft=matchMedia('(hover:none)').matches||matchMedia('(max-width: 767px)').matches,cv=b.querySelector('.th-cv'),cx=soft&&cv?cv.getContext('2d',{willReadFrequently:true}):null,drawing=false;
+  if(cx)home.classList.add('th-soft');
+  // paint one video frame as bordeaux ink on transparent: the same maths as the svg filter (alpha = 1.3 - 1.6 x red)
+  function paint(){if(!cx||v.readyState<2)return;try{cx.drawImage(v,0,0,540,540);var im=cx.getImageData(0,0,540,540),d=im.data;
+    for(var i=0;i<d.length;i+=4){var a=1.3-1.6*d[i]/255;d[i]=90;d[i+1]=22;d[i+2]=38;d[i+3]=a<=0?0:a>=1?255:a*255}
+    cx.putImageData(im,0,0);b.classList.add('cv-on')}catch(e){}}
+  function loop(){if(!drawing)return;paint();if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(loop);else requestAnimationFrame(loop)}
+  v.addEventListener('play',function(){if(!cx||drawing)return;drawing=true;loop()});
+  v.addEventListener('pause',function(){drawing=false});
+  function still(){try{v.currentTime=STILL}catch(e){}if(cx){drawing=false;b.classList.remove('cv-on')}}
   if(v.readyState>=2)still();else v.addEventListener('loadeddata',function(){if(!open)still()},{once:true});
   // size the stack to the screen, then glide the animation from where it rests into its slot
   function place(instant){
@@ -1113,7 +1135,7 @@ function turnEase(x){
 // the headline: every 10 seconds the three lines roll up like a slot machine into a new statement; the stickers (About, Work, Contact) travel with their lines
 (function(){
   var h=document.getElementById('th-h'),home=document.getElementById('th');if(!h||!home)return;
-  var phone=matchMedia('(max-width: 767px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches||phone;
+  var phone=matchMedia('(max-width: 767px)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var lns=[].slice.call(h.querySelectorAll('.ln')),root=document.documentElement;
   var K={};[].slice.call(h.querySelectorAll('.th-c')).forEach(function(a){K[a.getAttribute('aria-label')==='About'?'A':a.getAttribute('aria-label')==='Work'?'W':'C']=a.outerHTML});
   // a line is words and @A/@W/@C stickers, in the order they sit on the line
@@ -1129,6 +1151,8 @@ function turnEase(x){
   function wrapPhone(el){if(!phone)return;
     [].slice.call(el.querySelectorAll('.th-c')).forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' '),w=t.textContent.slice(i+1);t.textContent=i>=0?t.textContent.slice(0,i+1):'';
       var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)})}
+  var grp=null,gcur=null;
+  if(phone){grp=document.createElement('span');grp.className='grp';gcur=document.createElement('span');gcur.className='gcur';grp.appendChild(gcur);h.insertBefore(grp,lns[0]);lns.forEach(function(l,i){if(i)gcur.appendChild(document.createTextNode(' '));gcur.appendChild(l)})}
   if(phone){wrapPhone(h);h.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.th-c'))e.preventDefault()})}
   var cur=0,bag=[],busy=false,secs=0;
   function next(){if(!bag.length){bag=S.map(function(_,i){return i}).filter(function(i){return i!==cur});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}}return bag.pop()}
@@ -1139,12 +1163,20 @@ function turnEase(x){
       else{var nn=document.createElement('span');nn.className='nx';nn.textContent=N[to];nl.appendChild(nn);
         nl.style.setProperty('--d','0s');nl.classList.add('rolling');void nl.offsetWidth;nl.classList.add('go');
         setTimeout(function(){nl.classList.add('nt');nc.textContent=N[to];nl.removeChild(nn);nl.classList.remove('go','rolling');void nl.offsetWidth;nl.classList.remove('nt')},850)}}
-    lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
+    if(phone&&!still)phoneRoll(st);
+    else lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
       if(still){c.innerHTML=m;wrapPhone(c);return}
       var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;ln.appendChild(nx);
       ln.style.setProperty('--d',(i*.16)+'s');ln.classList.add('rolling');void ln.offsetWidth;ln.classList.add('go');
       setTimeout(function(){ln.classList.add('nt');c.innerHTML=m;ln.removeChild(nx);ln.classList.remove('go','rolling');void ln.offsetWidth;ln.classList.remove('nt')},i*160+850)});
     setTimeout(function(){busy=false},still?50:1400)}
+  function phoneRoll(st){
+    var sh=grp.offsetHeight,extra=sh-gcur.offsetHeight,nx=document.createElement('span');nx.className='gnx';nx.setAttribute('aria-hidden','true');
+    nx.innerHTML=st.map(function(l){return '<span class="ln"><span class="cur">'+html(l)+'</span></span>'}).join(' ');wrapPhone(nx);
+    grp.style.height=sh+'px';grp.style.setProperty('--sh',sh+'px');grp.appendChild(nx);var nh=nx.offsetHeight+extra;
+    grp.classList.add('rolling');void grp.offsetWidth;grp.classList.add('go');grp.style.height=nh+'px';
+    setTimeout(function(){lns.forEach(function(l,i){var c=l.querySelector('.cur');c.innerHTML=html(st[i]);wrapPhone(c)});
+      grp.classList.add('nt');grp.removeChild(nx);grp.classList.remove('go','rolling');grp.style.height='';void grp.offsetWidth;grp.classList.remove('nt')},850)}
   // count only quiet seconds: not during the intro, not while the note or menu is open, not in a hidden tab
   setInterval(function(){
     if(busy||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;

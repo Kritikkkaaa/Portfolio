@@ -6,8 +6,6 @@ import '../design-system/tokens.css';
 import '../design-system/components.css';
 import { bySlug } from '../data/cases';
 import Analytics from '../components/Analytics.astro';
-const RESUME = { label: 'Read my resume', href: 'https://drive.google.com/file/d/1N3Y5Ox7I9qyHALM9LQUa7119Z-LBgCR6/view?usp=sharing&utm_source=portfolio&utm_medium=website&utm_campaign=hunt-2026&utm_id=kritikal-work-resume' };
-const LINKEDIN = { label: 'Find me on LinkedIn', href: 'https://www.linkedin.com/in/kritika-upadhyay-2001/' };
 const ORDER = [
   // [slug, doodle, alt, description]. Descriptions are drafts from each case's own TL;DR, for Kritika to edit.
   ['plane-one-campaign', '/work-river/campaigns.jpg', 'Two hands meeting in a high-five', 'Plane asked free Community users to pay once for Plane One. I ran the launch solo, on Twitter.', 'Case study'],
@@ -34,10 +32,6 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
 <a class="ww-back" id="ww-back" href="/home">← Back</a>
 <div class="ww-headrow">
 <h1 id="ww-h1">Work &amp; Projects</h1>
-<div class="ww-btns">
-<a class="li li-sm" href={LINKEDIN.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg>{LINKEDIN.label}</a>
-<a class="kbtn kbtn-sm" href={RESUME.href} target="_blank" rel="noopener"><svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>{RESUME.label}</a>
-</div>
 </div>
 </header>
 <div class="ww-rows" id="ww-rows"></div>
@@ -71,6 +65,9 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-btns .kbtn { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
   .ww-btns .ext { flex: none; }
   .ww .li { color: var(--mauve); }
+  .ww-acts { display: flex; flex-direction: row; align-items: center; gap: clamp(20px, 2.4vw, 36px); flex-wrap: wrap; }
+  .ww-acts .kbtn, .ww-acts .li { flex: none; white-space: nowrap; }
+  .ww-acts .li { display: inline-flex; align-items: center; gap: 8px; }
   .ww-bottom { position: absolute; bottom: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: center; padding: 20px var(--ww-pad); pointer-events: none; }
   .ww-cap { font-family: var(--hand); font-size: var(--size-hand-m); color: var(--ink-light); }
 
@@ -161,10 +158,13 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   const rows = ITEMS.map((it, i) => {
     const el = document.createElement('div');
     el.className = 'ww-row';
-    el.innerHTML = `<div class="ww-text"><h2 class="ww-title">${it.title}</h2><p class="ww-desc">${it.desc}</p><a class="kbtn kbtn-sm" href="${it.href}" tabindex="-1">Read the case study →</a></div>`;
+    el.innerHTML = `<div class="ww-text"><h2 class="ww-title">${it.title}</h2><p class="ww-desc">${it.desc}</p><div class="ww-acts"><a class="kbtn kbtn-sm" href="${it.href}" tabindex="-1">Read →</a><a class="li li-sm" href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" tabindex="-1">Find me on LinkedIn<svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></a></div></div>`;
     rowsEl.appendChild(el);
     return el;
   });
+
+  // the underlined buttons are built above, so the design system's button behaviour (letter roll, crest) loads after them
+  import('../design-system/components.js');
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canTilt = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -310,7 +310,6 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   requestAnimationFrame(frame);
 
 </script>
-<script src="../design-system/components.js"></script>
 <script is:inline src="/kritikal-cursor.js" defer></script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 /* Kritikal shutter: every page change on the site closes like a camera iris
    to the point you clicked (0.25s), the screen is bordeaux for an instant,
    and the next page opens from that same point (0.25s).
-   Laptop only for now; off for reduced motion. Load it first thing in <head>, without defer. */
+   On laptop and phone (it closes to where you tapped); off for reduced motion. Load it first thing in <head>, without defer. */
 (function () {
   var MS = 250, COLOR = '#5a1626', KEY = 'kshut';
   var mq = window.matchMedia;
   function on() {
-    return mq && mq('(min-width: 768px)').matches && !mq('(prefers-reduced-motion: reduce)').matches;
+    return mq && !mq('(prefers-reduced-motion: reduce)').matches;
   }
   var root = document.documentElement;
   var css = document.createElement('style');
