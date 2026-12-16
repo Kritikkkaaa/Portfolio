@@ -568,7 +568,7 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 #th .th-soc a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;color:var(--bd);transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease}
 #th .th-soc a:hover,#th .th-soc a:focus-visible{transform:translateY(-6px);filter:drop-shadow(0 8px 8px rgba(70,20,30,.25))}
 #th .th-soc a:focus-visible{outline:2px solid var(--bd);outline-offset:4px}
-#th .th-soc svg{width:34px;height:34px}
+#th .th-ico svg{width:34px;height:34px}
 @media (prefers-reduced-motion: reduce){#th .th-h,#th .th-nb,#th .th-loop,#th .th-nt,#th .th-soc{transition-duration:.01s !important;transition-delay:0s !important}}
 #th .th-loop video{display:block;width:128%;height:128%;margin:-14%;max-width:none;object-fit:fill;filter:url(#th-ink);pointer-events:none}
 #th .th-loop:focus-visible{outline:2px solid var(--bd);outline-offset:6px;border-radius:8px}
@@ -1178,7 +1178,7 @@ function turnEase(x){
       var t0=null,D=1300,pad=40;function step(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/D);var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;draw(-pad+e*(W+2*pad),4);if(t<1)raf=requestAnimationFrame(step);else draw(0,0)}
       raf=requestAnimationFrame(step)}
     function roll(){cancelAnimationFrame(raf);size();if(still)return;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('go')},1800)}
-    setTimeout(size,0);a.addEventListener('mouseenter',crest);a.addEventListener('focus',crest);a.addEventListener('click',roll);
+    setTimeout(size,0);if(window.ResizeObserver)new ResizeObserver(size).observe(a);a.addEventListener('mouseenter',crest);a.addEventListener('focus',crest);a.addEventListener('click',roll);
   });
 })();
 </script>
