@@ -987,16 +987,15 @@ function turnEase(x){
     function end(){if(fired)return;fired=true;e.removeEventListener('transitionend',on);clearTimeout(t);cb()}
     function on(ev){if(ev.target===e&&ev.propertyName==='transform')end()}
     e.addEventListener('transitionend',on);t=setTimeout(end,reduce?0:3000)}
-  var timers=[],svg,loose,rim,items,gap,hint,go,q,full,done,leaving,px,py,tx,ty,rot,sc,vb,drag,cx=(MC+.5)*CW,cy=(MR+.5)*CH,introDone=false;
+  var timers=[],shA,shB,svg,loose,rim,items,gap,hint,go,q,full,done,leaving,px,py,tx,ty,rot,sc,vb,drag,cx=(MC+.5)*CW,cy=(MR+.5)*CH,introDone=false;
   function later(f,ms){var t=setTimeout(f,ms);timers.push(t);return t;}
   function setLoose(){loose.setAttribute('transform','translate('+(px+tx)+','+(py+ty)+') rotate('+rot+') scale('+sc+') translate('+(-cx)+','+(-cy)+')');}
   function mount(){
     timers.forEach(clearTimeout);timers=[];edges();done=false;leaving=false;drag=null;tx=0;ty=0;rot=10;sc=1.2;vb={x:0,y:0,w:W,h:H};
     pz.className='';
     pz.innerHTML='<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
-      +'<defs><filter id="pz-rest" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset in="b" dx="0" dy="20" result="o"/><feFlood flood-color="#000" flood-opacity=".7"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-      +'<filter id="pz-held" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="14" result="b"/><feOffset in="b" dx="0" dy="32" result="o"/><feFlood flood-color="#000" flood-opacity=".6"/><feComposite in2="o" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
-      +'<g class="pz-pieces"></g><path class="pz-gap" fill="#a98a9c"/><image class="pz-full" x="-72" y="-70" width="1584" height="990" preserveAspectRatio="xMidYMid slice"/><g class="pz-loose" filter="url(#pz-rest)"></g>'
+      +'<defs></defs>'
+      +'<g class="pz-pieces"></g><path class="pz-gap" fill="#a98a9c"/><image class="pz-full" x="-72" y="-70" width="1584" height="990" preserveAspectRatio="xMidYMid slice"/><g class="pz-loose"></g>'
       +'<text class="pz-q" font-size="64"><tspan>You found</tspan><tspan>the last piece.</tspan><tspan>Thank you.</tspan></text><text class="pz-hint" font-size="30">drag the piece to complete the puzzle</text></svg>'
       +'<button class="pz-go" type="button">Welcome to my world →</button>';
     svg=pz.querySelector('svg');var defs=svg.querySelector('defs'),pieces=svg.querySelector('.pz-pieces');
@@ -1011,7 +1010,9 @@ function turnEase(x){
     gap.setAttribute('d',piecePath(MC,MR));
     items=[];var r,c;
     for(r=0;r<ROWS;r++)for(c=0;c<COLS;c++){if(c===MC&&r===MR)continue;var o=build(pieces,c,r,IMG,'pz'+r+'_'+c);o.g.setAttribute('class','pz-pc');items.push({g:o.g,c:c,r:r});}
-    var L=build(loose,MC,MR,IMG2,'pzl');rim=el('path',{d:L.P,fill:'none',stroke:'#f3e8ee','stroke-width':'1.8','class':'pz-ln'},L.g);
+    var L=build(loose,MC,MR,IMG2,'pzl');
+    // the shadow under the loose piece is drawn as shapes, not an svg filter: filters made the piece vanish on iPhones
+    shA=el('path',{d:L.P,fill:'#000','fill-opacity':'.16',stroke:'#000','stroke-opacity':'.16','stroke-width':'22','stroke-linejoin':'round',transform:'translate(0 20)'});shB=el('path',{d:L.P,fill:'#000','fill-opacity':'.38',stroke:'#000','stroke-opacity':'.2','stroke-width':'8','stroke-linejoin':'round',transform:'translate(0 20)'});loose.insertBefore(shB,loose.firstChild);loose.insertBefore(shA,loose.firstChild);rim=el('path',{d:L.P,fill:'none',stroke:'#f3e8ee','stroke-width':'1.8','class':'pz-ln'},L.g);
     layout();
     items.forEach(function(it){
       var x=(it.c+.5)*CW-W/2,y=(it.r+.5)*CH-H/2,a=Math.atan2(y,x)+(rnd()-.5)*.8,m=Math.max(W,H)*(.8+rnd()*.5);
@@ -1024,9 +1025,9 @@ function turnEase(x){
     }
     var started=false;function start(){if(started)return;started=true;void svg.getBoundingClientRect();later(fly,80);}
     if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('30px "Kritika Hand"'),new Promise(function(res){setTimeout(res,1500);})]).then(start,start);}else start();
-    loose.addEventListener('pointerdown',function(ev){if(done||+loose.style.opacity<1)return;var p=pt(ev);drag={ox:p.x-(px+tx),oy:p.y-(py+ty)};cls('drag',true);loose.setAttribute('filter','url(#pz-held)');try{loose.setPointerCapture(ev.pointerId);}catch(e){}hint.setAttribute('class','pz-hint');ev.preventDefault();});
+    loose.addEventListener('pointerdown',function(ev){if(done||+loose.style.opacity<1)return;var p=pt(ev);drag={ox:p.x-(px+tx),oy:p.y-(py+ty)};cls('drag',true);shA.setAttribute('transform','translate(0 34)');shB.setAttribute('transform','translate(0 34)');try{loose.setPointerCapture(ev.pointerId);}catch(e){}hint.setAttribute('class','pz-hint');ev.preventDefault();});
     loose.addEventListener('pointermove',function(ev){if(!drag)return;var p=pt(ev);tx=p.x-drag.ox-px;ty=p.y-drag.oy-py;var dist=Math.hypot(px+tx-cx,py+ty-cy),k=Math.min(1,dist/320);rot=10*k;sc=1+.2*k;setLoose();});
-    function release(){if(!drag)return;drag=null;cls('drag',false);var dist=Math.hypot(px+tx-cx,py+ty-cy);if(dist<=.2*Math.min(CW,CH))place();else loose.setAttribute('filter','url(#pz-rest)');}
+    function release(){if(!drag)return;drag=null;cls('drag',false);var dist=Math.hypot(px+tx-cx,py+ty-cy);if(dist<=.2*Math.min(CW,CH))place();else{shA.setAttribute('transform','translate(0 20)');shB.setAttribute('transform','translate(0 20)');}}
     loose.addEventListener('pointerup',release);loose.addEventListener('pointercancel',release);
     go.addEventListener('click',function(e){e.preventDefault();next();});
     function place(){done=true;hint.setAttribute('class','pz-hint');cls('glide',true);cls('set',true);
@@ -1044,8 +1045,8 @@ function turnEase(x){
     if(a>=W/H){vb={x:0,y:0,w:W,h:H};}else{var w=Math.max(H*a,300);if(w>W)w=W;vb={x:Math.max(0,Math.min(W-w,cx-w/2)),y:0,w:w,h:H};}
     svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+vb.h);
     var narrow=vb.w<W*.9,mid=vb.x+vb.w/2;
-    if(!done){if(narrow){px=mid;py=H*.78;}else{px=W*.80;py=H*.70;}tx=0;ty=0;rot=10;sc=narrow?1.3:1.2;setLoose();}
-    if(narrow){hint.setAttribute('x',mid);hint.setAttribute('y',H*.1);hint.setAttribute('font-size',Math.min(30,vb.w/17));hint.style.textAnchor='middle';}
+    if(!done){if(narrow){px=mid;py=H*.56;}else{px=W*.80;py=H*.70;}tx=0;ty=0;rot=10;sc=narrow?1.3:1.2;setLoose();}
+    if(narrow){hint.setAttribute('x',mid);hint.setAttribute('y',H*.1);hint.setAttribute('font-size',Math.min(30,vb.w/21));hint.setAttribute('textLength',Math.round(vb.w*.88));hint.setAttribute('lengthAdjust','spacingAndGlyphs');hint.style.textAnchor='middle';}
     else{hint.setAttribute('x',742);hint.setAttribute('y',222);hint.setAttribute('font-size',30);hint.style.textAnchor='end';}
     var fs=narrow?Math.min(64,vb.w/8.5):64,qy=H*.36;q.setAttribute('font-size',fs);
     [].slice.call(q.querySelectorAll('tspan')).forEach(function(t,i){t.setAttribute('x',mid);t.setAttribute('y',qy+i*fs*1.12);});
