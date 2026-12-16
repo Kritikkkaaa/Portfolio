@@ -18,12 +18,12 @@ const SETS = {
   ],
   Interests: [
     { src: '/desk/iced-latte.png', name: 'Coffee' }, { src: '/desk/fries.webp', name: 'Fries' }, { src: '/about/dessert.png', name: 'Dessert' },
-    { src: '/about/cookies.png', name: 'Cookies' }, { src: '/about/reading.png', name: 'Reading' }, { src: '/about/writing.png', name: 'Writing' },
-    { src: '/about/groceries.png', name: 'Groceries' }, { src: '/about/jewellery.png', name: 'Jewellery' }, { src: '/about/ocean.png', name: 'Ocean and sunset' }
+    { src: '/about/cookies.png', name: 'Cookies' }, { src: '/about/library.webp', name: 'Reading' }, { src: '/about/writing.png', name: 'Writing' },
+    { src: '/about/moon-faces.webp', name: 'Groceries' }, { src: '/about/earring-mirror.webp', name: 'Jewellery' }, { src: '/about/ocean.png', name: 'Ocean and sunset' }
   ],
   Circle: [
-    { src: '/about/vasu.png', name: 'Vasu' }, { src: '/about/dancing.png', name: 'Dancing' }, { src: '/about/beer.png', name: 'Beer' },
-    { src: '/about/shopping.png', name: 'Shopping' }, { src: '/about/mentor.png', name: 'Founder and mentor' }, { src: '/about/manager.png', name: 'Ex manager' }
+    { src: '/about/vasu.png', name: 'Vasu' }, { src: '/about/disco-ball.webp', name: 'Dancing' }, { src: '/about/beer.png', name: 'Beer' },
+    { src: '/about/shopping-bags.webp', name: 'Shopping' }, { src: '/about/tarot-night.webp', name: 'Founder and mentor' }, { src: '/about/manager.png', name: 'Ex manager' }
   ]
 };
 const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src + '?v=4', name: it.name, whole: !!it.whole, featured: i < 3 })));
