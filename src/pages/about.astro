@@ -8,32 +8,108 @@
 // Colours, type, buttons and cards come from the design system (src/design-system). Excluded from git via .git/info/exclude.
 import '../design-system/tokens.css';
 import '../design-system/components.css';
-const TABS = ['Roots', 'Interests', 'Circle'];
+const TABS = ['Roots', 'Interests', 'Circle'];   // keys: used in the data and the code, never shown
+const TAB_LABELS = { Roots: 'My Core', Interests: 'My Interests', Circle: 'My Village' };   // what the tab buttons say
 // the first three of each tab come to the centre; the rest are sidelined
+// An item with `hand` (handwritten line), `desc` and optionally `cta` (button label, opens X_URL) has its real copy; the others still show a placeholder story.
+const X_URL = 'https://x.com/verykritikal';
+const SUBSTACK_URL = 'https://verykritikal.substack.com/p/gunshot-diary';
+// `cta` is the button label; it opens `url` (default: the X profile).
 const SETS = {
   Roots: [
-    { src: '/desk/kritika-mirror.png', name: 'Mirror picture' }, { src: '/desk/brunch-croissant.png', name: 'Breakfast' }, { src: '/desk/tarot-reading.png', name: 'Tarot' },
-    { src: '/about/rasam.png', name: 'Rasam rice' }, { src: '/about/ponies.png', name: 'Ponies' }, { src: '/about/thinking.png', name: 'Thinking' },
-    { src: '/about/feelings.png', name: 'Feelings' }, { src: '/about/connection.png', name: 'Connection' }
+    { src: '/about/thinking.png', name: 'Thinking',
+      hand: `how many voices live in your head?`,
+      desc: `Plot twist: not everyone has an inner monologue. Mine hold a full dialogue, and yes, I join in.` },
+    { src: '/about/feelings.png', name: 'Feeling',
+      hand: `i try to be so chill but my heart keeps writing essays about everything.`,
+      desc: `` },
+    { src: '/about/connection.png', name: 'Connection',
+      hand: `second thing i care about most: my people.`,
+      desc: `Carl Jung is credited with my favourite rule: "Master every technique, then meet a person as 'just another human soul.'"` },
+    { src: '/about/rasam.png', name: 'Rasam rice',
+      hand: `a north indian with a rasam rice recipe. yes, really.`,
+      desc: `A dear friend gave me the recipe. It takes 20 minutes.`, cta: `Wanna join in?` },
+    { src: '/about/moon-faces.webp', name: 'Moon',
+      hand: `when i can't find anyone to blame, i blame the moon.`,
+      desc: `But really, I am trying very hard to get the moon to notice me back.`, cta: `Do you know how I can?` },
+    { src: '/about/ocean.png', name: 'Ocean',
+      hand: `the ocean makes me feel small, in the best way.`,
+      desc: `Nothing is bigger than the ocean. Not my worries, not my desires. Maybe my ambition.` },
+    { src: '/about/earring-mirror.webp', name: 'Jewellery',
+      hand: `i wake up to dress up.`,
+      desc: `I grew up watching Taylor, Kareena and Michelle Obama. With time, my favourite accessories became jewellery, all kinds.`, cta: `Wanna go shopping?` }
   ],
   Interests: [
-    { src: '/desk/iced-latte.png', name: 'Coffee' }, { src: '/desk/fries.webp', name: 'Fries' }, { src: '/about/dessert.png', name: 'Dessert' },
-    { src: '/about/cookies.png', name: 'Cookies' }, { src: '/about/library.webp', name: 'Reading' }, { src: '/about/writing.png', name: 'Writing' },
-    { src: '/about/moon-faces.webp', name: 'Groceries' }, { src: '/about/earring-mirror.webp', name: 'Jewellery' }, { src: '/about/ocean.png', name: 'Ocean and sunset' }
+    { src: '/desk/tarot-reading.png', name: 'Tarot',
+      hand: `the cards only ever told me what i already knew.`,
+      desc: `I got serious about tarot while getting over a situationship. I didn't want a prediction. I wanted a second opinion on the answer I was avoiding: dump him.`, cta: `Read about Gunshot`, url: SUBSTACK_URL },
+    { src: '/desk/iced-latte.png', name: 'Coffee',
+      hand: `i need my coffee in an IV!`,
+      desc: `If I'm quiet and upset in the morning, it's not you. I'm decaffeinated. Once the coffee lands, I feel joy for exactly 10 seconds. Then it's a normal day.`, cta: `Wanna get coffee?` },
+    { src: '/about/library.webp', name: 'Reading',
+      hand: `this is how i see the world: through characters.`,
+      desc: `Books taught me what real observation looks like, and how far imagination can go. Currently reading: Supercommunicators. Month two.` },
+    { src: '/about/shopping-bags.webp', name: 'Shopping',
+      hand: `every dress or shirt i have bought was a business decision!`,
+      desc: `Return on investment: excellent. I said what I said.` },
+    { src: '/desk/fries.webp', name: 'Fries',
+      hand: `carbs are a girl's best friend. i prefer mine as fries.`,
+      desc: `I kid you not: the worst breakups got softer the moment a girlfriend ordered fries for the table.`, cta: `Wanna talk it out over fries?` },
+    { src: '/about/ponies.png', name: 'Ponies',
+      hand: `what happens when the male lead dies in the first 30 minutes?`,
+      desc: `Ponies never looks back. I like drama with a woman at the centre: more character, more depth, a whole show to herself. It's on Hotstar.`, cta: `Wanna watch it together?` },
+    { src: '/about/writing.png', name: 'Writing',
+      hand: `this is how i make sense of things: through words.`,
+      desc: `It started when I began naming my feelings. Turns out humans have far more than happy, sad, angry and anxious. I have been collecting the other words ever since.` },
+    { src: '/about/cookies.png', name: 'Cookies',
+      hand: `milk and cookies: the best girl dinner is the one you make yourself.`,
+      desc: `I am writing a book. It is called Girl Dinner.` }
   ],
   Circle: [
-    { src: '/about/vasu.png', name: 'Vasu' }, { src: '/about/disco-ball.webp', name: 'Dancing' }, { src: '/about/beer.png', name: 'Beer' },
-    { src: '/about/shopping-bags.webp', name: 'Shopping' }, { src: '/about/tarot-night.webp', name: 'Founder and mentor' }, { src: '/about/manager.png', name: 'Ex manager' }
+    { src: '/about/vasu.png', name: 'Girlfriends',
+      hand: `the best invention of society? girlfriends.`,
+      desc: `Tender, supportive and never just one thing. Mine have been all of it, sometimes in the same hour.` },
+    { src: '/about/beer.png', name: 'Beer',
+      hand: `i like my alcohol a little mango and a little fuzzy.`,
+      desc: `And then I pair it with whatever is in my purse. Wait, what is in my purse?`, cta: `Find out` },
+    { src: '/about/disco-ball.webp', name: 'Dancing',
+      hand: `dancing is a feeling before it's an act.`,
+      desc: `You guys don't dance enough in your room, and it shows. I'll do it at a club, alone in my kitchen, or with a guy at 2 in the night.` },
+    { src: '/about/tarot-night.webp', name: 'Tarot lady',
+      hand: `i am the tarot lady of the group.`,
+      desc: `The picture is what happens when you predict things a little too accurately.`, cta: `Want your reading? On the house!` },
+    { src: '/about/manager.png', name: 'Ex-boss',
+      hand: `i got my camera-shy boss into one photo. he got me into extra work.`,
+      desc: `My ex-boss doesn't go out and doesn't like getting his picture taken. But I am the king of convincing people. The next day, he loaded me up with work.` },
+    { src: '/about/dessert.png', name: 'Dessert',
+      hand: `gluttony became a sin when god saw me eating dessert.`,
+      desc: `No joke. Go ask him. I'll be in the dessert line.` },
+    { src: '/desk/brunch-croissant.png', name: 'Breakfast',
+      hand: `do you believe in breakfast?`,
+      desc: `The founder of the Human Library, where you borrow a person instead of a book, asked us this once. I haven't stopped thinking about it since.` }
   ]
 };
-const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src + '?v=4', name: it.name, whole: !!it.whole, featured: i < 3 })));
+// The opening card: shown in the grid view only (it slides away when a tab or a cut-out is opened). Paragraphs are separate <p>s.
+const ABOUT_CARD = {
+  photo: '/about/mirror-full.jpg?v=1',
+  alt: 'Kritika taking a mirror selfie in a boutique',
+  paras: [
+    `You've caught me in my natural habitat: dressed up and shopping somewhere I can't afford. I've always dreamed beyond my capabilities. Three and a half years of product marketing later, I'm ready to indulge the bug that says, "You want more." This portfolio is that journey: more creativity, more people to learn from, more money, for me and the business.`,
+    `I'm good at understanding users, I make content and campaigns they remember, and I love bringing them together. Logged out, I'm usually reading or cooking. Look around and click anything that catches your eye. Core is who I am. Interests is what I love. Village is who I do life with.`
+  ]
+};
+const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src + '?v=4', name: it.name, whole: !!it.whole, featured: i < 3, hand: it.hand || '', desc: it.desc || '', cta: it.cta || '', href: it.cta ? (it.url || X_URL) : '' })));
 ---
 <!doctype html>
 <html lang="en">
 <head>
+<script is:inline src="/kritikal-shutter.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/mark-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/mark-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
 <style is:inline>
@@ -69,14 +145,33 @@ html,body{overscroll-behavior:none}
 #tip .note{margin:10px 0 0;font-size:calc(var(--size-hand-m)*.9)}
   .el img.whole{border-radius:14px;box-shadow:0 6px 18px rgba(90,22,38,.18)}
   .el.scrolling{transition:none!important}
+/* picking a tab: a soft glide that overshoots a little and settles (per-cut-out delay is set by script) */
+.el.glide{transition:transform 1.25s cubic-bezier(.34,1.3,.64,1),opacity .5s ease}
+/* opening card: positioned and sized by script (the same numbers as the grid, so its top and bottom line up with the first and last row) */
+.card.acard{position:absolute;left:0;top:0;z-index:2;opacity:0;display:flex;flex-direction:column;padding:26px;box-sizing:border-box;overflow:hidden;
+  box-shadow:0 10px 30px rgba(90,22,38,.28);transform-origin:50% 50%;will-change:transform;
+  transition:transform .8s cubic-bezier(.34,1.3,.64,1),opacity .4s ease}
+.acard.fly{transition:transform 1.4s cubic-bezier(.34,1.25,.64,1),opacity .5s ease}
+.acard.scrolling{transition:none!important}
+/* photo: 35% of the card, the head starts 3px under the top edge. The offset is a share of the photo's width (head top is ~39.5% down a 3:4 photo), so it holds at any card size */
+.card.acard .ph{flex:none;height:calc(var(--card-h) * .35);overflow:hidden;border-radius:3px}
+.acard .ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;margin-top:calc(-52.7% + 3px);user-select:none;-webkit-user-drag:none}
+.acard .desc + .desc{margin-top:12px}
+.acard .desc{margin:20px 0 0;max-width:none;font-size:var(--card-fs,calc(var(--size-desc)*.89));line-height:var(--card-lh,1.6);text-align:justify}
+@media (prefers-reduced-motion:reduce){.acard,.acard.fly{transition:opacity .3s ease}}
 .el{cursor:pointer}
 #story{position:absolute;left:50%;width:min(560px,50vw);transform:translateX(-50%);text-align:center;z-index:3;opacity:0;pointer-events:none;transition:opacity .45s ease}
-#story .cap{font-family:var(--hand);font-size:28px;line-height:1.2;color:var(--ink);margin:0 0 8px;transform:rotate(-1.2deg);white-space:nowrap}
+#story .cap{font-family:var(--hand);font-size:28px;line-height:1.2;color:var(--ink);margin:0 auto 16px;max-width:520px;text-wrap:balance;transform:rotate(-1.2deg)}
 #story .desc{font-family:var(--body);font-size:calc(var(--size-desc)*.95);line-height:1.65;color:var(--slate);margin:0 auto;max-width:440px}
 .stage button.li{background:none;border:0}
 #story .acts{display:flex;justify-content:center;gap:28px;margin-top:18px}
-#story .li{pointer-events:none}
-#story.on .li{pointer-events:auto}
+#story .li,#story .kbtn{pointer-events:none}
+#story.on .li,#story.on .kbtn{pointer-events:auto}
+#story .kbtn{margin-top:16px}
+/* Close in the middle of the ring: back to the grid */
+#ringclose{position:absolute;left:0;top:0;z-index:3;opacity:0;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .5s ease}
+#ringclose.on{opacity:1;pointer-events:auto}
+#story .kbtn[hidden]{display:none}
 .el:not(.loop) img{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .6s ease}
 @media (hover:hover){.el:not(.loop):hover img{transform:translateY(-5px) scale(1.07);filter:drop-shadow(0 12px 14px rgba(90,22,38,.22))}}
 .el.dim img{filter:grayscale(1) drop-shadow(0 4px 6px rgba(90,22,38,.1))}
@@ -84,9 +179,13 @@ html,body{overscroll-behavior:none}
 .el.dim:hover img{filter:grayscale(.15) drop-shadow(0 12px 14px rgba(90,22,38,.2))}}
 @media (max-width:700px){
   #hdr{display:block}
-  #bar{top:76px;padding:5px}#bar button{font-size:15px;padding:9px 15px}
+  #bar{top:76px;padding:4px;gap:2px}#bar button{font-size:13.5px;padding:9px 11px;white-space:nowrap}
+  .card.acard.m{padding:20px;display:flex}
+  .acard.m .ph{height:auto;aspect-ratio:5/3}
+  .acard.m .desc{font-size:14px;line-height:1.6;margin-top:18px}
+  .acard.m .desc + .desc{margin-top:10px}
   .back{left:18px}
-  #story{width:88vw}#story .cap{font-size:22px;white-space:normal}#story .desc{font-size:15px}
+  #story{width:88vw}#story .cap{font-size:22px}#story .desc{font-size:15px}
   #story .acts{gap:22px}
 }
 </style>
@@ -100,22 +199,28 @@ html,body{overscroll-behavior:none}
     <button class="kbtn" id="go" type="button">Come on in, I will show you</button>
   </div>
   {ITEMS.map((it, i) => (
-    <div class="el" data-i={i} data-tab={it.tab} data-f={it.featured ? '1' : '0'} data-name={it.name}>
+    <div class="el" data-i={i} data-tab={it.tab} data-f={it.featured ? '1' : '0'} data-name={it.name} data-hand={it.hand} data-desc={it.desc} data-cta={it.cta} data-href={it.href}>
       <img src={it.src} alt={it.name} draggable="false" class={it.whole ? 'whole' : ''} />
     </div>
   ))}
-  <div id="story"><p class="cap"></p><p class="desc"></p><div class="acts"><button id="next" class="li li-sm" type="button">Next</button><button id="close" class="li li-sm" type="button">Close</button></div></div>
+  <aside class="card acard" id="acard" aria-label="About me">
+    <div class="ph"><img src={ABOUT_CARD.photo} alt={ABOUT_CARD.alt} draggable="false" /></div>
+    {ABOUT_CARD.paras.map((t) => <p class="desc">{t}</p>)}
+  </aside>
+  <div id="story"><p class="cap"></p><p class="desc"></p><a class="kbtn kbtn-sm" id="cta" href={X_URL} target="_blank" rel="noopener noreferrer" hidden></a><div class="acts"><button id="next" class="li li-sm" type="button">Next</button><button id="close" class="li li-sm" type="button">Close</button></div></div>
+  <button id="ringclose" class="li li-sm" type="button">Close</button>
   <div id="tip" class="card on-bordeaux"><h3 class="t-card"></h3><p class="desc"></p><p class="note hand-m">(the story goes here)</p></div>
   <div id="bar">
     <span class="ind" id="ind"></span>
-    {TABS.map((t) => (<button type="button" data-tab={t}>{t}</button>))}
+    {TABS.map((t) => (<button type="button" data-tab={t}>{TAB_LABELS[t]}</button>))}
   </div>
 </div>
 
+<script src="../design-system/components.js"></script>
 <script is:inline>
 (function(){
   var stage=document.getElementById('stage'),intro=document.getElementById('intro'),bar=document.getElementById('bar'),ind=document.getElementById('ind'),tip=document.getElementById('tip');
-  var els=[].slice.call(document.querySelectorAll('.el')),N=els.length;
+  var els=[].slice.call(document.querySelectorAll('.el')),N=els.length,card=document.getElementById('acard');
   var btns=[].slice.call(bar.querySelectorAll('button'));
   var cur=null,phase='intro',timers=[];
   function later(f,ms){timers.push(setTimeout(f,ms));}
@@ -123,7 +228,7 @@ html,body{overscroll-behavior:none}
   function W(){return window.innerWidth;}function H(){return window.innerHeight;}
   function isM(){return window.innerWidth<700;}
   function B(){return isM()?Math.min(W()*.2,H()*.12):Math.min(H()*.13,W()*.084);}
-  function fit(){stage.style.setProperty('--b',B()+'px');}
+  function fit(){stage.style.setProperty('--b',B()+'px');sizeCard();}
   function topPad(){return isM()?150:H()*.17;}
   function pose(e,x,y,rot,s,o){e.style.transform='translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+s+')';e.style.opacity=o;}
 
@@ -147,15 +252,46 @@ html,body{overscroll-behavior:none}
   function stopRings(){cancelAnimationFrame(raf);raf=null;els.forEach(function(e){e.classList.remove('loop');});}
 
   // 2. the grid: 3 rows, 6 columns on screen; more columns run off to the right and scroll sideways. Gap kept above the bar.
-  var gx=0;function vis(){return isM()?3:6;}
-  function gcols(){return isM()?3:Math.ceil(N/3);}
-  function gsx(){return isM()?W()*.9/3:Math.min(W()*.86/vis(),(H()*.9-topPad())/3);} // one pitch for columns and rows, so the gaps are even
-  function gmax(){return isM()?Math.max(0,Math.ceil(N/3)*gsx()-(H()*.96-topPad())):Math.max(0,(gcols()-vis())*gsx());}
-  function grid(i){var cols=gcols(),r=Math.floor(i/cols),c=i%cols,P=gsx();
-    if(isM())return [(W()-3*P)/2+P/2+c*P,topPad()+P*(r+.5)-gx,0,Math.min(1.6,P*.86/B()),1];
-    var top=topPad()+((H()*.9-topPad())-3*P)/2,sc=Math.min(isM()?1.6:1.45,P*.86/B());
-    return [(W()-vis()*P)/2+P/2+c*P-gx,top+P*(r+.5),0,sc,1];}
-  function scrollTo(v){if(phase!=='grid')return;gx=Math.max(0,Math.min(gmax(),v));els.forEach(function(e){e.classList.add('scrolling');});place(grid);}
+  var gx=0;
+  // Grid slots (laptop): one row per tab, top to bottom Roots / Interests / Circle, each filled left to right in the order of SETS.
+  // Phone: plain 3 columns, row by row.
+  var TABS_=['Roots','Interests','Circle'],colOf=[],rowLen=TABS_.map(function(){return 0;});
+  els.forEach(function(e,i){var r=TABS_.indexOf(e.dataset.tab);colOf[i]=rowLen[r]++;});
+  function gcols(){return isM()?3:Math.max.apply(null,rowLen);}
+  function slot(i){return isM()?[Math.floor(i/3),i%3]:[TABS_.indexOf(els[i].dataset.tab),colOf[i]];}
+  // One set of numbers for the grid AND the opening card, so their edges always line up (card top = top of row 1's cut-outs, card bottom = bottom of row 3's).
+  function GL(){
+    var P,sc;
+    if(isM()){P=W()*.9/3;sc=Math.min(1.6,P*.86/B());   // phone: the card first, then the cut-outs in 3 columns under it, all scrolling up together
+      return {mobile:true,P:P,sc:sc,cardL:W()*.05,cardW:W()*.9,cardT:topPad(),cardH:mCardH,top:topPad()+mCardH+24};}
+    P=Math.min(H()*.267,W()/6);sc=Math.min(1.45,P*.86/B());   // one pitch for columns and rows, so the gaps are even
+    var icon=B()*sc,top=H()*.131,cardL=W()*.0625,cardW=W()*.3;
+    return {mobile:false,P:P,sc:sc,top:top,cardL:cardL,cardW:cardW,cardT:top+(P-icon)/2,cardH:2*P+icon,gridX:cardL+cardW+W()*.0333,padR:cardL};}
+  function gsx(){return GL().P;}
+  function gmax(){var g=GL();return g.mobile?Math.max(0,g.top+Math.ceil(N/3)*g.P-H()*.96):Math.max(0,g.gridX+gcols()*g.P+g.padR-W());}
+  function grid(i){var g=GL(),rc=slot(i),r=rc[0],c=rc[1];
+    if(g.mobile)return [(W()-3*g.P)/2+g.P/2+c*g.P,g.top+g.P*(r+.5)-gx,0,g.sc,1];
+    return [g.gridX+g.P/2+c*g.P-gx,g.top+g.P*(r+.5),0,g.sc,1];}
+  // The opening card (laptop only). 'rest' = in the grid at the left, scrolls with it; 'away' = off the left edge; 'intro' = small and unseen in the middle, where the rings are.
+  var mCardH=0;   // phone: the card is as tall as its content
+  function sizeCard(){var g=GL();card.classList.toggle('m',g.mobile);
+    if(g.mobile){card.style.width=g.cardW+'px';card.style.height='auto';card.style.removeProperty('--card-fs');card.style.removeProperty('--card-lh');mCardH=card.offsetHeight;return;}
+    card.style.width=g.cardW+'px';card.style.height=g.cardH+'px';card.style.setProperty('--card-h',g.cardH+'px');fitCard();}
+  // The paragraphs shrink (never grow past the design size) until the last line sits one padding (26px) above the card's bottom edge: same space on all four sides.
+  function fitCard(){var ps=card.querySelectorAll('.desc'),last=ps[ps.length-1];if(!last)return;
+    card.style.removeProperty('--card-fs');card.style.removeProperty('--card-lh');var fs=parseFloat(getComputedStyle(last).fontSize);
+    function bottom(){return last.offsetTop+last.offsetHeight;}
+    while(fs>10&&bottom()>card.clientHeight-26){fs-=.25;card.style.setProperty('--card-fs',fs+'px');}
+    // the font only moves in steps, so spread what is left over the line spacing: the last line then ends exactly one padding above the bottom edge
+    var lines=0;ps.forEach(function(p){lines+=Math.round(p.offsetHeight/(fs*1.6));});
+    var slack=card.clientHeight-26-bottom();if(slack>0&&lines)card.style.setProperty('--card-lh',(1.6+slack/(lines*fs))+'');}
+  function cardPose(state){var g=GL(),x,y=g.cardT,s=1,o=1;
+    if(state==='rest'){x=g.cardL;if(g.mobile)y-=gx;else x-=gx;}
+    else if(state==='away')x=-g.cardW-60;   // slides off the left edge
+    else{x=W()/2-g.cardW/2;y=H()*.49-g.cardH/2;s=.2;o=0;}
+    card.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';card.style.opacity=o;}
+  function noAnim(on){els.forEach(function(e){e.classList.toggle('scrolling',on);});card.classList.toggle('scrolling',on);}
+  function scrollTo(v){if(phase!=='grid')return;gx=Math.max(0,Math.min(gmax(),v));noAnim(true);place(grid);}
   window.addEventListener('wheel',function(ev){if(phase!=='grid')return;ev.preventDefault();scrollTo(gx+(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY));},{passive:false});
   window.addEventListener('keydown',function(ev){if(phase!=='grid')return;if(ev.key==='ArrowRight')scrollTo(gx+gsx());if(ev.key==='ArrowLeft')scrollTo(gx-gsx());});
   var dragX=null,dragGx=0;
@@ -163,20 +299,39 @@ html,body{overscroll-behavior:none}
   window.addEventListener('pointermove',function(ev){if(dragX!==null)scrollTo(dragGx-((isM()?ev.clientY:ev.clientX)-dragX));});
   window.addEventListener('pointerup',function(){dragX=null;});
 
-  // 3. a tab picked, measured on Vitra's chair finder (1440x900): three big ones (two on top, one below, ~226% of the grid size),
-  // everything else on two rings centred on the page, one with medium ones and one with small ones. The rings run off the screen edges.
-  var TRI=[[.37,.35],[.63,.35],[.5,.68]],TWO=[[.38,.5],[.62,.5]],ONE=[[.5,.5]];
-  var MTRI=[[.27,.31],[.73,.31],[.5,.58]],MTWO=[[.5,.3],[.5,.58]],MONE=[[.5,.44]];
-  function focus(i){var e=els[i];
-    if(e.dataset.tab===cur&&e.dataset.f==='1'){var k=0,tot=0;els.forEach(function(x,j){if(x.dataset.tab===cur&&x.dataset.f==='1'){if(j<i)k++;tot++;}});
-      var pos=tot>=3?(isM()?MTRI:TRI):tot===2?(isM()?MTWO:TWO):(isM()?MONE:ONE);return [W()*pos[k][0],H()*pos[k][1],0,isM()?W()*.38/B():2.25,1];}
-    var others=[];els.forEach(function(x,j){if(!(x.dataset.tab===cur&&x.dataset.f==='1'))others.push(j);});
-    var n=others.indexOf(i),m=Math.floor(n/2),nMed=Math.ceil(others.length/2),nSml=Math.floor(others.length/2);
-    if(isM()){var am=(-90+(m+.5)/(n%2===0?nMed:nSml)*360)*Math.PI/180;return n%2===0?[W()*.5+Math.cos(am)*W()*.64,H()*.47+Math.sin(am)*H()*.5,0,.9,1]:[W()*.5+Math.cos(am)*W()*.78,H()*.47+Math.sin(am)*H()*.62,0,.6,1];}
-    var few=others.length<14; // with only a handful left, keep both rings on the screen (Vitra has ~45 and lets them run off the edges)
-    if(n%2===0){var a=(-90+m/nMed*360+15)*Math.PI/180;return few?[W()*.5+Math.cos(a)*W()*.31,H()*.5+Math.sin(a)*H()*.33,0,1.15,1]:[W()*.5+Math.cos(a)*W()*.36,H()*.55+Math.sin(a)*H()*.54,0,1.15,1];}
-    var b=(-90+m/nSml*360)*Math.PI/180;return few?[W()*.5+Math.cos(b)*W()*.43,H()*.47+Math.sin(b)*H()*.41,0,.7,1]:[W()*.5+Math.cos(b)*W()*.47,H()*.5+Math.sin(b)*H()*.66,0,.56,1];}  function place(fn){els.forEach(function(e,i){var p=fn(i);pose(e,p[0],p[1],p[2],p[3],p[4]);
-    e.classList.toggle('dim',fn===openLay&&i!==openIdx);e.classList.toggle('live',fn===focus&&e.dataset.tab===cur&&e.dataset.f==='1');});}
+  // 3. a tab picked: its cut-outs stand on a ring in the centre and turn slowly, one way. Every other cut-out waits small at the screen edges.
+  var spin=0,SPIN_DEG=6;   // degrees the ring has turned; speed in degrees per second (one turn a minute)
+  function ringGeo(){return isM()?{cx:W()/2,cy:H()*.5,R:Math.min(W()*.36,H()*.25),s:W()*.21/B()}:{cx:W()/2,cy:H()*.54,R:Math.min(W()*.2,H()*.29),s:1.15};}
+  function focus(i){var g=ringGeo(),mine=[],others=[];
+    els.forEach(function(x,j){(x.dataset.tab===cur?mine:others).push(j);});
+    var k=mine.indexOf(i);
+    if(k>-1){var a=(-90+k*360/mine.length+spin)*Math.PI/180;return [g.cx+Math.cos(a)*g.R,g.cy+Math.sin(a)*g.R,0,g.s,1];}
+    var n=others.indexOf(i),b=(-90+(n+.5)*360/others.length+8)*Math.PI/180;
+    return isM()?[W()/2+Math.cos(b)*W()*.62,H()/2+Math.sin(b)*H()*.6,0,.5,0]:[W()/2+Math.cos(b)*W()*.55,H()/2+Math.sin(b)*H()*.62,0,.7,.75];}
+  // The turning is done in script, one frame at a time. It eases up from standing still, and eases to a stop while a ring cut-out is hovered.
+  var spinRaf=null,spinT=0,spinRate=0,hovering=false,glideT=null,ringIdx=[];
+  function spinFrame(now){var dt=Math.min(.05,(now-spinT)/1000);spinT=now;
+    spinRate+=((hovering?0:SPIN_DEG)-spinRate)*(1-Math.exp(-dt/.7));spin+=spinRate*dt;
+    ringIdx.forEach(function(i){var p=focus(i);pose(els[i],p[0],p[1],p[2],p[3],p[4]);});
+    spinRaf=requestAnimationFrame(spinFrame);}
+  function startSpin(){ringIdx=[];els.forEach(function(e,i){if(e.dataset.tab===cur){ringIdx.push(i);e.classList.add('loop');}});
+    spinT=performance.now();spinRate=0;cancelAnimationFrame(spinRaf);spinRaf=requestAnimationFrame(spinFrame);}
+  var ringClose=document.getElementById('ringclose');
+  function showRingClose(on){var g=ringGeo();ringClose.style.left=g.cx+'px';ringClose.style.top=g.cy+'px';ringClose.classList.toggle('on',on);}
+  ringClose.onclick=function(){if(phase==='focus')setTab(null);};
+  function stopSpin(){showRingClose(false);cancelAnimationFrame(spinRaf);spinRaf=null;clearTimeout(glideT);hovering=false;
+    els.forEach(function(e){e.classList.remove('loop','glide');e.style.transitionDelay='';});}
+  // Into the ring: every cut-out glides with a little bounce, the ring ones one after another; when they have settled the ring starts to turn.
+  function enterFocus(){stopSpin();var k=0;
+    els.forEach(function(e){e.classList.add('glide');e.style.transitionDelay=(e.dataset.tab===cur?(k++)*45:0)+'ms';});
+    place(focus);showRingClose(true);
+    glideT=setTimeout(function(){if(phase!=='focus')return;els.forEach(function(e){e.classList.remove('glide');e.style.transitionDelay='';});startSpin();},1500+k*45);}
+  els.forEach(function(e){
+    e.addEventListener('mouseenter',function(){if(phase==='focus'&&e.dataset.tab===cur)hovering=true;});
+    e.addEventListener('mouseleave',function(){hovering=false;});});
+
+  function place(fn){els.forEach(function(e,i){var p=fn(i);pose(e,p[0],p[1],p[2],p[3],p[4]);
+    e.classList.toggle('dim',fn===openLay&&i!==openIdx);e.classList.toggle('live',fn===focus&&e.dataset.tab===cur);});cardPose(fn===grid?'rest':'away');}
 
   function moveInd(){var b=btns.filter(function(x){return x.classList.contains('on');})[0];
     if(!b){ind.style.opacity=0;return;}
@@ -195,31 +350,39 @@ html,body{overscroll-behavior:none}
     var k=others.indexOf(i),n=others.length,a=(-90+(k+.5)/n*360)*Math.PI/180;
     // the rest wait far out, faded and grey, running off the edges, so only the opened one is in focus
     if(k%2===0)return [W()*.5+Math.cos(a)*W()*.52,H()*.5+Math.sin(a)*H()*.62,0,1,.5];
-    return [W()*.5+Math.cos(a)*W()*.62,H()*.5+Math.sin(a)*H()*.74,0,.62,.5];}  function showStory(){var e=els[openIdx];story.querySelector('.cap').textContent='(one line caption for '+e.dataset.name.toLowerCase()+')';
-    story.querySelector('.desc').textContent='Placeholder: two or three lines in my own words about this, why it matters and where it comes from.';
+    return [W()*.5+Math.cos(a)*W()*.62,H()*.5+Math.sin(a)*H()*.74,0,.62,.5];}  function showStory(){var e=els[openIdx],d=e.dataset,cta=document.getElementById('cta');
+    story.querySelector('.cap').textContent=d.hand||'(one line caption for '+d.name.toLowerCase()+')';
+    var dEl=story.querySelector('.desc');dEl.textContent=d.hand?d.desc:'Placeholder: two or three lines in my own words about this, why it matters and where it comes from.';dEl.hidden=!dEl.textContent;
+    cta.hidden=!d.cta;cta.textContent=d.cta;if(d.href)cta.href=d.href;
     story.style.top=(cy()+bigH(openIdx)/2+22)+'px';story.style.opacity=1;story.classList.add('on');}
-  function openItem(i){if(phase==='grid'||phase==='focus')backPhase=phase;phase='open';openIdx=i;story.style.opacity=0;
-    els.forEach(function(e){e.classList.remove('scrolling');});place(openLay);
+  function openItem(i){if(phase==='grid'||phase==='focus')backPhase=phase;phase='open';openIdx=i;story.style.opacity=0;stopSpin();
+    noAnim(false);place(openLay);
     later(showStory,450);}
   function closeUI(){story.style.opacity=0;story.classList.remove('on');}
-  function closeOpen(){if(phase!=='open')return;closeUI();phase=backPhase;place(phase==='grid'?grid:focus);}
-  closeB.onclick=closeOpen;document.getElementById('next').onclick=function(){openItem((openIdx+1)%N);};
-  window.addEventListener('keydown',function(ev){if(phase!=='open')return;if(ev.key==='Escape')closeOpen();});
+  function closeOpen(){if(phase!=='open')return;closeUI();phase=backPhase;if(phase==='grid')place(grid);else enterFocus();}
+  closeB.onclick=closeOpen;// Next: from a tab, it goes round the cut-outs of that tab only; from the grid, round all of them.
+  function stepIdx(d){var pool=[];els.forEach(function(e,j){if(backPhase!=='focus'||e.dataset.tab===cur)pool.push(j);});return pool[(pool.indexOf(openIdx)+d+pool.length)%pool.length];}
+  document.getElementById('next').onclick=function(){openItem(stepIdx(1));};
+  // keyboard in an open story: right / up = next, left / down = previous, Esc = close (back to the tab view or the grid)
+  window.addEventListener('keydown',function(ev){if(phase!=='open')return;
+    if(ev.key==='Escape')closeOpen();
+    else if(ev.key==='ArrowRight'||ev.key==='ArrowUp'){ev.preventDefault();openItem(stepIdx(1));}
+    else if(ev.key==='ArrowLeft'||ev.key==='ArrowDown'){ev.preventDefault();openItem(stepIdx(-1));}});
   var moved=false;window.addEventListener('pointerdown',function(){moved=false;},true);window.addEventListener('pointermove',function(ev){if(dragX!==null&&Math.abs((isM()?ev.clientY:ev.clientX)-dragX)>6)moved=true;});
   els.forEach(function(e,i){e.addEventListener('click',function(){if(moved)return;if(phase!=='grid'&&phase!=='focus'&&phase!=='open')return;if(phase==='open'&&i===openIdx)return;openItem(i);});});
-  function setTab(t){cur=t;els.forEach(function(e){e.classList.remove('scrolling');});btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});moveInd();
-    hideTip();closeUI();if(t===null){phase='grid';place(grid);}else{phase='focus';place(focus);}}
+  function setTab(t){cur=t;noAnim(false);btns.forEach(function(b){b.classList.toggle('on',b.dataset.tab===t);});moveInd();
+    hideTip();closeUI();stopSpin();if(t===null){phase='grid';place(grid);}else{phase='focus';enterFocus();}}
 
-  function start(){fit();setBack(true);closeUI();gx=0;els.forEach(function(e){e.classList.remove('scrolling');});clear();hideTip();cur=null;phase='intro';bar.classList.remove('up');btns.forEach(function(b){b.classList.remove('on');});ind.style.opacity=0;
-    intro.style.opacity=1;intro.style.pointerEvents='auto';startRings();}
+  function start(){fit();setBack(true);closeUI();stopSpin();gx=0;noAnim(false);clear();hideTip();cur=null;phase='intro';bar.classList.remove('up');btns.forEach(function(b){b.classList.remove('on');});ind.style.opacity=0;
+    intro.style.opacity=1;intro.style.pointerEvents='auto';cardPose('intro');startRings();}
 
   // "Come on in": no fading out and in. Each cut-out glides from where it is on its ring to its own place, all together, from all sides.
   document.getElementById('go').onclick=function(){if(phase!=='intro')return;phase='moving';setBack(false);
-    stopRings();els.forEach(function(e){e.classList.add('fly');});
+    stopRings();els.forEach(function(e){e.classList.add('fly');});card.classList.add('fly');
     intro.style.opacity=0;intro.style.pointerEvents='none';
     place(grid);
     later(function(){bar.classList.add('up');phase='grid';moveInd();},1500);
-    later(function(){els.forEach(function(e){e.classList.remove('fly');});},1900);};
+    later(function(){els.forEach(function(e){e.classList.remove('fly');});card.classList.remove('fly');},1900);};
   bar.onclick=function(ev){var b=ev.target.closest('button');if(!b||phase==='intro'||phase==='moving')return;if(phase==='open')phase=backPhase;setTab(cur===b.dataset.tab?null:b.dataset.tab);};
 
   // hover story on the three centre cut-outs: a bordeaux card beside the cut-out
@@ -232,9 +395,10 @@ html,body{overscroll-behavior:none}
     e.addEventListener('mouseleave',hideTip);});
 
   var backL=document.getElementById('back');
-  function setBack(intro){backL.textContent=intro?'← Home':'← About';backL.setAttribute('href',intro?'/home':'#');}
+  function setBack(intro){var lb=intro?'← Home':'← About';if(backL.getAttribute('aria-label')!==lb){backL.textContent=lb;backL.setAttribute('aria-label',lb);backL.classList.remove('js','go');}backL.setAttribute('href',intro?'/home':'#');}
   backL.addEventListener('click',function(ev){if(phase==='intro')return;ev.preventDefault();start();});
-  window.addEventListener('resize',function(){fit();if(phase==='grid')place(grid);else if(phase==='focus')place(focus);else if(phase==='open'){place(openLay);showStory();}moveInd();});
+  window.addEventListener('resize',function(){fit();if(phase==='intro')cardPose('intro');else if(phase==='grid')place(grid);else if(phase==='focus'){place(focus);showRingClose(true);}else if(phase==='open'){place(openLay);showStory();}moveInd();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeCard();if(phase==='grid')place(grid);});
   var imgs=[].slice.call(document.images),left=imgs.length;
   imgs.forEach(function(im){if(im.complete)left--;else im.onload=im.onerror=function(){if(--left<=0)start();};});
   if(left<=0)start();
