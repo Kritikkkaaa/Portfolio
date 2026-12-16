@@ -487,22 +487,16 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 /* the handwritten line above the statement (design system hand-l: Kritika Hand, ink blue on mauve); it rolls with line 1 */
 #th .th-h .nl{display:block;position:relative;font:400 26px/30px 'Kritika Hand',Marcellus,cursive;letter-spacing:0;color:var(--ink,#3d6bff);-webkit-text-stroke:0;padding:0 0 6px;margin:0 0 0 2px}
 #th .nl.rolling{overflow:clip}
-#th .nl .cur,#th .nl .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+#th .nl.rolling .cur,#th .nl.rolling .nx,#th .ln.rolling .cur,#th .ln.rolling .nx{will-change:transform;backface-visibility:hidden}
+#th .nl .cur,#th .nl .nx{display:block}
 #th .nl .nx{position:absolute;left:0;top:100%}
 #th .nl.go .cur,#th .nl.go .nx{transform:translateY(-36px)}
 #th .nl.nt .cur,#th .nl.nt .nx{transition:none !important}
 #th .ln.rolling{overflow:clip}
-#th .ln .cur,#th .ln .nx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+#th .ln .cur,#th .ln .nx{display:block}
 #th .ln .nx{position:absolute;left:0;top:100%;padding-top:.14em}
 #th .ln.go .cur,#th .ln.go .nx{transform:translateY(-1.34em)}
 #th .ln.nt .cur,#th .ln.nt .nx{transition:none !important}
-/* phone: the three lines flow as one paragraph, so they roll up together */
-#th .grp{display:block;position:relative;box-sizing:border-box;padding-bottom:.16em}
-#th .grp.rolling{overflow:clip;transition:height .8s cubic-bezier(.7,0,.2,1)}
-#th .grp .gcur,#th .grp .gnx{display:block;transition:transform .8s cubic-bezier(.7,0,.2,1)}
-#th .grp .gnx{position:absolute;left:0;right:0;top:var(--sh,0)}
-#th .grp.go .gcur,#th .grp.go .gnx{transform:translateY(calc(-1 * var(--sh,0px)))}
-#th .grp.nt,#th .grp.nt .gcur,#th .grp.nt .gnx{transition:none !important}
 #th .th-c{position:relative;display:inline-block;height:.82em;margin:0 .14em;vertical-align:-.02em;cursor:pointer;-webkit-text-stroke:0}
 #th .th-c.near{margin:0 .26em}
 #th .th-c.mid{margin:0 .26em}
@@ -596,10 +590,9 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   #th .th-h{left:7vw;right:7vw;top:44%;font-size:11.4vw;line-height:1.2;white-space:normal}
   #th .th-h .nl{font-size:22px;line-height:26px;padding-bottom:8px}
   #th .nl.go .cur,#th .nl.go .nx{transform:translateY(-34px)}
-  #th .th-h .ln{display:inline;margin:0}
-  #th .th-h .ln{padding:0}
-  #th .ln .cur{display:inline}
-  #th .ln .nx{display:none}
+  #th .th-h .ln{display:block;margin:0;padding:0 0 .05em;box-sizing:border-box}
+  #th .ln .cur{display:block}
+  #th .ln .nx{right:0;padding-top:0}
   #th .th-menu{inset:0;top:0;height:auto;flex-direction:column;gap:34px;background:linear-gradient(rgba(243,232,238,.82),rgba(243,232,238,.82)),url(/desk/damask.jpg) 0 0/360px auto repeat;opacity:0;transition:opacity .35s ease}
   #th.nav-open .th-menu{opacity:1;pointer-events:auto}
   #th .th-menu .li{font-size:30px;transform:translateY(18px)}
@@ -1151,36 +1144,47 @@ function turnEase(x){
   function wrapPhone(el){if(!phone)return;
     [].slice.call(el.querySelectorAll('.th-c')).forEach(function(c){var t=c.previousSibling;if(!t||t.nodeType!==3)return;var i=t.textContent.lastIndexOf(' '),w=t.textContent.slice(i+1);t.textContent=i>=0?t.textContent.slice(0,i+1):'';
       var sp=document.createElement('span');sp.style.whiteSpace='nowrap';c.parentNode.insertBefore(sp,c);sp.appendChild(document.createTextNode(w));sp.appendChild(c)})}
-  var grp=null,gcur=null;
-  if(phone){grp=document.createElement('span');grp.className='grp';gcur=document.createElement('span');gcur.className='gcur';grp.appendChild(gcur);h.insertBefore(grp,lns[0]);lns.forEach(function(l,i){if(i)gcur.appendChild(document.createTextNode(' '));gcur.appendChild(l)})}
   if(phone){wrapPhone(h);h.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.th-c'))e.preventDefault()})}
   var cur=0,bag=[],busy=false,secs=0;
   function next(){if(!bag.length){bag=S.map(function(_,i){return i}).filter(function(i){return i!==cur});for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t}}return bag.pop()}
+  // The roll runs on the Web Animations API: the browser moves both layers on the compositor, and the swap happens in the same frame the animation ends
+  // (no timers racing a transition). The new text is built first and its own nodes (with the already-painted stickers) become the line, so nothing is re-decoded or flashes.
+  var EASE='cubic-bezier(.7,0,.2,1)',DUR=800,STAG=160,canAnim=typeof Element!=='undefined'&&!!Element.prototype.animate;
+  function slide(el,dist,delay){return el.animate([{transform:'translateY(0)'},{transform:'translateY(-'+dist+')'}],{duration:DUR,delay:delay,easing:EASE,fill:'both'})}
+  function adopt(to,from){to.textContent='';while(from.firstChild)to.appendChild(from.firstChild)}
   function swap(){
     var to=next(),st=S[to];cur=to;h.setAttribute('aria-label',N[to]+': '+label(st));busy=true;
+    var anims=[],done=[];
     if(nl){var nc=nl.querySelector('.cur');
-      if(still)nc.textContent=N[to];
-      else{var nn=document.createElement('span');nn.className='nx';nn.textContent=N[to];nl.appendChild(nn);
-        nl.style.setProperty('--d','0s');nl.classList.add('rolling');void nl.offsetWidth;nl.classList.add('go');
-        setTimeout(function(){nl.classList.add('nt');nc.textContent=N[to];nl.removeChild(nn);nl.classList.remove('go','rolling');void nl.offsetWidth;nl.classList.remove('nt')},850)}}
-    if(phone&&!still)phoneRoll(st);
-    else lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
-      if(still){c.innerHTML=m;wrapPhone(c);return}
-      var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;ln.appendChild(nx);
-      ln.style.setProperty('--d',(i*.16)+'s');ln.classList.add('rolling');void ln.offsetWidth;ln.classList.add('go');
-      setTimeout(function(){ln.classList.add('nt');c.innerHTML=m;ln.removeChild(nx);ln.classList.remove('go','rolling');void ln.offsetWidth;ln.classList.remove('nt')},i*160+850)});
-    setTimeout(function(){busy=false},still?50:1400)}
-  function phoneRoll(st){
-    var sh=grp.offsetHeight,extra=sh-gcur.offsetHeight,nx=document.createElement('span');nx.className='gnx';nx.setAttribute('aria-hidden','true');
-    nx.innerHTML=st.map(function(l){return '<span class="ln"><span class="cur">'+html(l)+'</span></span>'}).join(' ');wrapPhone(nx);
-    grp.style.height=sh+'px';grp.style.setProperty('--sh',sh+'px');grp.appendChild(nx);var nh=nx.offsetHeight+extra;
-    grp.classList.add('rolling');void grp.offsetWidth;grp.classList.add('go');grp.style.height=nh+'px';
-    setTimeout(function(){lns.forEach(function(l,i){var c=l.querySelector('.cur');c.innerHTML=html(st[i]);wrapPhone(c)});
-      grp.classList.add('nt');grp.removeChild(nx);grp.classList.remove('go','rolling');grp.style.height='';void grp.offsetWidth;grp.classList.remove('nt')},850)}
-  // count only quiet seconds: not during the intro, not while the note or menu is open, not in a hidden tab
+      if(still||!canAnim)nc.textContent=N[to];
+      else{var nn=document.createElement('span');nn.className='nx';nn.textContent=N[to];nl.appendChild(nn);nl.classList.add('rolling');
+        var d=nl.offsetHeight+'px';anims.push(slide(nc,d,0),slide(nn,d,0));
+        done.push(function(){adopt(nc,nn);nl.removeChild(nn);nl.classList.remove('rolling')})}}
+    lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
+      if(still||!canAnim){c.innerHTML=m;wrapPhone(c);return}
+      var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;wrapPhone(nx);
+      // laptop: one line high. phone: a line can wrap, so it moves by its own height and the line grows or shrinks to the new text
+      var ch=ln.offsetHeight,dist=phone?ch+'px':'1.34em';if(phone)nx.style.top=ch+'px';
+      ln.appendChild(nx);ln.classList.add('rolling');
+      anims.push(slide(c,dist,i*STAG),slide(nx,dist,i*STAG));
+      if(phone)anims.push(ln.animate([{height:ch+'px'},{height:(nx.offsetHeight+ch-c.offsetHeight)+'px'}],{duration:DUR,delay:i*STAG,easing:EASE,fill:'both'}));
+      done.push(function(){adopt(c,nx);ln.removeChild(nx);ln.classList.remove('rolling')})});
+    if(!anims.length){setTimeout(function(){busy=false},50);return}
+    var fin=false;function finish(){if(fin)return;fin=true;anims.forEach(function(a){a.cancel()});done.forEach(function(f){try{f()}catch(e){}});busy=false;last=performance.now()}
+    Promise.all(anims.map(function(a){return a.finished})).then(finish,finish);
+    setTimeout(finish,DUR+3*STAG+400)}   // a hidden or throttled tab can pause animation clocks: never leave the headline half-rolled
+  // The sentence changes every 7 seconds of quiet. While a finger or button is down anywhere, nothing changes, and a full 7 seconds pass after it is released.
+  // The same while a mouse pointer is over the text (plus 12px around it).
+  var last=performance.now(),over=false,PAD=12;
+  function hold(){last=performance.now()}
+  var pressed=false;function rel(){pressed=false;hold()}
+  addEventListener('pointerdown',function(){pressed=true;hold()},{passive:true});
+  addEventListener('pointerup',rel,{passive:true});addEventListener('pointercancel',rel,{passive:true});addEventListener('blur',rel);
+  addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();over=e.pointerType!=='touch'&&e.clientX>=r.left-PAD&&e.clientX<=r.right+PAD&&e.clientY>=r.top-PAD&&e.clientY<=r.bottom+PAD},{passive:true});
+  document.addEventListener('pointerleave',function(){over=false});
   setInterval(function(){
-    if(busy||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on'))return;
-    if(++secs>=10){secs=0;swap()}},1000);
+    if(busy||over||pressed||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on')){last=performance.now();return}
+    if(performance.now()-last>=7000){last=performance.now();swap()}},250);
   window.__headSwap=swap;
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
