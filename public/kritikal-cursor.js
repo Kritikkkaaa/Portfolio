@@ -24,7 +24,8 @@
   // phone-sized windows (the mobile layout, under 768px) keep the normal cursor
   if (window.matchMedia('(max-width: 767px)').matches) return;
 
-  var PLUM = '#5a1626', IVORY = '#f6f1e8', SOFT = '#7d6b6b';
+  var DOT = 16; // pointer ball size in px
+  var PLUM = '#5a1626', IVORY = '#f6f1e8', SOFT = '#7d6b6b', INK = '#3d6bff'; // INK: the bright ink blue, the pointer dot
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var muted = true; // sound is opt-in
   var LABELS = { photo: '', still: '', pin: 'focus', video: 'rec ●', nav: '', ext: '', turn: 'turn' };
@@ -40,8 +41,10 @@
     'html.kc-on a[href], html.kc-on a[href] *, html.kc-on button, html.kc-on button *, html.kc-on [role="button"], html.kc-on [role="button"] *, html.kc-on summary, html.kc-on label[for]{cursor:pointer !important}' +
     'html.kc-click .kc-box, html.kc-click .kc-dot{opacity:0 !important;transition:none !important}' +
     // the dot: always exactly on the pointer, ivory halo so it shows on dark and light
-    '.kc-dot{position:fixed;left:0;top:0;width:6px;height:6px;border-radius:50%;background:' + PLUM + ';box-shadow:0 0 0 1.5px ' + IVORY + ';pointer-events:none;z-index:2147483647;opacity:0;will-change:transform;transition:opacity .15s ease}' +
-    // the brackets
+    '.kc-dot{position:fixed;left:0;top:0;width:' + DOT + 'px;height:' + DOT + 'px;border-radius:50%;background:' + PLUM + ';box-shadow:0 0 0 2px ' + IVORY + ';pointer-events:none;z-index:2147483647;opacity:0;will-change:transform;transition:opacity .15s ease}' +
+    // the viewfinder brackets are switched off: only the ball remains
+    '.kc-box{display:none !important}' +
+    // (old bracket styles below are kept but never shown)
     '.kc-box{position:fixed;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:2147483646;opacity:0;will-change:transform;' +
       'transition:width .18s ease,height .18s ease,opacity .2s ease}' +
     '.kc-box.kc-lock{transition:transform .22s cubic-bezier(.3,1.2,.5,1),width .22s cubic-bezier(.3,1.2,.5,1),height .22s cubic-bezier(.3,1.2,.5,1),opacity .2s ease}' +
@@ -155,7 +158,7 @@
     raf = 0;
     clearTimeout(idleT);
     box.classList.remove('kc-idle');
-    dot.style.transform = 'translate3d(' + (px - 3) + 'px,' + (py - 3) + 'px,0)';
+    dot.style.transform = 'translate3d(' + (px - DOT / 2) + 'px,' + (py - DOT / 2) + 'px,0)';
     current = kindOf(pt);
     var k = current.kind;
     var dark = isDark(pt);
@@ -183,7 +186,7 @@
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
 
-  function onMove(e) { px = e.clientX; py = e.clientY; pt = e.target; seen = true; schedule(); }
+  function onMove(e) { px = e.clientX; py = e.clientY; pt = e.target; seen = true; schedule(); if (trail) trail(px, py, current.kind); }
 
   function onClick(e) {
     var k = current.kind;
@@ -210,6 +213,71 @@
       return;
     }
     if (k === 'ext' || k === 'nav' || k === 'video' || k === 'photo') snap('normal');
+  }
+
+  /* ---------- pollen and petals: a dense trail of tiny dots and single petals that drift down and fade ---------- */
+  var trail = null;
+  if (!reduced) {
+    var cv = document.createElement('canvas');
+    cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645';
+    document.body.appendChild(cv);
+    var cx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], tRaf = 0, lastX = null, lastY = null, acc = 0;
+    var sizeCv = function () { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    sizeCv(); window.addEventListener('resize', sizeCv);
+    // petal sprites in three pinks (light, mid, deep), drawn once
+    var TINTS = [['#fdeff3', '#f4b8c9'], ['#fbe3ea', '#e98aa6'], ['#f4b8c9', '#c8567a']];
+    var sprites = TINTS.map(function (t) {
+      var c = document.createElement('canvas'); c.width = 28; c.height = 40; var g = c.getContext('2d');
+      var gr = g.createLinearGradient(0, 38, 0, 2); gr.addColorStop(0, t[0]); gr.addColorStop(1, t[1]);
+      g.fillStyle = gr; g.beginPath(); g.moveTo(14, 38); g.bezierCurveTo(26, 28, 28, 10, 14, 2); g.bezierCurveTo(0, 10, 2, 28, 14, 38); g.fill();
+      return c;
+    });
+    var DOTS = ['#c8567a', '#e98aa6', '#f4b8c9', '#3d6bff', '#c8567a', '#e98aa6'];
+    var spawn = function (x, y, n) {
+      for (var i = 0; i < n && parts.length < 320; i++) {
+        var petal = Math.random() < 0.28, a = Math.random() * 6.283, sp = 0.2 + Math.random() * 0.9;
+        parts.push({
+          x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10,
+          vx: Math.cos(a) * sp * 0.6, vy: Math.sin(a) * sp * 0.6 - 0.15,
+          life: 0, max: petal ? 900 + Math.random() * 700 : 600 + Math.random() * 700,
+          petal: petal, s: petal ? 0.3 + Math.random() * 0.32 : 1.2 + Math.random() * 2.6,
+          r: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.12, sp: sprites[(Math.random() * 3) | 0],
+          c: DOTS[(Math.random() * DOTS.length) | 0], sw: Math.random() * 6.283
+        });
+      }
+      if (!tRaf) { tLast = performance.now(); tRaf = requestAnimationFrame(tick); }
+    };
+    var tLast = 0;
+    var tick = function (now) {
+      var dt = Math.min(40, now - tLast); tLast = now; var k = dt / 16.7;
+      cx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var q = parts[i]; q.life += dt;
+        if (q.life >= q.max) { parts.splice(i, 1); continue; }
+        var t = q.life / q.max;
+        q.vx *= Math.pow(0.97, k); q.vy = q.vy * Math.pow(0.97, k) + (q.petal ? 0.022 : 0.012) * k;
+        q.sw += 0.06 * k; q.x += (q.vx + (q.petal ? Math.sin(q.sw) * 0.35 : 0)) * k; q.y += q.vy * k; q.r += q.vr * k;
+        var al = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88);
+        cx.globalAlpha = Math.max(0, al) * (q.petal ? 0.9 : 0.8);
+        if (q.petal) {
+          cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r); cx.scale(q.s, q.s * (0.55 + 0.45 * Math.abs(Math.cos(q.sw)))); cx.drawImage(q.sp, -14, -20); cx.restore();
+        } else {
+          cx.fillStyle = q.c; cx.beginPath(); cx.arc(q.x, q.y, q.s * (1 - t * 0.35), 0, 6.283); cx.fill();
+        }
+      }
+      cx.globalAlpha = 1;
+      tRaf = parts.length ? requestAnimationFrame(tick) : 0;
+      if (!parts.length) cx.clearRect(0, 0, innerWidth, innerHeight);
+    };
+    trail = function (x, y, kind) {
+      if (kind === 'input') { lastX = null; return; }
+      if (lastX === null) { lastX = x; lastY = y; return; }
+      var d = Math.hypot(x - lastX, y - lastY); lastX = x; lastY = y; acc += d;
+      var n = Math.floor(acc / 6); // about one particle burst every 6px: dense
+      if (n > 0) { acc -= n * 6; spawn(x, y, Math.min(n * 2, 8)); }
+    };
+    document.addEventListener('mouseleave', function () { lastX = null; });
   }
 
   document.addEventListener('mousemove', onMove, { passive: true });

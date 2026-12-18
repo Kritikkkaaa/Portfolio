@@ -608,7 +608,46 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
   .lw.pfocus .it.pf{z-index:60 !important;filter:drop-shadow(0 18px 30px rgba(20,4,8,.5))}
   #th .th-loop{right:18px;bottom:22px;width:150px;height:150px}
   #th .th-tag{--s:150px;right:18px;bottom:22px}
-}</style>
+}
+/* ===== footer reveal (laptop and up): the home page is 1.5 folds tall (#th = fold 1, #pg2 = the extra half fold for info).
+   Scrolling past it uncovers the top half of a bordeaux image that sits fixed behind ===== */
+#pg2,#ftr{display:none}
+@media (min-width:768px){
+  html:not(.land-on):not(.intro-on),html:not(.land-on):not(.intro-on) body{height:auto;overflow-y:auto;overflow-x:hidden}
+  html:not(.land-on):not(.intro-on){background:#2a0a12;overscroll-behavior:none}
+  html:not(.land-on):not(.intro-on) body{min-height:200vh;background:transparent}
+  html.ftr-lock,html.ftr-lock body{overflow:hidden !important}
+  #th{position:absolute;top:0;left:0;right:0;bottom:auto;height:100vh}
+  #th,#pg2{will-change:transform}
+  #pg2{display:block;position:absolute;left:0;right:0;top:calc(100vh - 2px);height:calc(50vh + 2px);z-index:5;background:#f3e8ee}
+  #pg2::before{content:"";position:absolute;inset:0;background:url(/desk/damask.jpg) 0 calc(2px - 100vh)/360px auto repeat}
+  #pg2::after{content:"";position:absolute;inset:0;background:rgba(243,232,238,.82)}
+
+  #pg2 .p2{position:absolute;z-index:1;font-family:Marcellus,Georgia,serif;color:#5a1626}
+  #pg2 .p2 a,#pg2 .p2 button{color:inherit;text-decoration:none}
+  #pg2{--R:clamp(40px,5vh,50px);--G:clamp(8px,1.8vh,18px);--E:clamp(34px,5vw,84px)}
+  #pg2 .p2-band{position:absolute;left:0;right:0;top:0;bottom:calc(var(--E) + clamp(28px,6vh,64px));padding:0 56px;display:flex;align-items:center;justify-content:space-between;z-index:1}
+  #pg2 .p2-band .p2{position:static;display:flex;flex-direction:column;gap:var(--G)}
+  #pg2 .p2-line{display:flex;align-items:center;gap:16px;height:var(--R);font-size:clamp(18px,1.7vw,26px);line-height:1.15;letter-spacing:.005em;transition:opacity .25s ease}
+  #pg2 .p2-line svg{width:clamp(22px,1.8vw,28px);height:clamp(22px,1.8vw,28px);fill:currentColor;flex:none}
+  #pg2 .p2-l:hover .p2-line:not(:hover){opacity:.55}
+  #pg2 .p2-row{display:flex;align-items:center;gap:22px;height:var(--R);font-size:clamp(18px,1.7vw,26px);letter-spacing:.005em;transition:opacity .25s ease}
+  #pg2 .p2-nm{width:clamp(90px,8vw,130px);text-align:left}
+  #pg2 .p2-r:hover .p2-row:not(:hover){opacity:.55}
+  #pg2 .p2 a:focus-visible,#pg2 .p2 button:focus-visible{outline:2px solid #5a1626;outline-offset:6px;border-radius:2px}
+  #pg2 .p2-im{width:96px;height:100%;display:flex;align-items:center;justify-content:center;flex:none;overflow:visible}
+  #pg2 .p2-im img{max-width:96px;max-height:calc(var(--R) * 1.1);width:auto;height:auto;display:block}
+  #pg2 .p2-mail{left:50%;bottom:3px;transform:translateX(-50%)}
+  #pg2 .p2-copy{position:relative;display:block;background:none;border:0;padding:0;cursor:pointer;font:400 var(--E)/1 Marcellus,Georgia,serif;letter-spacing:-.005em;color:#5a1626;white-space:nowrap;transition:opacity .25s ease}
+  #pg2 .p2-copy .p2-t{display:block;transition:opacity .2s ease}
+  #pg2 .p2-copy:hover .p2-t,#pg2 .p2-copy:focus-visible .p2-t,#pg2 .p2-copy.done .p2-t{opacity:.18}
+  #pg2 .p2-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);padding:11px 18px;background:#5a1626;border-radius:2px;font:400 15px Marcellus,Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#f6f1e8;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+  #pg2 .p2-copy:hover .p2-badge,#pg2 .p2-copy:focus-visible .p2-badge,#pg2 .p2-copy.done .p2-badge{opacity:1;transform:translate(-50%,-50%)}
+  #ftr .ftr-q{position:absolute;left:50%;bottom:25vh;transform:translate(-50%,50%);margin:0;width:max-content;max-width:90vw;text-align:center;font:400 clamp(26px,3.2vw,50px)/1.3 'Kritika Hand',Marcellus,cursive;color:#f6e6dc;text-shadow:0 2px 18px rgba(20,2,10,.75)}
+  #pg2 .p2-sh{position:absolute;left:0;right:0;top:100%;height:56px;pointer-events:none;background:linear-gradient(180deg,rgba(20,4,8,.38),rgba(20,4,8,0))}
+  #ftr{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(50vh + 90px);z-index:4;will-change:transform;transform:translateZ(0);background:#2a0a12 url(/footer/jazz-maroon-hd.jpg) center 68%/cover no-repeat}
+}
+</style>
 <Analytics />
 </head>
 <body>
@@ -665,6 +704,21 @@ html.intro-on .kc-lab{color:#e4e3dd !important}
 
 </div>
 </div>
+<section id="pg2">
+<div class="p2-band"><div class="p2 p2-l">
+<a class="p2-line" href="https://x.com/verykritikal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.2L23 22h-6.6l-5.2-6.8L5.3 22H2l7.7-8.8L1.6 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.8L7.3 3.9H5.4z"/></svg>Read my unhinged views</a>
+<a class="p2-line" href={LINKEDIN} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.6 4.8 6V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg>My CV, minus the buzzwords</a>
+<a class="p2-line" href={SUBSTACK} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v2.2H4zM4 7.2h16v2.2H4zM4 11.4h16V21l-8-4.6L4 21z"/></svg>Feel something</a>
+</div>
+<nav class="p2 p2-r" aria-label="Pages">
+<a class="p2-row" href={ABOUT}><span class="p2-nm">About</span><span class="p2-im"><img src="/desk/mirror-girl.png" alt=""></span></a>
+<a class="p2-row" href={PROJECTS}><span class="p2-nm">Work</span><span class="p2-im"><img src="/desk/work-illustration.webp" alt=""></span></a>
+<a class="p2-row" href={LETSTALK}><span class="p2-nm">Contact</span><span class="p2-im"><img src="/desk/rotary-phone.webp" alt=""></span></a>
+</nav></div>
+<div class="p2 p2-mail"><button class="p2-copy" id="p2-copy" type="button" data-email="kritikaupadhyay2001@gmail.com" aria-label="Copy email address"><span class="p2-t">kritikaupadhyay2001@gmail.com</span><span class="p2-badge" id="p2-badge" aria-hidden="true">Click to copy</span></button></div>
+<div class="p2-sh" aria-hidden="true"></div>
+</section>
+<div id="ftr"><p class="ftr-q">Artists never turn away an audience.<br>I’m working on becoming one.</p></div>
 <div id="th" class="th">
 <div class="th-bg" aria-hidden="true"></div><div class="th-wash" aria-hidden="true"></div>
 <h1 class="th-h" aria-label="Copywriting: I turn hesitations into messages people trust" id="th-h">
@@ -1183,7 +1237,7 @@ function turnEase(x){
   addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();over=e.pointerType!=='touch'&&e.clientX>=r.left-PAD&&e.clientX<=r.right+PAD&&e.clientY>=r.top-PAD&&e.clientY<=r.bottom+PAD},{passive:true});
   document.addEventListener('pointerleave',function(){over=false});
   setInterval(function(){
-    if(busy||over||pressed||document.hidden||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on')){last=performance.now();return}
+    if(busy||over||pressed||document.hidden||window.scrollY>40||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on')){last=performance.now();return}
     if(performance.now()-last>=7000){last=performance.now();swap()}},250);
   window.__headSwap=swap;
 })();
@@ -1215,6 +1269,54 @@ function turnEase(x){
       raf=requestAnimationFrame(step)}
     function roll(){cancelAnimationFrame(raf);size();if(still)return;a.classList.remove('go');void a.offsetWidth;a.classList.add('go');clearTimeout(tm);tm=setTimeout(function(){a.classList.remove('go')},1800)}
     setTimeout(size,0);if(window.ResizeObserver)new ResizeObserver(size).observe(a);a.addEventListener('mouseenter',crest);a.addEventListener('focus',crest);a.addEventListener('click',roll);
+  });
+})();
+</script>
+<script is:inline>
+/* the open note / menu owns the screen: park the page at the top and stop scrolling while it is open (laptop and up) */
+(function(){
+  var th = document.getElementById('th'), pg2 = document.getElementById('pg2'), root = document.documentElement;
+  if (!th || !pg2) return;
+  new MutationObserver(function(){
+    var open = th.classList.contains('note-open') || th.classList.contains('nav-open');
+    root.classList.toggle('ftr-lock', open);
+    if (open) window.scrollTo(0, 0);
+  }).observe(th, { attributes: true, attributeFilter: ['class'] });
+
+  /* at the end of the page a push (or a fast flick arriving at the end) kicks the card up and it springs straight back:
+     up, down past rest, up a little, settle. No holding at the top. */
+  var mq = window.matchMedia('(min-width:768px)'), MAX = 90, busy = false, wasEnd = false, vel = [];
+  function kick(peak){
+    if (busy || peak < 6) return;
+    busy = true;
+    var f = function(y, o, e){ return { transform: 'translate3d(0,' + y + 'px,0)', offset: o, easing: e }; };
+    var kf = [f(0, 0, 'cubic-bezier(.2,.7,.3,1)'), f(-peak, .16, 'cubic-bezier(.5,0,.6,1)'), f(peak * .3, .44, 'ease-in-out'),
+              f(-peak * .1, .68, 'ease-in-out'), f(peak * .035, .86, 'ease-in-out'), f(0, 1)];
+    var run = [th, pg2].map(function(el){ return el.animate(kf, { duration: 850 }); });
+    run[0].onfinish = function(){ busy = false; };
+  }
+  function atEnd(){ return window.scrollY >= document.documentElement.scrollHeight - window.innerHeight - 1; }
+  function live(){ return mq.matches && !root.classList.contains('ftr-lock') && !root.classList.contains('land-on') && !root.classList.contains('intro-on'); }
+  window.addEventListener('wheel', function(e){
+    if (!live()) return;
+    vel.push(e.deltaY); if (vel.length > 4) vel.shift();
+    if (atEnd() && e.deltaY > 0 && !busy) kick(Math.min(MAX, 18 + e.deltaY * 0.9));
+  }, { passive: true });
+  window.addEventListener('scroll', function(){
+    if (!live()) return;
+    var end = atEnd();
+    if (end && !wasEnd) {
+      var v = vel.reduce(function(a, b){ return a + b; }, 0) / Math.max(1, vel.length);
+      if (v > 40) kick(Math.min(MAX, v * 0.6));
+    }
+    wasEnd = end;
+  }, { passive: true });
+
+  /* click the email to copy it; the badge confirms */
+  var cp = document.getElementById('p2-copy'), bd = document.getElementById('p2-badge'), ct = 0;
+  if (cp) cp.addEventListener('click', function(){
+    var done = function(){ bd.textContent = 'Copied'; cp.classList.add('done'); clearTimeout(ct); ct = setTimeout(function(){ cp.classList.remove('done'); setTimeout(function(){ bd.textContent = 'Click to copy'; }, 300); }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cp.dataset.email).then(done, function(){ bd.textContent = 'Copy failed'; cp.classList.add('done'); clearTimeout(ct); ct = setTimeout(function(){ cp.classList.remove('done'); setTimeout(function(){ bd.textContent = 'Click to copy'; }, 300); }, 1600); }); else { bd.textContent = 'Copy failed'; cp.classList.add('done'); }
   });
 })();
 </script>
