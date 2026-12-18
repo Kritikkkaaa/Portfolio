@@ -1209,16 +1209,16 @@ function turnEase(x){
   var EASE='cubic-bezier(.7,0,.2,1)',DUR=800,STAG=160,canAnim=typeof Element!=='undefined'&&!!Element.prototype.animate;
   function slide(el,dist,delay){return el.animate([{transform:'translateY(0)'},{transform:'translateY(-'+dist+')'}],{duration:DUR,delay:delay,easing:EASE,fill:'both'})}
   function adopt(to,from){to.textContent='';while(from.firstChild)to.appendChild(from.firstChild)}
-  function swap(){
-    var to=next(),st=S[to];cur=to;h.setAttribute('aria-label',N[to]+': '+label(st));busy=true;
+  function swap(force,instant){
+    var to=(typeof force==='number')?force:next(),st=S[to];cur=to;h.setAttribute('aria-label',N[to]+': '+label(st));busy=true;
     var anims=[],done=[];
     if(nl){var nc=nl.querySelector('.cur');
-      if(still||!canAnim)nc.textContent=N[to];
+      if(still||instant||!canAnim)nc.textContent=N[to];
       else{var nn=document.createElement('span');nn.className='nx';nn.textContent=N[to];nl.appendChild(nn);nl.classList.add('rolling');
         var d=nl.offsetHeight+'px';anims.push(slide(nc,d,0),slide(nn,d,0));
         done.push(function(){adopt(nc,nn);nl.removeChild(nn);nl.classList.remove('rolling')})}}
     lns.forEach(function(ln,i){var c=ln.querySelector('.cur'),m=html(st[i]);
-      if(still||!canAnim){c.innerHTML=m;wrapPhone(c);return}
+      if(still||instant||!canAnim){c.innerHTML=m;wrapPhone(c);return}
       var nx=document.createElement('span');nx.className='nx';nx.innerHTML=m;wrapPhone(nx);
       // laptop: one line high. phone: a line can wrap, so it moves by its own height and the line grows or shrinks to the new text
       var ch=ln.offsetHeight,dist=phone?ch+'px':'1.34em';if(phone)nx.style.top=ch+'px';
@@ -1242,6 +1242,8 @@ function turnEase(x){
   setInterval(function(){
     if(busy||over||pressed||document.hidden||window.scrollY>40||home.classList.contains('note-open')||home.classList.contains('nav-open')||root.classList.contains('land-on')||root.classList.contains('intro-on')){last=performance.now();return}
     if(performance.now()-last>=7000){last=performance.now();swap()}},250);
+  // every visit starts on a random statement, so it looks like the loop kept running while you were away
+  if(S.length>1)swap(Math.floor(Math.random()*S.length),true);
   window.__headSwap=swap;
 })();
 // type home nav: the menu icon brings Substack, Contact, Work in one after another from the right, centred at the top
