@@ -198,7 +198,7 @@
   var trail = null;
   if (!reduced) {
     var cv = document.createElement('canvas');
-    cv.setAttribute('aria-hidden', 'true');
+    cv.setAttribute('aria-hidden', 'true'); cv.className = 'kc-trail';
     cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645';
     document.body.appendChild(cv);
     var cx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], tRaf = 0, lastX = null, lastY = null, acc = 0;

@@ -288,6 +288,9 @@ html.intro-on #edge::before{opacity:1}
 html.intro-on .kc-b{border-color:#e4e3dd !important}
 html.intro-on .kc-dot{background:#e4e3dd !important}
 html.intro-on .kc-lab{color:#e4e3dd !important}
+/* the puzzle: the regular browser cursor, no ball and no trail */
+html.intro-on.kc-on,html.intro-on.kc-on *{cursor:auto !important}
+html.intro-on .kc-dot,html.intro-on .kc-box,html.intro-on .kc-trail{display:none !important}
 /* scrolling on the spread: the six and the heading nudge up together and settle back */
 .spread .cut,.spread .rtitle{translate:0 var(--nudge,0px);transition:translate .55s cubic-bezier(.3,1.5,.5,1),opacity .35s ease}
 .spread.nudging .cut,.spread.nudging .rtitle{transition:translate .18s ease-out,opacity .35s ease}
