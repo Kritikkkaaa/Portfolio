@@ -224,7 +224,7 @@
           vx: Math.cos(a) * sp * 0.6, vy: Math.sin(a) * sp * 0.6 - 0.15,
           life: 0, max: petal ? 900 + Math.random() * 700 : 600 + Math.random() * 700,
           petal: petal, s: petal ? 0.3 + Math.random() * 0.32 : 1.2 + Math.random() * 2.6,
-          r: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.12, role: (function () { var q = Math.random(); return q < 0.43 ? 0 : q < 0.86 ? 1 : 2; })(),
+          r: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.12, role: (function () { var q = Math.random(); var r = q < 0.43 ? 0 : q < 0.86 ? 1 : 2; return (petal && r === 1) ? (Math.random() < 0.75 ? 0 : 2) : r; })(), // blue stays on the pollen dots only
           sw: Math.random() * 6.283
         });
       }

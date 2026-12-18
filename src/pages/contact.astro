@@ -20,7 +20,7 @@ const ch = {
   linkedin: { btn: 'Message me', name: 'LinkedIn', href: `https://www.linkedin.com/in/kritika-upadhyay-2001/?${UTM}`, svg: icon('<rect x="3.5" y="3.5" width="17" height="17" rx="3"></rect><path d="M8 10.5v6M8 7.5v.1M12 16.5v-6M12 13c0-1.6 1-2.6 2.3-2.6S16.5 11.3 16.5 13v3.5"></path>', 'stroke-linecap="round"') },
   x: { btn: 'Read my takes', name: 'X', href: `https://x.com/verykritikal?${UTM}`, svg: icon('<path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4.4 20l6.4-7.1M13.2 10.2L19.6 4"></path>', 'stroke-linecap="round" stroke-linejoin="round"') },
   instagram: { btn: 'Follow along', name: 'Instagram', href: `https://www.instagram.com/verykritikal/?${UTM}`, svg: icon(`<rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r=".8" fill="${INK}"></circle>`) },
-  substack: { btn: 'Read my posts', name: 'Substack', href: `https://substack.com/@verykritikal/posts?utm_source=Portfolio&utm_medium=Lets+talk&utm_campaign=Portfolio+launch&utm_id=kritikal-work`, svg: icon('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>', 'stroke-linecap="round" stroke-linejoin="round"') },
+  substack: { btn: 'Read my posts', name: 'Substack', href: `https://substack.com/@verykritikal/posts?utm_source=Portfolio&utm_medium=Lets+talk&utm_campaign=Portfolio+launch&utm_id=kritikal-work`, svg: `<svg width="16" height="16" viewBox="0 0 24 24" fill="${INK}" stroke="none"><path d="M4 3h16v2.2H4zM4 7.2h16v2.2H4zM4 11.4h16V21l-8-4.6L4 21z"></path></svg>` },
   email: { btn: 'Copy email', name: 'Email', copy: 'kritikaupadhyay2001@gmail.com', href: 'mailto:kritikaupadhyay2001@gmail.com?subject=Intro%20chat', svg: icon('<rect x="3" y="5.5" width="18" height="13" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path>', 'stroke-linejoin="round"') },
 };
 const channels = [ch.linkedin, ch.email, ch.x, ch.instagram, ch.substack];
@@ -40,7 +40,7 @@ const faqs = [
 const services = [
   { q: 'Content strategy', steps: ['Find what’s working, and why.', 'Pick one goal and put a number on it.', 'Make a one-week plan, then watch the numbers.'],
     doodle: '/contact/doodle-strategy.webp' },
-  { q: 'Audience research', steps: ['Read what customers complain about: Reddit, comments, support chats.', 'Note what your competitors miss.', 'Split your audience by the stage they’re at.'],
+  { q: 'Audience research', steps: ['Listen to how customers describe the problem: Reddit threads, reviews, support chats.', 'Note what your competitors miss.', 'Split your audience by the stage they’re at.'],
     doodle: '/contact/doodle-research.webp' },
   { q: 'Performance analytics', steps: ['Spot where people drop off.', 'Find out why they hesitate: PostHog, comments, reviews.', 'Fix it, test it, track the lift.'],
     doodle: '/contact/doodle-analytics.webp' },
@@ -141,8 +141,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
 .fold .ht-bi{display:block}
 .fold .ht-icon{display:block;width:.62em;height:.62em;margin:0 calc(var(--r) * 1.8);flex:none}
 .fold .ht-icon svg{display:block;width:100%;height:100%;will-change:transform}
-.fold .ht-icon path{fill:none;stroke:var(--btn-on-bordeaux);stroke-width:4;stroke-linecap:square}
-.fold .ht-icon circle{fill:var(--btn-on-bordeaux)}
+.fold .ht-icon .mt{fill:var(--mauve)}
+.fold .ht-icon .mg{fill:var(--bordeaux)}
+.fold .ht-icon .spin{transform-box:fill-box;transform-origin:center;animation:vkspin 14s linear infinite}
+@keyframes vkspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fold .ht-icon .spin{animation:none}}
 /* five FAQ cards, bottom aligned. JS sets each card's x, width and height. Info card: mauve on a bordeaux page. */
 .fold .fcards{position:absolute;left:calc(var(--r) * 2);right:calc(var(--r) * 2);bottom:calc(var(--r) * 2);height:0}
 .fold .fc{position:absolute;left:0;bottom:0;box-sizing:border-box;overflow:hidden;border-radius:6px;background:var(--mauve);color:var(--bordeaux);box-shadow:0 18px 36px rgba(20,2,8,.4);outline:none;will-change:transform,width,height;animation:kClip 1s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * .05s + var(--base,0s)) backwards}
@@ -230,7 +233,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #5a1626;outline-offset:-4
 </nav>
 <div class="ht">
   <h1 class="t-title">
-    <span class="ht-top"><span class="ht-tl mb" style="--y:60%">Attention isn’t revenue.</span><span class="ht-icon mb" style="--d:0s" aria-hidden="true"><svg viewBox="11 11 42 42" aria-hidden="true"><path d="M14 23V14H23M41 14H50V23M50 41V50H41M23 50H14V41"/><circle cx="32" cy="32" r="5"/></svg></span></span>
+    <span class="ht-top"><span class="ht-tl mb" style="--y:60%">Attention isn’t revenue.</span><span class="ht-icon mb" style="--d:0s" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><g class="spin"><rect width="64" height="64" rx="14" class="mt"/><g class="mg"><path d="M18.6 9h5.8l9 17.4h-3.4z"/><path d="M40.6 9h2.6l-9.6 17.4h-2.6z"/><rect x="10" y="31" width="44" height="3.4"/><rect x="10" y="28.4" width="2.8" height="8.8"/><rect x="51.2" y="28.4" width="2.8" height="8.8"/><path d="M29.4 34.4h2.8L19.6 56.5h-3.4z"/><path d="M29.6 34.4h4.8L51.4 56.5h-7z"/></g></g></svg></span></span>
     <span class="ht-bottom"><span class="ht-bi mb" style="--d:.1s;--y:60%">Let’s go win customers for your brand.</span></span>
   </h1>
 </div>

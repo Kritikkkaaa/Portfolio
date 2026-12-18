@@ -94,8 +94,8 @@ const ABOUT_CARD = {
   photo: '/about/mirror-full.jpg?v=1',
   alt: 'Kritika taking a mirror selfie in a boutique',
   paras: [
-    `You've caught me in my natural habitat: dressed up and shopping somewhere I can't afford. I've always dreamed beyond my capabilities. Three and a half years of product marketing later, I'm ready to indulge the bug that says, "You want more." This portfolio is that journey: more creativity, more people to learn from, more money, for me and the business.`,
-    `I'm good at understanding users, I make content and campaigns they remember, and I love bringing them together. Logged out, I'm usually reading or cooking. Look around and click anything that catches your eye. Core is who I am. Interests is what I love. Village is who I do life with.`
+    `You've caught me in my natural habitat: dressed up and shopping somewhere I can't afford. I've always dreamed beyond my capabilities. <mark>Three and a half years of product marketing</mark> later, I'm ready to indulge the bug that says, <mark>"You want more."</mark> This portfolio is that journey: more creativity, more people to learn from, more money, for me and the business.`,
+    `I'm good at understanding users, I make content and campaigns they remember, and I love bringing them together. Logged out, I'm usually reading or cooking. Look around and click anything that catches your eye. <mark>Core is who I am. Interests is what I love. Village is who I do life with.</mark>`
   ]
 };
 const ITEMS = TABS.flatMap((t) => SETS[t].map((it, i) => ({ tab: t, src: it.src + '?v=4', name: it.name, whole: !!it.whole, featured: i < 3, hand: it.hand || '', desc: it.desc || '', cta: it.cta || '', href: it.cta ? (it.url || X_URL) : '' })));
@@ -157,6 +157,7 @@ html,body{overscroll-behavior:none}
 .card.acard .ph{flex:none;height:calc(var(--card-h) * .35);overflow:hidden;border-radius:3px}
 .acard .ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;margin-top:calc(-52.7% + 3px);user-select:none;-webkit-user-drag:none}
 .acard .desc + .desc{margin-top:12px}
+.acard .desc mark{background:none;color:inherit;padding:0 1px 5px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.2C14 2.6 24 6.6 38 4.2S62 2.4 76 5s28-2.8 43-.6' fill='none' stroke='%239fb4ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:0 100%;background-size:120px 7px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .acard .desc{margin:20px 0 0;max-width:none;font-size:var(--card-fs,calc(var(--size-desc)*.89));line-height:var(--card-lh,1.6);text-align:justify}
 @media (prefers-reduced-motion:reduce){.acard,.acard.fly{transition:opacity .3s ease}}
 .el{cursor:pointer}
@@ -167,7 +168,7 @@ html,body{overscroll-behavior:none}
 #story .acts{display:flex;justify-content:center;gap:28px;margin-top:18px}
 #story .li,#story .kbtn{pointer-events:none}
 #story.on .li,#story.on .kbtn{pointer-events:auto}
-#story .kbtn{margin-top:16px}
+#story .kbtn{margin-top:16px;display:inline-flex;align-items:center;gap:8px}
 /* Close in the middle of the ring: back to the grid */
 #ringclose{position:absolute;left:0;top:0;z-index:3;opacity:0;pointer-events:none;transform:translate(-50%,-50%);transition:opacity .5s ease}
 #ringclose.on{opacity:1;pointer-events:auto}
@@ -209,9 +210,9 @@ html,body{overscroll-behavior:none}
   ))}
   <aside class="card acard" id="acard" aria-label="About me">
     <div class="ph"><img src={ABOUT_CARD.photo} alt={ABOUT_CARD.alt} draggable="false" /></div>
-    {ABOUT_CARD.paras.map((t) => <p class="desc">{t}</p>)}
+    {ABOUT_CARD.paras.map((t) => <p class="desc" set:html={t}></p>)}
   </aside>
-  <div id="story"><p class="cap"></p><p class="desc"></p><a class="kbtn kbtn-sm" id="cta" href={X_URL} target="_blank" rel="noopener noreferrer" hidden></a><div class="acts"><button id="next" class="li li-sm" type="button">Next</button><button id="close" class="li li-sm" type="button">Close</button></div></div>
+  <div id="story"><p class="cap"></p><p class="desc"></p><a class="kbtn kbtn-sm" id="cta" href={X_URL} target="_blank" rel="noopener noreferrer" hidden></a><div class="acts"><button id="close" class="li li-sm" type="button">Close</button><button id="next" class="li li-sm" type="button">Next</button></div></div>
   <button id="ringclose" class="li li-sm" type="button">Close</button>
   <div id="tip" class="card on-bordeaux"><h3 class="t-card"></h3><p class="desc"></p><p class="note hand-m">(the story goes here)</p></div>
   <div id="bar">
@@ -361,8 +362,8 @@ html,body{overscroll-behavior:none}
     if(k%2===0)return [W()*.5+Math.cos(a)*W()*.52,H()*.5+Math.sin(a)*H()*.62,0,1,.5];
     return [W()*.5+Math.cos(a)*W()*.62,H()*.5+Math.sin(a)*H()*.74,0,.62,.5];}  function showStory(){var e=els[openIdx],d=e.dataset,cta=document.getElementById('cta');
     story.querySelector('.cap').textContent=d.hand||'(one line caption for '+d.name.toLowerCase()+')';
-    var dEl=story.querySelector('.desc');dEl.textContent=d.hand?d.desc:'Placeholder: two or three lines in my own words about this, why it matters and where it comes from.';dEl.hidden=!dEl.textContent;
-    cta.hidden=!d.cta;cta.textContent=d.cta;if(d.href)cta.href=d.href;
+    var WAVE='<svg class="bi" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v7.5a7 7 0 0 1-7 7h-.5a5 5 0 0 1-4-2L3.5 15a1.5 1.5 0 0 1 2.4-1.8L8 15.5"/><path d="M18.5 3.5c1.2.6 2 1.6 2.5 3M2.5 8.5c.5-1.4 1.3-2.4 2.5-3"/></svg>',NEWTAB='<svg class="bi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M21 3l-9 9"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';var dEl=story.querySelector('.desc');dEl.textContent=d.hand?d.desc:'Placeholder: two or three lines in my own words about this, why it matters and where it comes from.';dEl.hidden=!dEl.textContent;
+    cta.hidden=!d.cta;cta.innerHTML=(d.cta==='Wanna join in?'?WAVE:'')+d.cta.replace(/&/g,'&amp;').replace(/</g,'&lt;')+NEWTAB;if(d.href)cta.href=d.href;
     story.style.top=(cy()+bigH(openIdx)/2+22)+'px';story.style.opacity=1;story.classList.add('on');}
   function openItem(i){if(phase==='grid'||phase==='focus')backPhase=phase;phase='open';openIdx=i;story.style.opacity=0;stopSpin();
     noAnim(false);place(openLay);
@@ -419,6 +420,6 @@ html,body{overscroll-behavior:none}
   if(left<=0)start();
 })();
 </script>
-<script is:inline src="/kritikal-cursor.js?v=4" defer></script>
+
 </body>
 </html>
