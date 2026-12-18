@@ -90,6 +90,16 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; -webkit-user-drag: none; }
     .ww-print:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
   .ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+  /* laptop: no big page title. The case title and description sit at the top left (same sizes), the buttons at the right
+     of that row, and the cards are centred underneath, smaller, with the neighbours peeking out from behind. */
+  @media (min-width: 701px) {
+    .ww-headrow { display: none; }
+    .ww-text { width: 100%; margin-top: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+    .ww-copy { width: min(60vw, 900px); }
+    .ww-row .ww-desc { margin: 22px 0 0; }
+    .ww-acts { flex: none; margin-top: calc(var(--size-section) * .34); }
+  }
   /* phone: first screen is the big title, second screen is the case title, text and card. The page scrolls; a sideways swipe turns the wheel. */
   @media (max-width: 700px) {
     body { touch-action: auto; }
@@ -158,7 +168,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   const rows = ITEMS.map((it, i) => {
     const el = document.createElement('div');
     el.className = 'ww-row';
-    el.innerHTML = `<div class="ww-text"><h2 class="ww-title">${it.title}</h2><p class="ww-desc">${it.desc}</p><div class="ww-acts"><a class="kbtn kbtn-sm" href="${it.href}" tabindex="-1">Read →</a><a class="li li-sm" href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" tabindex="-1">Find me on LinkedIn<svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></a></div></div>`;
+    el.innerHTML = `<div class="ww-text"><div class="ww-copy"><h2 class="ww-title">${it.title}</h2><p class="ww-desc">${it.desc}</p></div><div class="ww-acts"><a class="kbtn kbtn-sm" href="${it.href}" tabindex="-1">Read →</a><a class="li li-sm" href="https://www.linkedin.com/in/kritika-upadhyay-2001/" target="_blank" rel="noopener" tabindex="-1">Find me on LinkedIn<svg class="ext" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></svg></a></div></div>`;
     rowsEl.appendChild(el);
     return el;
   });
@@ -204,8 +214,8 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
     const W = innerWidth, H = innerHeight;
     const rowH = H * 0.5;
     const phone = W <= 700;
-    const R = phone ? W * 1.88 : Math.max(W * 0.95, 620);
-    const cx = phone ? W * 0.5 : W * 0.7;
+    const R = phone ? W * 1.88 : Math.max(W * 0.95, 1000);   // laptop: a wide arc so the neighbours sit clearly left and right of the centre card
+    const cx = phone ? W * 0.5 : W * 0.5;
     const printH = prints[0].offsetHeight;
     const titleH = Math.max(...rows.map((r) => r.offsetHeight));
     let rowTop: number, sC: number, sSide: number, cy: number;
@@ -219,12 +229,13 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
       for (const el of [rowsEl, wheelEl]) { el.style.top = top + 'px'; el.style.height = stageH + 'px'; }
     } else {
       for (const el of [rowsEl, wheelEl]) { el.style.top = ''; el.style.height = ''; }
-      // the centre print fills the space between the title and the bottom bar
-      rowTop = h1.getBoundingClientRect().bottom + Math.max(40, H * 0.09);
-      const free0 = rowTop, free1 = H - 40;
-      sC = Math.max(0.7, Math.min(1.6, (free1 - free0) / printH) * 0.92);
-      sSide = Math.min(sC, 1) * 0.96;
-      cy = rowTop + printH * sC / 2 + R;
+      // text row first (just under Back), then the centre card in the space that is left, smaller than before
+      const back = document.getElementById('ww-back') as HTMLElement;
+      rowTop = back.getBoundingClientRect().bottom + Math.max(24, H * 0.045);
+      const free0 = rowTop + titleH + Math.max(24, H * 0.035), free1 = H - 36;
+      sC = Math.max(0.45, Math.min(1.2, (free1 - free0) / printH) * 0.94);
+      sSide = sC * 0.92;
+      cy = free0 + printH * sC / 2 + R;
     }
 
     rows.forEach((el, i) => {
@@ -241,8 +252,9 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
       const a = (k - pos) * STEP;
       if (Math.abs(a) > 40) { el.style.visibility = 'hidden'; return; }
       el.style.visibility = 'visible';
-      el.style.opacity = a < 0 ? Math.max(0, 1 + a / STEP * 1.3).toFixed(3) : '1';
-      el.style.pointerEvents = a < -STEP * 0.5 ? 'none' : 'auto';
+      if (phone) el.style.opacity = a < 0 ? Math.max(0, 1 + a / STEP * 1.3).toFixed(3) : '1';
+      else { const n = Math.abs(a) / STEP; el.style.opacity = (n <= 1 ? 1 - 0.62 * n : Math.max(0, 0.38 * (2 - n))).toFixed(3); } // laptop: the neighbours on both sides sit back at 38%
+      el.style.pointerEvents = (phone && a < -STEP * 0.5) ? 'none' : (a < -STEP * 2.2 ? 'none' : 'auto');
       const rad = a * Math.PI / 180;
       const x = cx + R * Math.sin(rad);
       const y = cy - R * Math.cos(rad) - printH / 2;
@@ -310,6 +322,6 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   requestAnimationFrame(frame);
 
 </script>
-<script is:inline src="/kritikal-cursor.js" defer></script>
+<script is:inline src="/kritikal-cursor.js?v=4" defer></script>
 </body>
 </html>

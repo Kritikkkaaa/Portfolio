@@ -25,6 +25,8 @@
   if (window.matchMedia('(max-width: 767px)').matches) return;
 
   var DOT = 16; // pointer ball size in px
+  var MAUVE = '#f3e8ee', LBLUE = '#9fb4ff';
+  var onDark = false; // is the pointer over a bordeaux / dark surface? (picks the cursor variant)
   var PLUM = '#5a1626', IVORY = '#f6f1e8', SOFT = '#7d6b6b', INK = '#3d6bff'; // INK: the bright ink blue, the pointer dot
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var muted = true; // sound is opt-in
@@ -77,17 +79,8 @@
   box.innerHTML = '<span class="kc-in"><span class="kc-b kc-b1"></span><span class="kc-b kc-b2"></span><span class="kc-b kc-b3"></span><span class="kc-b kc-b4"></span></span><span class="kc-lab"></span>';
   var lab = box.querySelector('.kc-lab'), inner = box.querySelector('.kc-in'), corners = box.querySelectorAll('.kc-b');
   var dot = document.createElement('div'); dot.className = 'kc-dot'; dot.setAttribute('aria-hidden', 'true');
-  var iris = document.createElement('div'); iris.className = 'kc-iris'; iris.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(box); document.body.appendChild(dot); document.body.appendChild(iris);
+    document.body.appendChild(box); document.body.appendChild(dot); 
   document.documentElement.classList.add('kc-on');
-
-  /* if the page was reached through the aperture, open it again */
-  if (!reduced && sessionStorage.getItem('kc-iris') === '1') {
-    sessionStorage.removeItem('kc-iris');
-    iris.style.display = 'block';
-    iris.style.animation = 'kc-iris-open .35s cubic-bezier(.6,.05,.25,1) forwards';
-    setTimeout(function () { iris.style.display = 'none'; iris.style.animation = ''; }, 380);
-  }
 
   /* ---------- sound: a subtle synthesized camera click (off unless unmuted) ---------- */
   var ac = null;
@@ -161,7 +154,9 @@
     dot.style.transform = 'translate3d(' + (px - DOT / 2) + 'px,' + (py - DOT / 2) + 'px,0)';
     current = kindOf(pt);
     var k = current.kind;
-    var dark = isDark(pt);
+    var dark = darkAt(pt); onDark = dark;
+    dot.style.background = dark ? MAUVE : PLUM;
+    dot.style.boxShadow = dark ? 'none' : '0 0 0 2px ' + IVORY;
     box.classList.toggle('kc-dk', dark);
     var ink = dark ? IVORY : PLUM;
     dot.style.opacity = k === 'input' ? 0 : 1;
@@ -186,30 +181,14 @@
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(update); }
 
-  function onMove(e) { px = e.clientX; py = e.clientY; pt = e.target; seen = true; schedule(); if (trail) trail(px, py, current.kind); }
+  function darkAt(t) { return !!(t && t.closest && t.closest('#ftr')) || isDark(t); }
+  function onMove(e) { px = e.clientX; py = e.clientY; pt = e.target; onDark = darkAt(pt); seen = true; schedule(); if (trail) trail(px, py, current.kind); }
 
   function onClick(e) {
     var k = current.kind;
     if (k === 'pin') {
       snap('soft');
       inner.style.transform = 'scale(.82)'; setTimeout(function () { inner.style.transform = ''; }, 160);
-      return;
-    }
-    // only the big page turns close the aperture; every other link goes straight away
-    if (k === 'turn') {
-      snap('iris');
-      var link = current.el.closest ? current.el.closest('a[href]') : null;
-      if (reduced) return;
-      iris.style.display = 'block';
-      iris.style.animation = 'kc-iris-close .22s cubic-bezier(.6,.05,.25,1) forwards';
-      if (link && link.host === location.host && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
-        e.preventDefault();
-        sessionStorage.setItem('kc-iris', '1');
-        setTimeout(function () { location.href = link.href; }, 220);
-      } else {
-        setTimeout(function () { iris.style.animation = 'kc-iris-open .3s cubic-bezier(.6,.05,.25,1) forwards'; }, 260);
-        setTimeout(function () { iris.style.display = 'none'; iris.style.animation = ''; }, 600);
-      }
       return;
     }
     if (k === 'ext' || k === 'nav' || k === 'video' || k === 'photo') snap('normal');
@@ -225,15 +204,18 @@
     var cx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), parts = [], tRaf = 0, lastX = null, lastY = null, acc = 0;
     var sizeCv = function () { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     sizeCv(); window.addEventListener('resize', sizeCv);
-    // petal sprites in three pinks (light, mid, deep), drawn once
-    var TINTS = [['#fdeff3', '#f4b8c9'], ['#fbe3ea', '#e98aa6'], ['#f4b8c9', '#c8567a']];
-    var sprites = TINTS.map(function (t) {
+    // petal sprites per variant and role (0 main, 1 blue, 2 pink), drawn once. Variant 0: on mauve. Variant 1: on bordeaux.
+    var PAL = [
+      { dots: [PLUM, INK, '#c8567a'],      petals: [['#9a4a62', PLUM], ['#7d9bff', INK],   ['#f4b8c9', '#c8567a']] },
+      { dots: [MAUVE, LBLUE, '#e98aa6'],   petals: [['#ffffff', '#e6d3de'], ['#dbe4ff', LBLUE], ['#f9d3de', '#e98aa6']] }
+    ];
+    var makePetal = function (t) {
       var c = document.createElement('canvas'); c.width = 28; c.height = 40; var g = c.getContext('2d');
       var gr = g.createLinearGradient(0, 38, 0, 2); gr.addColorStop(0, t[0]); gr.addColorStop(1, t[1]);
       g.fillStyle = gr; g.beginPath(); g.moveTo(14, 38); g.bezierCurveTo(26, 28, 28, 10, 14, 2); g.bezierCurveTo(0, 10, 2, 28, 14, 38); g.fill();
       return c;
-    });
-    var DOTS = ['#c8567a', '#e98aa6', '#f4b8c9', '#3d6bff', '#c8567a', '#e98aa6'];
+    };
+    PAL.forEach(function (p) { p.sprites = p.petals.map(makePetal); });
     var spawn = function (x, y, n) {
       for (var i = 0; i < n && parts.length < 320; i++) {
         var petal = Math.random() < 0.28, a = Math.random() * 6.283, sp = 0.2 + Math.random() * 0.9;
@@ -242,8 +224,8 @@
           vx: Math.cos(a) * sp * 0.6, vy: Math.sin(a) * sp * 0.6 - 0.15,
           life: 0, max: petal ? 900 + Math.random() * 700 : 600 + Math.random() * 700,
           petal: petal, s: petal ? 0.3 + Math.random() * 0.32 : 1.2 + Math.random() * 2.6,
-          r: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.12, sp: sprites[(Math.random() * 3) | 0],
-          c: DOTS[(Math.random() * DOTS.length) | 0], sw: Math.random() * 6.283
+          r: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.12, role: (function () { var q = Math.random(); return q < 0.43 ? 0 : q < 0.86 ? 1 : 2; })(),
+          sw: Math.random() * 6.283
         });
       }
       if (!tRaf) { tLast = performance.now(); tRaf = requestAnimationFrame(tick); }
@@ -261,9 +243,9 @@
         var al = (t < 0.12 ? t / 0.12 : 1 - (t - 0.12) / 0.88);
         cx.globalAlpha = Math.max(0, al) * (q.petal ? 0.9 : 0.8);
         if (q.petal) {
-          cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r); cx.scale(q.s, q.s * (0.55 + 0.45 * Math.abs(Math.cos(q.sw)))); cx.drawImage(q.sp, -14, -20); cx.restore();
+          cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r); cx.scale(q.s, q.s * (0.55 + 0.45 * Math.abs(Math.cos(q.sw)))); cx.drawImage(PAL[onDark ? 1 : 0].sprites[q.role], -14, -20); cx.restore();
         } else {
-          cx.fillStyle = q.c; cx.beginPath(); cx.arc(q.x, q.y, q.s * (1 - t * 0.35), 0, 6.283); cx.fill();
+          cx.fillStyle = PAL[onDark ? 1 : 0].dots[q.role]; cx.beginPath(); cx.arc(q.x, q.y, q.s * (1 - t * 0.35), 0, 6.283); cx.fill();
         }
       }
       cx.globalAlpha = 1;

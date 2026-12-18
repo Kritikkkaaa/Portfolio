@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="11 11 42 42">
-<path d="M14 23V14H23M41 14H50V23M50 41V50H41M23 50H14V41" fill="none" stroke="#5a1626" stroke-width="4" stroke-linecap="square"/>
-<circle fill="#5a1626" cx="32" cy="32" r="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#5a1626"/>
+<g fill="#f3e8ee">
+<!-- v: a thick left stroke and a thin right stroke meeting at a point, resting above the K -->
+<path d="M18.6 9h5.8l9 17.4h-3.4z"/>
+<path d="M40.6 9h2.6l-9.6 17.4h-2.6z"/>
+<!-- K lying face down: the spine across the top, the thin arm and the thick leg falling from it -->
+<rect x="10" y="31" width="44" height="3.4"/>
+<rect x="10" y="28.4" width="2.8" height="8.8"/><rect x="51.2" y="28.4" width="2.8" height="8.8"/>
+<path d="M29.4 34.4h2.8L19.6 56.5h-3.4z"/>
+<path d="M29.6 34.4h4.8L51.4 56.5h-7z"/>
+</g>
 </svg>
