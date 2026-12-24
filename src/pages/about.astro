@@ -91,8 +91,8 @@ const SETS = {
 };
 // The opening card: shown in the grid view only (it slides away when a tab or a cut-out is opened). Paragraphs are separate <p>s.
 const ABOUT_CARD = {
-  photo: '/about/mirror-full.jpg?v=1',
-  alt: 'Kritika taking a mirror selfie in a boutique',
+  photo: '/about/thrift-cutout.png',
+  alt: 'Kritika smiling',
   paras: [
     `You've caught me in my natural habitat: dressed up and shopping somewhere I can't afford. I've always dreamed beyond my capabilities. <mark>Three and a half years of product marketing</mark> later, I'm ready to indulge the bug that says, <mark>"You want more."</mark> This portfolio is that journey: more creativity, more people to learn from, more money, for me and the business.`,
     `I'm good at understanding users, I make content and campaigns they remember, and I love bringing them together. Logged out, I'm usually reading or cooking. Look around and click anything that catches your eye. <mark>Core is who I am. Interests is what I love. Village is who I do life with.</mark>`
@@ -153,9 +153,9 @@ html,body{overscroll-behavior:none}
   transition:transform .8s cubic-bezier(.34,1.3,.64,1),opacity .4s ease}
 .acard.fly{transition:transform 1.4s cubic-bezier(.34,1.25,.64,1),opacity .5s ease}
 .acard.scrolling{transition:none!important}
-/* photo: 35% of the card, the head starts 3px under the top edge. The offset is a share of the photo's width (head top is ~39.5% down a 3:4 photo), so it holds at any card size */
+/* photo: 35% of the card. a cutout on the card: the whole figure fits, standing on the bottom edge */
 .card.acard .ph{flex:none;height:calc(var(--card-h) * .35);overflow:hidden;border-radius:3px}
-.acard .ph img{display:block;width:100%;height:auto;aspect-ratio:3/4;margin-top:calc(-52.7% + 3px);user-select:none;-webkit-user-drag:none}
+.acard .ph img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;user-select:none;-webkit-user-drag:none}
 .acard .desc + .desc{margin-top:12px}
 .acard .desc mark{background:none;color:inherit;padding:0 1px 5px;background-image:linear-gradient(#9fb4ff,#9fb4ff);background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .acard .desc{margin:20px 0 0;max-width:none;font-size:var(--card-fs,calc(var(--size-desc)*.89));line-height:var(--card-lh,1.6);text-align:justify}
