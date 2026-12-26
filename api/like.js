@@ -1,7 +1,11 @@
-// Like counter for case study pages. GET /api/like?page=x returns { count }, POST adds one.
+// Like counter for work pages. GET /api/like?page=x returns { count, liked }, POST adds this visitor's like.
 // Needs an Upstash Redis database connected to the Vercel project (it sets the two variables below).
+// One like per IP address: only a scrambled (hashed) form of the address is stored, never the address itself.
+// The count shown is a fixed starting number plus the real likes.
 // Preview and production keep separate counts, so test likes never show on the live site.
-const PAGES = ['positioning-exercise'];
+import { createHash } from 'node:crypto';
+
+const PAGES = { 'positioning-exercise': 14 }; // page: starting number
 
 export default async function handler(req, res) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -10,14 +14,26 @@ export default async function handler(req, res) {
 
   res.setHeader('Cache-Control', 'no-store');
   if (!['GET', 'POST'].includes(req.method)) return res.status(405).json({ error: 'method' });
-  if (!PAGES.includes(page)) return res.status(404).json({ error: 'page' });
+  if (!Object.hasOwn(PAGES, page)) return res.status(404).json({ error: 'page' });
   if (!url || !token) return res.status(503).json({ error: 'no database' });
 
-  const command = req.method === 'POST' ? 'incr' : 'get';
-  const r = await fetch(`${url}/${command}/likes:${process.env.VERCEL_ENV || 'dev'}:${page}`, {
-    headers: { Authorization: `Bearer ${token}` }
-  });
-  if (!r.ok) return res.status(502).json({ error: 'database' });
-  const { result } = await r.json();
-  return res.status(200).json({ count: Number(result) || 0 });
+  const ip = req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  if (!ip) return res.status(400).json({ error: 'address' });
+  const who = createHash('sha256').update(`${token}:${ip}`).digest('hex');
+  const key = `likes:${process.env.VERCEL_ENV || 'dev'}:${page}:ips`;
+
+  const db = async (...command) => {
+    const r = await fetch(`${url}/${command.join('/')}`, { headers: { Authorization: `Bearer ${token}` } });
+    if (!r.ok) throw new Error('database');
+    return Number((await r.json()).result) || 0;
+  };
+
+  try {
+    // a set holds each address once, so liking again changes nothing
+    if (req.method === 'POST') await db('sadd', key, who);
+    const [likes, mine] = await Promise.all([db('scard', key), db('sismember', key, who)]);
+    return res.status(200).json({ count: PAGES[page] + likes, liked: mine === 1 });
+  } catch {
+    return res.status(502).json({ error: 'database' });
+  }
 }
