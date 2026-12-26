@@ -1,6 +1,6 @@
 ---
 // /work/positioning-exercise: the Nexus positioning case study, copied as is from the Claude design canvas
-// "Nexus case study: UI directions" (artboard Haze, version 1798273348-1e5b). Words and layout are hers; two typos fixed here.
+// "Nexus case study: UI directions" (artboard Haze, version 1798273348-1e5b). Words and layout are hers; two typos fixed here, and no lines between sections.
 // Drawn for a 1440px screen: narrower desktops scale the whole page down so the hand notes stay where she put them.
 // Not listed on /work or in the sitemap.
 import Analytics from '../../components/Analytics.astro';
@@ -64,7 +64,7 @@ body{margin:0;background:#f3e8ee}
 .row{display:flex;flex-wrap:wrap;gap:48px}
 .rail{flex:0 0 200px}
 .body{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.chap{padding:72px 0;border-top:1px solid rgba(90,22,38,.25)}
+.chap{padding:72px 0}
 .cards{display:flex;flex-wrap:wrap;gap:24px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 48px}
 @media (max-width:767px){.t-title{font-size:40px}.t-section{font-size:32px}.num-hero{font-size:60px}.hand-l{font-size:22px}.hand-m{font-size:18px}.wrap{padding:0 24px}.rail{flex:1 1 100%}}
@@ -111,7 +111,7 @@ svg.scrib.lt path{stroke:var(--ink-light)}
 .circ{position:relative;display:inline-block}
 .circ::after{content:"";position:absolute;inset:-9px -14px;border:2.5px solid var(--ink);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
 .pg{background:linear-gradient(160deg,#f3e8ee 0%,#eae6f6 28%,#f0e6f1 52%,#e6e5f6 78%,#f3e8ee 100%)}
-/* phones: one simple column, no lines between sections, hand notes sit under what they comment on */
+/* phones: one simple column, hand notes sit under what they comment on */
 @media (max-width:767px){
 .wrap{padding:0 20px}
 .hero{padding:24px 20px 16px;gap:20px}
@@ -120,7 +120,7 @@ svg.scrib.lt path{stroke:var(--ink-light)}
 .tl-row{flex-direction:column;gap:6px}
 .tl-row .t-label{flex:0 0 auto}
 .reword{margin:6px 0 0}
-.chap{border-top:0;padding:32px 0}
+.chap{padding:32px 0}
 .c3{flex-direction:column;align-items:stretch;gap:16px}
 .c3 .l,.c3 .m{flex:0 0 auto;width:100%}
 .c3 .r{display:none}
