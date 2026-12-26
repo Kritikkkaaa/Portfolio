@@ -1,0 +1,116 @@
+---
+// /work/positioning-exercise: the Nexus positioning case study, copied as is from the Claude design canvas
+// "Nexus case study: UI directions" (artboard Haze, version 1798126820-82a0). Words and layout are hers, unchanged.
+// Drawn for a 1440px screen: narrower desktops scale the whole page down so the hand notes stay where she put them.
+// Not listed on /work or in the sitemap.
+import Analytics from '../../components/Analytics.astro';
+import hand from '../../design-system/fonts/MyHandwriting2.ttf?url';
+const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('truetype');font-display:swap}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kritika · is quiet support a red flag?</title>
+<meta name="description" content="A week after we added pricing, 87.9% of Nexus trials had expired, and support stayed silent. I followed the data, then 30 calls, to find out why.">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500&display=swap">
+<style is:inline set:html={font}></style>
+<Analytics />
+</head>
+<body>
+<div class="pg"><div class="wrap" style="padding-top:40px"><a class="li" href="/work">← Work and Projects</a></div>
+<div class="hero" style="position: relative">
+<div class="tldr">
+<h1>Is quiet support a red flag?</h1><hr>
+<p class="desc">A week after we added pricing, 87.9% of Nexus trials had expired, and support stayed silent. I followed the data, then 30 calls, to find out why.</p><hr>
+<div class="tl-row"><p class="t-label">Role</p><p>Product Manager</p></div>
+<div class="tl-row"><p class="t-label">Tools</p><p>Google Analytics, to see the current data<br>Google Trends + Search Console, to understand the query<br>PostHog recordings, for user feels</p></div>
+<div class="tl-row"><p class="t-label">Result</p><p><span class="cut">Free to start</span> <span class="note hand-l reword">Simple to manage and grow a marketplace.</span></p></div>
+</div><p class="note hand-l txt" style="left: 1072px; top: 602px; width: 327px; position: absolute">context: Nexus is a niche operations tool. a store with even 15 orders a day needs it to keep running.</p></div>
+<div class="wrap"><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">01 · Trigger</p><h2 class="t-section">pricing launch.</h2></div><div class="m"><p class="desc">Two months of beta, then pricing went live. While drafting launch email to my users, I checked the trials: 87.9% had expired.</p><p class="desc">After a week, support was silent. I was expecting tickets. Real stores running real operations break things, and nobody's was breaking. Why?</p></div><div class="r"></div></div></div><div class="chap"><div class="c3" style="position: relative"><div class="l"><p class="t-label">02 · DATA</p><h2 class="t-section">let's find out.</h2></div><div class="m"><p class="desc">I needed two answers.</p><ol class="sl" style="margin-top:-12px"><li>What do the 13% of paying merchants have in common?</li><li>How many non-paying stores like above do we have today?</li></ol><div class="stats" style="padding:24px 28px 28px"><p class="t-label">What the data said</p><div class="sg"><div><div class="num">&gt;2 active vendors</div><p class="t-caption"><span class="circ">all paying stores had 2 or more active vendors</span></p></div><div><div class="num"><span class="circ">78% stores</span></div><p class="t-caption">had zero products</p></div></div></div></div><div class="r"></div><p class="note hand-l txt" style="left: 922px; top: 128px; position: absolute; width: 344px">this raised a question: they looked very different from our ICP.</p><p class="note hand-l txt" style="left: 0px; top: 289px; position: absolute">this later became our activation definition.</p></div></div><div class="chap" style="position: relative"><div class="c3"><div class="l"><p class="t-label">03 · RESEARCH</p><h2 class="t-section">what they did instead.</h2></div><div class="m"><p class="desc">When the data is this far from what I expect, I pull out the bigger gun: PostHog recordings.</p><p class="desc">With nothing on the product, what were they doing? One of three things, then they left.</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Then they left</p><ul class="sl" style="position: relative"><li>Activated just one vendor</li><li>Check their synced products</li><li>Create a test order</li></ul><p class="note hand-l txt" style="left: 266px; top: 147px; position: absolute; width: 640px">ikr! feels like casual browsing. <br>but WHERE ARE THEY COMING FROM?</p></div></div><div class="r"></div></div></div><div class="chap"><div class="c3"><div class="l"><p class="t-label">04 · Aha moment</p><h2 class="t-section">i found the core issue.</h2></div><div class="m"><p class="desc">On further looking through GA and App store metrics, I found out that <br><br>1. 69% installs came from direct search on app store, using different keywords. The rest came from the website.&nbsp;<br>2. GA told me the query params. "Free marketplace" caught my eye. And "Dropshipping"<br>They were also pretty common.<br>3. GSC told me that AEO also contributed to this Free keyword. Since we did not have any declared pricing, AI recommended it highly to aspiring marketplace owners.</p><p class="desc">These were people who wanted to start a marketplace, or were looking for a dropshipping replacement.<br><br>And I found my exact problem. Poor messaging. Of-course I naturally visited my positioning.&nbsp;<br></p></div><div class="r"></div></div></div><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">05 ·Hardwork</p><h2 class="t-section">30 fun chats</h2></div><div class="m" style="position: relative"><p class="desc">To change something as fundamental as Positioning, you gotta be sure. So I pulled out my biggest gun. User calls.<br><br>30 conversations later, these were top 3 common phrases.</p><div class="cards"><div class="proof" style="height: 167px"><p>We were checking if Nexus is a fit</p><p class="note hand-l txt" style="left: 14px; top: 81px; position: absolute; width: 131px; text-align: center">No clear <br>purpose.</p></div><div class="proof" style="height: 167px"><p>We plan on launching in 6 months</p><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Warm lead</p></div><div class="proof" style="height: 167px"><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Dropshipping model</p><p>We want vendors to manage everything</p></div></div><p class="desc">This led me to further sharpen our Ideal customer profile. I added a new section.&nbsp;</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Who Nexus is not for</p><ul class="sl"><li>Stores that want to sync to Etsy, Amazon or Walmart</li><li>Vendors looking to join a marketplace</li><li>Agencies testing on dev stores</li><li>Large enterprises needing a custom build</li></ul></div></div><div class="r"></div><p class="note hand-l txt" style="left: 862px; top: 393px; position: absolute; width: 335px">Existing ICP included Shopify store owners with 150 or more products.<br><br>I defined this when I was looking for beta users</p></div></div></div><div style="background:var(--bordeaux);color:var(--mauve);padding:96px 0"><div class="wrap"><div class="c3"><div class="l"><p class="t-label">TL;DR?</p><h2 class="t-section">Positioning and re-done messaging</h2></div><div class="m"><p class="desc">Attention isn't revenue, and I knew that.&nbsp;<br><br>After all this information, I took the call. Re-did the positioning which was more filtered and catered directly to our ICP. Existing Shopify owners with at least 5 orders are a day.</p><p class="desc"><span class="cut lt">Free to start</span> <span class="note hand-l reword" style="color:var(--ink-light)">Simple to manage and grow a marketplace.</span></p><p class="desc"><br></p></div><div class="r"></div></div></div></div><div class="wrap" style="padding-top:96px;padding-bottom:16px;display:flex;flex-direction:column;align-items:center;gap:20px"><button class="kbtn" type="button" aria-label="Thumbs up" style="width:56px;height:56px;padding:0;cursor:pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6f1e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -2"></path></svg></button><p class="note hand-l" style="margin:0">was it a good read?</p></div><div class="wrap" style="padding-top:56px;padding-bottom:88px"><a class="kbtn" href="/work">See other work</a></div><div class="layer" style="left: 33px; top: -21px; position: absolute"></div></div>
+<script is:inline>
+  // scale the 1440px drawing to fit narrower desktop windows
+  const fit = () => { const w = document.documentElement.clientWidth; document.querySelector('.pg').style.zoom = w >= 768 && w < 1440 ? w / 1440 : ''; };
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
+
+<style is:global>
+body{margin:0;background:#f3e8ee}
+:root{--bordeaux:#5a1626;--mauve:#f3e8ee;--slate:#333a45;--ink:#3d6bff;--ink-light:#9fb4ff;--cream:#f6f1e8;--btn-shadow:#12151b;--head:Marcellus,Georgia,serif;--body:Figtree,system-ui,sans-serif;--hand:'Kritika Hand',Marcellus,cursive}
+.pg{font-family:var(--body);color:var(--bordeaux);background:var(--mauve)}
+.t-title{font-family:var(--head);font-weight:400;font-size:76px;line-height:1.05;margin:0}
+.t-section{font-family:var(--head);font-weight:400;font-size:56px;line-height:1.12;margin:0}
+.t-label{font-family:var(--head);font-weight:400;font-size:15px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+.t-caption{font-family:var(--body);font-size:15px;line-height:1.4;margin:0}
+.desc{font-family:var(--body);font-size:20px;line-height:1.55;margin:0;max-width:34em}
+.num-hero{font-family:var(--head);font-size:96px;line-height:1}
+.num{font-family:var(--head);font-size:56px;line-height:1}
+.note{font-family:var(--hand);color:var(--ink);line-height:1.3;margin:0}
+.hand-l{font-size:26px}.hand-m{font-size:20px}
+.pill{display:inline-flex;align-items:center;min-height:38px;padding:8px 18px;border-radius:6px;background:var(--bordeaux);color:var(--mauve);font-family:var(--head);font-size:16px;line-height:1.3}
+.card{background:var(--bordeaux);color:var(--mauve);padding:22px 24px;border-radius:6px;flex:1 1 280px;max-width:340px;box-sizing:border-box}
+.card h3{font-family:var(--head);font-weight:400;font-size:24px;line-height:1.2;margin:0 0 8px}
+.card p,.card li{font-family:var(--body);font-size:18px;line-height:1.5;margin:0}
+.card ul{margin:0;padding-left:1.1em}
+.proof{width:250px;height:300px;border-radius:6px;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 4px 12px rgba(90,22,38,.08);color:var(--bordeaux);padding:18px;box-sizing:border-box;font-size:15px;line-height:1.45}
+.proof .pill{position:absolute;left:14px;bottom:14px}
+.kbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;font-family:var(--head);font-size:18px;letter-spacing:.03em;text-decoration:none;border:1px solid var(--slate);border-radius:6px;background:var(--slate);color:var(--cream);box-shadow:4px 0 0 var(--btn-shadow),0 4px 0 var(--btn-shadow),4px 4px 0 var(--btn-shadow)}
+.kbtn:hover{transform:translate(-2px,-2px)}
+.li{display:inline-flex;font-family:var(--head);font-size:18px;letter-spacing:.03em;color:var(--slate);text-decoration:underline;text-underline-offset:6px;padding:6px 4px}
+.row{display:flex;flex-wrap:wrap;gap:48px}
+.rail{flex:0 0 200px}
+.body{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.chap{padding:72px 0;border-top:1px solid rgba(90,22,38,.25)}
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 48px}
+@media (max-width:767px){.t-title{font-size:40px}.t-section{font-size:32px}.num-hero{font-size:60px}.hand-l{font-size:22px}.hand-m{font-size:18px}.wrap{padding:0 24px}.rail{flex:1 1 100%}}
+
+.hero{display:flex;flex-direction:column;align-items:center;gap:28px;padding:48px 48px 96px}
+.tldr{width:100%;max-width:780px;box-sizing:border-box;background:var(--mauve);border:1px solid rgba(90,22,38,.25);border-radius:6px;padding:40px 44px;box-shadow:0 6px 18px rgba(90,22,38,.07);display:flex;flex-direction:column;gap:24px}
+.tldr h1{font-family:var(--head);font-weight:400;font-size:56px;line-height:1.08;margin:0}
+.tldr hr{border:0;border-top:1px solid rgba(90,22,38,.25);margin:0}
+.tl-row{display:flex;gap:32px;align-items:baseline}
+.tl-row .t-label{flex:0 0 96px;font-size:14px}
+.tl-row p{margin:0;font-size:18px;line-height:1.5}
+.cut{position:relative;display:inline-block}
+.cut::after{content:"";position:absolute;left:-6px;right:-6px;top:54%;border-top:2.5px solid var(--ink);border-radius:2px;transform:rotate(-5deg)}
+.reword{display:inline-block;transform:rotate(-1.5deg);margin-left:10px}
+.c3{display:flex;gap:48px;align-items:flex-start}
+.c3 .l{flex:0 0 250px}
+.c3 .m{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:28px}
+.c3 .r{flex:0 0 133px;padding-top:8px}
+.c3 .t-section{font-size:42px}
+.c3 .t-label{margin-bottom:14px}
+.c3 .proof{width:170px;height:230px;padding:14px;font-size:14px}
+.c3 .card{flex:1 1 220px;max-width:300px}
+.stats{width:100%;max-width:780px;box-sizing:border-box;background:rgba(90,22,38,.06);border-radius:6px;padding:24px 44px 28px}
+.stats .t-label{font-size:13px;margin-bottom:14px}
+.sg{display:flex;gap:40px}
+.sg>div{flex:1 1 0;min-width:0}
+.sg .num{font-size:44px}
+.sg .t-caption{margin-top:8px}
+.sl{margin:0;padding-left:1.1em;font-size:20px;line-height:1.55}
+.c3 .r{display:flex;flex-direction:column;gap:6px}
+svg.curve{overflow:visible;display:block}
+svg.curve path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+svg.curve.lt path{stroke:var(--ink-light)}
+svg.scrib{overflow:visible;display:block;flex:0 0 auto}
+svg.scrib path{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+svg.scrib.lt path{stroke:var(--ink-light)}
+.pg{position:relative}
+.layer{position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none;z-index:50}
+.ann{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:auto}
+.ann .note{width:300px}
+.txt{position:absolute;width:300px;margin:0;pointer-events:auto}
+.arw{position:absolute;pointer-events:auto}
+.cut.lt::after{border-top-color:var(--ink-light)}
+.circ{position:relative;display:inline-block}
+.circ::after{content:"";position:absolute;inset:-9px -14px;border:2.5px solid var(--ink);border-radius:50%;transform:rotate(-2deg);pointer-events:none}
+.pg{background:linear-gradient(160deg,#f3e8ee 0%,#eae6f6 28%,#f0e6f1 52%,#e6e5f6 78%,#f3e8ee 100%)}
+/* phones (not designed yet): the hand notes drop into the flow so nothing runs off screen */
+@media (max-width:767px){.pg .txt{position:static!important;width:auto!important;margin-top:12px}.proof .txt{margin:12px 0 0}.proof{height:auto!important}.c3,.sg{flex-direction:column}.c3 .l,.c3 .r{flex:0 0 auto}.c3 .m{width:100%}.hero,.tldr,.stats{padding-left:24px!important;padding-right:24px!important}}
+</style>
