@@ -11,6 +11,10 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script is:inline>
+  // pieces are only hidden before they land if scripts run and motion is welcome
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kritika · is quiet support a red flag?</title>
 <meta name="description" content="A week after we added pricing, 87.9% of Nexus trials had expired, and support stayed silent. I followed the data, then 30 calls, to find out why.">
@@ -28,8 +32,8 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
 <div class="tl-row"><p class="t-label">Role</p><p>Product Manager</p></div>
 <div class="tl-row"><p class="t-label">Tools</p><p>Google Analytics, to see the current data<br>Google Trends + Search Console, to understand the query<br>PostHog recordings, for user feels</p></div>
 <div class="tl-row"><p class="t-label">Result</p><p><span class="cut">Free to start</span> <span class="note hand-l reword">Simple to manage and grow a marketplace.</span></p></div>
-</div><p class="note hand-l txt" style="left: 1072px; top: 602px; width: 327px; position: absolute">context: Nexus is a niche operations tool. a store with even 15 orders a day needs it to keep running.</p></div>
-<div class="wrap"><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">01 · Trigger</p><h2 class="t-section">pricing launch.</h2></div><div class="m"><p class="desc">Two months of beta, then pricing went live. While drafting launch email to my users, I checked the trials: 87.9% had expired.</p><p class="desc">After a week, support was silent. I was expecting tickets. Real stores running real operations break things, and nobody's was breaking. Why?</p></div><div class="r"></div></div></div><div class="chap"><div class="c3" style="position: relative"><div class="l"><p class="t-label">02 · DATA</p><h2 class="t-section">let's find out.</h2></div><div class="m"><p class="desc">I needed two answers.</p><ol class="sl" style="margin-top:-12px"><li>What do the 13% of paying merchants have in common?</li><li>How many non-paying stores like above do we have today?</li></ol><div class="stats" style="padding:24px 28px 28px"><p class="t-label">What the data said</p><div class="sg"><div><div class="num">&gt;2 active vendors</div><p class="t-caption"><span class="circ">all paying stores had 2 or more active vendors</span></p></div><div><div class="num"><span class="circ">78% stores</span></div><p class="t-caption">had zero products</p></div></div></div></div><div class="r"></div><p class="note hand-l txt" style="left: 922px; top: 128px; position: absolute; width: 344px">this raised a question: they looked very different from our ICP.</p><p class="note hand-l txt" style="left: 0px; top: 289px; position: absolute">this later became our activation definition.</p></div></div><div class="chap" style="position: relative"><div class="c3"><div class="l"><p class="t-label">03 · RESEARCH</p><h2 class="t-section">what they did instead.</h2></div><div class="m"><p class="desc">When the data is this far from what I expect, I pull out the bigger gun: PostHog recordings.</p><p class="desc">With nothing on the product, what were they doing? One of three things, then they left.</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Then they left</p><ul class="sl" style="position: relative"><li>Activated just one vendor</li><li>Check their synced products</li><li>Create a test order</li></ul><p class="note hand-l txt" style="left: 266px; top: 147px; position: absolute; width: 640px">ikr! feels like casual browsing. <br>but WHERE ARE THEY COMING FROM?</p></div></div><div class="r"></div></div></div><div class="chap"><div class="c3"><div class="l"><p class="t-label">04 · Aha moment</p><h2 class="t-section">i found the core issue.</h2></div><div class="m"><div><ol class="sl"><li>69% of installs came from App Store search. The rest came from our website.</li><li>GA showed the queries: "free marketplace" and "dropshipping".</li><li>GSC showed AI answers pushing the "free" angle too. We had no public pricing, so AI recommended us to aspiring marketplace owners.</li></ol></div><p class="desc">These were businesses who wanted to start a marketplace, or replace dropshipping.</p><div class="stats" style="padding:24px 28px 28px"><p class="t-label">Problem and the Fix</p><p class="desc">I found my exact problem: our messaging was attracting the wrong people.&nbsp;<br><br>It was built on a positioning we set for beta users. So I went back to the positioning first.</p></div></div><div class="r"></div></div></div><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">05 · Hardwork</p><h2 class="t-section">30 fun chats</h2></div><div class="m" style="position: relative"><p class="desc">To change something as fundamental as Positioning, you gotta be sure. So I pulled out my biggest gun. User calls.<br><br>30 conversations later, these were top 3 common phrases.</p><div class="cards"><div class="proof" style="height: 167px"><p>We were checking if Nexus is a fit</p><p class="note hand-l txt" style="left: 14px; top: 81px; position: absolute; width: 131px; text-align: center">No clear <br>purpose.</p></div><div class="proof" style="height: 167px"><p>We plan on launching in 6 months</p><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Warm lead</p></div><div class="proof" style="height: 167px"><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Dropshipping model</p><p>We want vendors to manage everything</p></div></div><p class="desc">This led me to further sharpen our Ideal customer profile. I added a new section.&nbsp;</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Who Nexus is not for</p><ul class="sl"><li>Stores that want to sync to Etsy, Amazon or Walmart</li><li>Vendors looking to join a marketplace</li><li>Agencies testing on dev stores</li><li>Large enterprises needing a custom build</li></ul></div></div><div class="r"></div><p class="note hand-l txt" style="left: 862px; top: 393px; position: absolute; width: 335px">Existing ICP included Shopify store owners with 150 or more products.<br><br>I defined this when I was looking for beta users</p></div></div></div><div style="background:var(--bordeaux);color:var(--mauve);padding:96px 0"><div class="wrap"><div class="c3"><div class="l"><p class="t-label">TL;DR?</p><h2 class="t-section">Positioning and re-done messaging</h2></div><div class="m"><p class="desc">Attention isn't revenue, and I knew that.&nbsp;<br><br>After all this information, I took the call. Re-did the positioning which was more filtered and catered directly to our ICP. Existing Shopify owners with at least 5 orders a day.</p><p class="desc"><span class="cut lt">Free to start</span> <span class="note hand-l reword" style="color:var(--ink-light)">Simple to manage and grow a marketplace.</span></p><p class="desc"><br></p></div><div class="r"></div></div></div></div><div class="wrap like-wrap"><p class="note hand-l">liked what you read? this part's still free.</p><button class="kbtn like" type="button" id="like" aria-label="Like this case study" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6f1e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -2"></path></svg><span class="like-n" id="like-n">14</span></button></div><div class="layer" style="left: 33px; top: -21px; position: absolute"></div></div>
+</div></div>
+<div class="wrap"><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">01 · Trigger</p><h2 class="t-section">pricing launch.</h2></div><div class="m"><p class="desc">Two months of beta, then pricing went live. While drafting launch email to my users, I checked the trials: 87.9% had expired.</p><p class="desc">After a week, support was silent. I was expecting tickets. Real stores running real operations break things, and nobody's was breaking. Why?</p></div><div class="r"></div><p class="note hand-l txt" style="left: 830px; top: 154px; width: 330px; position: absolute">context: Nexus is a niche operations tool. a store with even 15 orders a day needs it to keep running.</p></div></div><div class="chap"><div class="c3" style="position: relative"><div class="l"><p class="t-label">02 · DATA</p><h2 class="t-section">let's find out.</h2></div><div class="m"><p class="desc">I needed two answers.</p><ol class="sl" style="margin-top:-12px"><li>What do the 13% of paying merchants have in common?</li><li>How many non-paying stores like above do we have today?</li></ol><div class="stats" style="padding:24px 28px 28px"><p class="t-label">What the data said</p><div class="sg"><div><div class="num">&gt;2 active vendors</div><p class="t-caption"><span class="circ">all paying stores had 2 or more active vendors</span></p></div><div><div class="num"><span class="circ">78% stores</span></div><p class="t-caption">had zero products</p></div></div></div></div><div class="r"></div><p class="note hand-l txt" style="left: 922px; top: 128px; position: absolute; width: 344px">this raised a question: they looked very different from our ICP.</p><p class="note hand-l txt" style="left: 0px; top: 289px; position: absolute">this later became our activation definition.</p></div></div><div class="chap" style="position: relative"><div class="c3"><div class="l"><p class="t-label">03 · RESEARCH</p><h2 class="t-section">what they did instead.</h2></div><div class="m"><p class="desc">When the data is this far from what I expect, I pull out the bigger gun: PostHog recordings.</p><p class="desc">With nothing on the product, what were they doing? One of three things, then they left.</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Then they left</p><ul class="sl" style="position: relative"><li>Activated just one vendor</li><li>Check their synced products</li><li>Create a test order</li></ul><p class="note hand-l txt" style="left: 266px; top: 147px; position: absolute; width: 640px">ikr! feels like casual browsing. <br>but WHERE ARE THEY COMING FROM?</p></div></div><div class="r"></div></div></div><div class="chap"><div class="c3"><div class="l"><p class="t-label">04 · Aha moment</p><h2 class="t-section">i found the core issue.</h2></div><div class="m"><div><ol class="sl"><li>69% of installs came from App Store search. The rest came from our website.</li><li>GA showed the queries: "free marketplace" and "dropshipping".</li><li>GSC showed AI answers pushing the "free" angle too. We had no public pricing, so AI recommended us to aspiring marketplace owners.</li></ol></div><p class="desc">These were businesses who wanted to start a marketplace, or replace dropshipping.</p><div class="stats" style="padding:24px 28px 28px"><p class="t-label">Problem and the Fix</p><p class="desc">I found my exact problem: our messaging was attracting the wrong people.&nbsp;<br><br>It was built on a positioning we set for beta users. So I went back to the positioning first.</p></div></div><div class="r"></div></div></div><div class="chap" style="position: relative"><div class="c3" style="position: relative"><div class="l"><p class="t-label">05 · Hardwork</p><h2 class="t-section">30 fun chats</h2></div><div class="m" style="position: relative"><p class="desc">To change something as fundamental as Positioning, you gotta be sure. So I pulled out my biggest gun. User calls.<br><br>30 conversations later, these were top 3 common phrases.</p><div class="cards"><div class="proof" style="height: 167px"><p>We were checking if Nexus is a fit</p><p class="note hand-l txt" style="left: 14px; top: 81px; position: absolute; width: 131px; text-align: center">No clear <br>purpose.</p></div><div class="proof" style="height: 167px"><p>We plan on launching in 6 months</p><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Warm lead</p></div><div class="proof" style="height: 167px"><p class="note hand-l txt" style="left: 17px; top: 81px; position: absolute; width: 131px; text-align: center">Dropshipping model</p><p>We want vendors to manage everything</p></div></div><p class="desc">This led me to further sharpen our Ideal customer profile. I added a new section.&nbsp;</p><div class="stats" style="padding: 24px 28px 28px; position: relative"><p class="t-label">Who Nexus is not for</p><ul class="sl"><li>Stores that want to sync to Etsy, Amazon or Walmart</li><li>Vendors looking to join a marketplace</li><li>Agencies testing on dev stores</li><li>Large enterprises needing a custom build</li></ul></div></div><div class="r"></div><p class="note hand-l txt" style="left: 862px; top: 393px; position: absolute; width: 335px">Existing ICP included Shopify store owners with 150 or more products.<br><br>I defined this when I was looking for beta users</p></div></div></div><div style="background:var(--bordeaux);color:var(--mauve);padding:96px 0"><div class="wrap"><div class="c3"><div class="l"><p class="t-label">TL;DR?</p><h2 class="t-section">Positioning and re-done messaging</h2></div><div class="m"><p class="desc">Attention isn't revenue, and I knew that.&nbsp;<br><br>After all this information, I took the call. Re-did the positioning which was more filtered and catered directly to our ICP. Existing Shopify owners with at least 5 orders a day.</p><p class="desc"><span class="cut lt">Free to start</span> <span class="note hand-l reword" style="color:var(--ink-light)">Simple to manage and grow a marketplace.</span></p><p class="desc"><br></p></div><div class="r"></div></div></div></div><div class="wrap like-wrap"><p class="note hand-l">liked what you read? this part's still free.</p><button class="kbtn like" type="button" id="like" aria-label="Like this case study" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f6f1e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v8a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1v-7a1 1 0 0 1 1 -1h3a4 4 0 0 0 4 -4v-1a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1 -2 2h-7a3 3 0 0 1 -3 -2"></path></svg><span class="like-n" id="like-n">14</span></button></div><div class="layer" style="left: 33px; top: -21px; position: absolute"></div></div>
 <script is:inline>
   // scale the 1440px drawing to fit narrower desktop windows
   const fit = () => { const w = document.documentElement.clientWidth; document.querySelector('.pg').style.zoom = w >= 768 && w < 1440 ? w / 1440 : ''; };
@@ -55,6 +59,71 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
       if (window.gtag) gtag('event', 'case_study_liked', { page: 'positioning-exercise' });
       first.then(() => ask('POST'));
     });
+  })();
+</script>
+<script is:inline>
+  (() => {
+    const move = document.documentElement.classList.contains('motion');
+    const card = document.querySelector('.tldr');
+    [...card.children].forEach((el, i) => el.style.setProperty('--n', i));
+
+    // tilt: mouse and trackpad only
+    if (move && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.classList.add('tilting');
+        card.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--gx', x * 100 + '%');
+        card.style.setProperty('--gy', y * 100 + '%');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('tilting');
+        card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+      });
+    }
+
+    // hearts on a fresh like
+    const like = document.getElementById('like');
+    like.addEventListener('click', () => {
+      if (!move || like.dataset.popped || like.getAttribute('aria-pressed') !== 'true') return;
+      like.dataset.popped = '1';
+      like.classList.add('popped');
+      [[-46, -38], [-20, -62], [6, -70], [30, -56], [48, -30]].forEach(([x, y]) => {
+        const h = document.createElement('span');
+        h.className = 'heart'; h.textContent = '\u2665'; h.setAttribute('aria-hidden', 'true');
+        h.style.setProperty('--x', x + 'px'); h.style.setProperty('--y', y + 'px');
+        h.addEventListener('animationend', () => h.remove());
+        like.appendChild(h);
+      });
+    });
+
+    if (!move) return;
+    // what lands, what is written, what is drawn. A position check (not IntersectionObserver) because clipped text reports as unseen.
+    const tag = (sel, attr) => [...document.querySelectorAll(sel)].map((el) => (el.setAttribute(attr, ''), el));
+    let waiting = [
+      ...tag('.chap .c3 > .l, .chap .m > :not(.cards), .cards .proof, .like-wrap > *', 'data-land'),
+      ...tag('.chap .txt, .like-wrap > .note', 'data-write'),
+      ...document.querySelectorAll('.cut, .circ')
+    ];
+    waiting.forEach((el) => { if (el.matches('.like-wrap > .note')) el.removeAttribute('data-land'); });
+    [...document.querySelectorAll('.proof')].forEach((el, i) => el.style.setProperty('--deal', [-6, 3, 7][i % 3] + 'deg'));
+    const check = () => {
+      let step = 0;
+      waiting = waiting.filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top > innerHeight * 0.88) return true;
+        // notes and pen marks wait for what they sit on to land first
+        const late = el.matches('.txt, .circ, .cut') ? (el.closest('.tldr') ? 900 : 450) : 0;
+        el.style.setProperty('--d', late + Math.min(step++, 5) * 90 + 'ms');
+        el.classList.add('in');
+        return false;
+      });
+      if (!waiting.length) removeEventListener('scroll', check);
+    };
+    addEventListener('scroll', check, { passive: true });
+    addEventListener('resize', check);
+    requestAnimationFrame(() => requestAnimationFrame(check));
   })();
 </script>
 </body>
@@ -164,4 +233,56 @@ svg.scrib.lt path{stroke:var(--ink-light)}
 .like{min-width:56px;height:56px;padding:0 15px;gap:8px;cursor:pointer}
 .like[aria-pressed="true"]{background:var(--bordeaux);border-color:var(--bordeaux);cursor:default;transform:none}
 @media (max-width:767px){.like-wrap{padding-top:48px;padding-bottom:64px}}
+
+/* motion (added on top of the canvas design). Uses translate / rotate / scale so it never fights the tilts already in her layout. */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+
+/* on load: the title card drops into place, then its rows settle one after another */
+@keyframes land{from{opacity:0;translate:0 26px}}
+@keyframes card-land{from{opacity:0;translate:0 -36px;rotate:-2.5deg;scale:.97}}
+.motion .pg>.wrap .li{animation:land .5s var(--ease-out) backwards}
+.motion .tldr{animation:card-land .7s var(--ease-out) 80ms backwards}
+.motion .tldr>*{animation:land .55s var(--ease-out) backwards;animation-delay:calc(260ms + var(--n,0) * 70ms)}
+
+/* on scroll: each piece lands as it arrives */
+.motion [data-land]{opacity:0;translate:0 28px;transition:opacity .5s var(--ease-out),translate .6s var(--ease-out);transition-delay:var(--d,0ms)}
+.motion [data-land].in{opacity:1;translate:0 0}
+.motion .proof[data-land]{translate:0 40px;rotate:var(--deal,0deg);transition:opacity .45s var(--ease-out),translate .6s var(--ease-out),rotate .6s var(--ease-out),box-shadow .2s ease;transition-delay:var(--d,0ms),var(--d,0ms),var(--d,0ms),0ms}
+.motion .proof[data-land].in{translate:0 0;rotate:0deg}
+
+/* handwriting is written out, left to right */
+.motion [data-write]{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.1s var(--ease-in-out);transition-delay:var(--d,0ms)}
+.motion [data-write].in{clip-path:inset(-30% -10% -30% -5%)}
+
+/* "Free to start" gets struck, the circles get drawn */
+.motion .cut::after{scale:0 1;transform-origin:left;transition:scale .45s var(--ease-out);transition-delay:var(--d,0ms)}
+.motion .cut.in::after{scale:1 1}
+.motion .circ::after{clip-path:inset(-10px 100% -10px -10px);transition:clip-path .8s var(--ease-in-out);transition-delay:var(--d,0ms)}
+.motion .circ.in::after{clip-path:inset(-10px -10px -10px -10px)}
+
+/* title card tilts toward the pointer */
+.tldr{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out);position:relative}
+.tldr.tilting{transition:transform .12s ease-out,box-shadow .3s ease;box-shadow:0 18px 40px rgba(90,22,38,.14)}
+.tldr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 60%);mix-blend-mode:soft-light}
+.tldr.tilting::after{opacity:1}
+
+/* small answers to touch */
+.kbtn{transition:transform .16s var(--ease-out),background-color .2s ease}
+.kbtn:active{transform:scale(.95)}
+.li{transition:translate .2s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+.li:hover{translate:-4px 0}
+.proof:hover{scale:1.04;box-shadow:0 14px 28px rgba(90,22,38,.16)}
+.motion .proof.in:hover{rotate:-1.5deg}
+}
+.proof{transition:scale .2s var(--ease-out),box-shadow .2s ease}
+.motion .proof[data-land]{transition-property:opacity,translate,rotate,box-shadow,scale;transition-duration:.45s,.6s,.6s,.2s,.2s;transition-delay:var(--d,0ms),var(--d,0ms),var(--d,0ms),0ms,0ms}
+
+/* the like button pops and throws a few hearts */
+@keyframes pop{40%{scale:1.18}}
+@keyframes heart{from{opacity:1;translate:0 0;scale:.6}to{opacity:0;translate:var(--x) var(--y);scale:1.1}}
+.like{position:relative}
+.like.popped{animation:pop .35s var(--ease-out)}
+.heart{position:absolute;left:calc(50% - 6px);top:10px;pointer-events:none;color:var(--ink);font-size:18px;line-height:1;animation:heart .8s var(--ease-out) forwards}
+@media (prefers-reduced-motion:reduce){.tldr{transform:none}.tldr::after{display:none}.like.popped{animation:none}.li:hover{translate:none}}
 </style>
