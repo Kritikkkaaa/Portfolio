@@ -9,11 +9,13 @@ import Analytics from '../components/Analytics.astro';
 const ORDER = [
   // [slug, doodle, alt, description]. Descriptions are drafts from each case's own TL;DR, for Kritika to edit.
   ['plane-one-campaign', '/work-river/campaigns.jpg', 'Two hands meeting in a high-five', 'Plane asked free Community users to pay once for Plane One. I ran the launch solo, on Twitter.', 'Case study'],
+  // not built from src/data/cases, so it brings its own title; 'white' is the card's paper
+  ['positioning-exercise', '/work-river/positioning-phone.png', 'A pink telephone receiver hanging by its cord, asking hello?', 'Read how I found the problem that made me revisit my ICP.', 'Case study', 'Is quiet support a red flag?', 'white'],
   ['plane-one-storytelling', '/work-river/storytelling.jpg', 'Three people in conversation', 'Interest in Plane One was slow because a one-time fee felt too good to trust. Here is how stories tried to fix that.', 'Case study'],
   ['feature-adoption-through-copy', '/work-river/copywriting.jpg', 'A man in headphones, typing', 'The Daily Round-up was 20 cards long and owners have two minutes. My pitch: a 60-second read.', 'Project'],
   ['grow-planes-twitter', '/work-river/growing-x.jpg', 'A sprout growing from a spiral, with roots', 'Building Plane’s Twitter from zero: product updates, release notes and talking back to the community.', 'Case study']
 ];
-const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug].title, desc, kind, href: '/work/' + slug, img, alt }));
+const ITEMS = ORDER.map(([slug, img, alt, desc, kind, title, paper]) => ({ title: title ?? bySlug[slug].title, desc, kind, href: '/work/' + slug, img, alt, paper }));
 ---
 <!doctype html>
 <html lang="en">
@@ -88,6 +90,8 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
   .ww-pill { position: absolute; left: 14px; top: 14px; z-index: 1; }
   .ww-pic { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 5; }
   .ww-pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block; -webkit-user-drag: none; }
+  .ww-print--white { background: #fff; }
+  .ww-print--white .ww-pic img { transform: translateY(-14px); } /* the cord hangs from the card's top edge */
     .ww-print:focus-visible { outline: 2px solid var(--mauve); outline-offset: 4px; }
   .ww-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 
@@ -122,7 +126,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
 </style>
 
 <script>
-  type Item = { title: string; desc: string; kind: string; href: string | null; img: string; alt: string };
+  type Item = { title: string; desc: string; kind: string; href: string | null; img: string; alt: string; paper?: string };
   const ITEMS: Item[] = JSON.parse(document.getElementById('ww-data')!.textContent || '[]');
   const COVERS = { doodle: (it: Item) => `<span class="pill ww-pill">${it.kind}</span><span class="ww-pic"><img src="${it.img}" alt="${it.alt}" draggable="false"></span>` };
   // Some doodles come with their own paper colour (the beige behind the conversation). Cut that colour out so the lines sit straight on the card.
@@ -132,6 +136,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
         const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
         const x = c.getContext('2d')!; x.drawImage(img, 0, 0);
         const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+        if (p[3] === 0) return; // already cut out
         const bg = [p[0], p[1], p[2]];
         for (let i = 0; i < p.length; i += 4) {
           const dist = Math.max(Math.abs(p[i] - bg[0]), Math.abs(p[i + 1] - bg[1]), Math.abs(p[i + 2] - bg[2]));
@@ -184,6 +189,7 @@ const ITEMS = ORDER.map(([slug, img, alt, desc, kind]) => ({ title: bySlug[slug]
     const it = ITEMS[k % N];
     const el = document.createElement(it.href ? 'a' : 'button');
     el.className = 'ww-print';
+    if (it.paper) el.classList.add('ww-print--' + it.paper);
     if (it.href) (el as HTMLAnchorElement).href = it.href;
     else (el as HTMLButtonElement).type = 'button';
     el.setAttribute('aria-label', `${pad2((k % N) + 1)}. ${it.title}${it.href ? '' : ' (being written)'}`);
