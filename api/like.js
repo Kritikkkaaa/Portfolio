@@ -1,11 +1,13 @@
 // Like counter for work pages. GET /api/like?page=x returns { count, liked }, POST adds this visitor's like.
 // Needs an Upstash Redis database connected to the Vercel project (it sets the two variables below).
 // One like per IP address: only a scrambled (hashed) form of the address is stored, never the address itself.
-// The count shown is a fixed starting number plus the real likes.
+// The count shown is everything stored: the test likes below plus one entry per real visitor.
+// Test entries carry dummy addresses (192.0.2.x is reserved for examples) with the word "test" in them.
 // Preview and production keep separate counts, so test likes never show on the live site.
 import { createHash } from 'node:crypto';
 
-const PAGES = { 'positioning-exercise': 14 }; // page: starting number
+export const PAGES = { 'positioning-exercise': 14 }; // page: how many test likes it starts with
+export const testLikes = (page) => Array.from({ length: PAGES[page] }, (_, i) => `test-192.0.2.${i + 1}`);
 
 export default async function handler(req, res) {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -30,9 +32,10 @@ export default async function handler(req, res) {
 
   try {
     // a set holds each address once, so liking again changes nothing
+    await db('sadd', key, ...testLikes(page)); // stores the test likes once; repeats change nothing
     if (req.method === 'POST') await db('sadd', key, who);
     const [likes, mine] = await Promise.all([db('scard', key), db('sismember', key, who)]);
-    return res.status(200).json({ count: PAGES[page] + likes, liked: mine === 1 });
+    return res.status(200).json({ count: likes, liked: mine === 1 });
   } catch {
     return res.status(502).json({ error: 'database' });
   }

@@ -41,7 +41,7 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
   addEventListener('resize', fit); fit();
 </script>
 <script is:inline>
-  // one like per IP address (checked by /api/like); 14 is the starting number, shown until the real count arrives
+  // one like per IP address (checked by /api/like); 14 (the test likes) shows until the stored count arrives
   (() => {
     const btn = document.getElementById('like'), num = document.getElementById('like-n'), key = 'kt-liked:positioning-exercise';
     const api = '/api/like?page=positioning-exercise';
@@ -55,6 +55,7 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
     btn.addEventListener('click', () => {
       if (liked) return;
       liked = true; mark();
+      num.textContent = Number(num.textContent) + 1; // shows at once, then the server's latest count replaces it
       try { localStorage.setItem(key, '1'); } catch {}
       if (window.posthog) posthog.capture('case study liked', { page: 'positioning-exercise' });
       if (window.gtag) gtag('event', 'case_study_liked', { page: 'positioning-exercise' });
@@ -175,6 +176,11 @@ const font = `@font-face{font-family:'Kritika Hand';src:url(${hand}) format('tru
       });
     }
   })();
+</script>
+<script>
+  // gull, waves and boat (see src/gull/README.md)
+  import { mountGullScene } from '../../gull/gull-scene.js';
+  mountGullScene({ after: '.like-wrap' });
 </script>
 </body>
 </html>
