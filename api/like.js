@@ -6,7 +6,7 @@
 // Preview and production keep separate counts, so test likes never show on the live site.
 import { createHash } from 'node:crypto';
 
-export const PAGES = { 'positioning-exercise': 14, 'plane-one-campaign': 0 }; // page: how many test likes it starts with
+export const PAGES = { 'positioning-exercise': 14, 'plane-one-campaign': 11 }; // page: how many test likes it starts with
 export const testLikes = (page) => Array.from({ length: PAGES[page] }, (_, i) => `test-192.0.2.${i + 1}`);
 
 export default async function handler(req, res) {
