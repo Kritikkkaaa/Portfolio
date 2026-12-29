@@ -6,7 +6,7 @@
 // Preview and production keep separate counts, so test likes never show on the live site.
 import { createHash } from 'node:crypto';
 
-export const PAGES = { 'positioning-exercise': 14 }; // page: how many test likes it starts with
+export const PAGES = { 'positioning-exercise': 14, 'plane-one-campaign': 0 }; // page: how many test likes it starts with
 export const testLikes = (page) => Array.from({ length: PAGES[page] }, (_, i) => `test-192.0.2.${i + 1}`);
 
 export default async function handler(req, res) {
@@ -32,7 +32,7 @@ export default async function handler(req, res) {
 
   try {
     // a set holds each address once, so liking again changes nothing
-    await db('sadd', key, ...testLikes(page)); // stores the test likes once; repeats change nothing
+    if (PAGES[page]) await db('sadd', key, ...testLikes(page)); // stores the test likes once; repeats change nothing
     if (req.method === 'POST') await db('sadd', key, who);
     const [likes, mine] = await Promise.all([db('scard', key), db('sismember', key, who)]);
     return res.status(200).json({ count: likes, liked: mine === 1 });
