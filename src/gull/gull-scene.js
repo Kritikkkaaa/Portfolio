@@ -1,15 +1,14 @@
-// Gull scene: a seagull that flies with the reader, and a striped boat on two-colour waves at the end.
+// Gull scene: a seagull that flies while the reader scrolls and rests on the nearest box when they pause, and a striped boat on two-colour waves at the end.
 // Self-contained: no libraries, no images (the gull and boat are drawn here, originals).
 // Connect it to any work page with mountGullScene({...}). See README.md in this folder.
 
 const INK = '#1d1a22';
 
 export const defaults = {
-  startPerch: '.tldr',   // the gull flies in from the top and sits on this
-  endPerch: '#like',     // ...and finishes here; clicking it sends the gull away
-  sections: '.chap',     // it swoops across the page in the gaps between these
+  perches: '.tldr, .stats, .proof, [data-perch]', // boxes it can rest on; it flies in to the first on load
+  endPerch: '#like',     // the like button wins whenever it is on screen
+  pauseMs: 1200,         // no scrolling for this long counts as reading: the gull lands
   wavesFrom: 0.7,        // waves start moving once this much of the page is read
-  idleMs: 2000,          // reader stops for this long: the gull leaves by the top corner
   size: 0.85             // gull size (phones get 0.75 of this)
 };
 
@@ -46,8 +45,8 @@ const f = (n) => n.toFixed(1);
 export function mountGullScene(options = {}) {
   const o = { ...defaults, ...options };
   const q = (s) => (typeof s === 'string' ? document.querySelector(s) : s);
-  const start = q(o.startPerch), end = q(o.endPerch);
-  const sections = [...document.querySelectorAll(o.sections)];
+  const end = q(o.endPerch);
+  const boxes = [...document.querySelectorAll(o.perches)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -68,98 +67,126 @@ export function mountGullScene(options = {}) {
 
   const size = () => (innerWidth < 768 ? o.size * 0.75 : o.size);
   const g = { x: innerWidth * 0.2, y: -90, vx: 0, vy: 0, face: 1, tilt: 0, phase: 0, open: 1, brake: 0, look: 0 };
-  let state = 'none', flight = null, lastScroll = performance.now(), mouse = null, hopAt = 0, last = performance.now(), raf = 0, chase = 0;
+  let state = 'roam', seat = null, flight = null, mouse = null, armed = true, last = performance.now(), raf = 0;
+  let lastScroll = -1e9, liftedAt = 0, likeSince = 0, circleFrom = 0, until = 0, along = 0.8, facing = -1;
 
-  // where it can sit (screen positions, read every frame so it rides along with the page)
-  const perches = {
-    card: () => { const r = start.getBoundingClientRect(); return { x: r.right - Math.min(110, r.width * 0.18), y: r.top + 1 }; },
-    like: () => { const r = end.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 1 }; }
+  // where it sits on a box: a random point along the top, read every frame so it rides along with the page
+  const spot = (box) => {
+    const r = box.getBoundingClientRect();
+    return { x: box === end ? r.left + r.width / 2 : r.left + r.width * along, y: r.top + 1 };
+  };
+  const onScreen = (box) => {
+    const r = box.getBoundingClientRect();
+    return r.width > 0 && r.top >= 70 && r.top <= innerHeight * (box === end ? 0.9 : 0.92);
+  };
+  const nearest = () => {
+    const far = (b) => { const r = b.getBoundingClientRect(); return Math.hypot(clamp(g.x, r.left, r.right) - g.x, r.top - g.y); };
+    return boxes.filter(onScreen).sort((a, b) => far(a) - far(b))[0] || null;
   };
   const corner = () => ({ x: innerWidth + 110, y: -80 });
   const below = () => ({ x: innerWidth * 0.66, y: innerHeight + 130 });
-
-  // while reading: rides the right margin, and crosses the page in the gap between two sections
-  function route() {
-    const wide = innerWidth >= 768;
-    const right = wide ? Math.min(innerWidth - 60, innerWidth / 2 + 640) : innerWidth - 34;
-    let x = right + Math.sin(scrollY / 170) * (wide ? 26 : 8);
-    let y = innerHeight * 0.4 + Math.sin(scrollY / 250) * innerHeight * 0.12;
-    for (const s of sections.slice(1)) {
-      const edge = s.getBoundingClientRect().top;
-      const near = smooth(clamp(1 - Math.abs(edge - innerHeight * 0.5) / (innerHeight * 0.34), 0, 1));
-      if (near > 0) { x = lerp(x, innerWidth * (wide ? 0.2 : 0.3), near); y = lerp(y, edge + 20, near); }
-    }
-    return { x, y };
-  }
+  const above = (box, t) => {
+    const p = spot(box), y = Math.max(96, p.y - 115);
+    const aside = y > p.y - 70 ? 110 : 0; // no room overhead (box near the top of the screen): circle off to the side
+    return { x: p.x + aside + Math.cos(t * 3.2) * 34, y: y + Math.sin(t * 3.2) * 14 };
+  };
+  // while scrolling it wanders across the screen
+  const wander = (now) => ({
+    x: innerWidth * (0.5 + 0.38 * Math.sin(scrollY / 380 + now / 2600)),
+    y: innerHeight * (0.42 + 0.22 * Math.sin(scrollY / 230 + now / 1900))
+  });
+  // paused with no box in view: it waits in the right margin
+  const margin = (now) => ({
+    x: (innerWidth >= 768 ? Math.min(innerWidth - 70, innerWidth / 2 + 640) : innerWidth - 40) + Math.sin(now / 900) * 14,
+    y: innerHeight * 0.4 + Math.sin(now / 600) * 10
+  });
 
   // a swoop: leaves with a few flaps, dives past the line, brakes with wings up, then settles
-  function fly(dest, ms, then, { dive = 110, land = false } = {}) {
+  function fly(dest, ms, then, { dive = 110, land = false, box = null, liked = false, startled = false } = {}) {
     const from = { x: g.x, y: g.y };
-    flight = { from, dest, t0: performance.now(), ms, then, dive, land };
+    flight = { from, dest, t0: performance.now(), ms, then, dive, land, box, liked, startled };
     state = 'flying';
   }
 
-  const want = () => {
-    if (end && end.getBoundingClientRect().top < innerHeight * 0.86) return 'like';
-    if (start && scrollY < 60) return 'card';
-    return 'follow';
-  };
-
-  function goTo(where) {
-    if (where === 'follow') { chase = performance.now(); state = 'follow'; flight = null; return; }
-    const d = perches[where]();
-    fly(perches[where], clamp(Math.hypot(d.x - g.x, d.y - g.y) * 2.2, 900, 1900), () => { state = where; }, { land: true });
+  function landOn(box, ms, dive = 110) {
+    if (state === 'gone') Object.assign(g, corner());
+    seat = box;
+    along = 0.12 + Math.random() * 0.76;
+    facing = Math.random() < 0.5 ? -1 : 1;
+    const d = spot(box);
+    fly(() => spot(box), ms || clamp(Math.hypot(d.x - g.x, d.y - g.y) * 1.8, 750, 1600), () => { state = 'sit'; }, { dive, land: true, box });
   }
+
+  function takeOff() {
+    if (state === 'gone') Object.assign(g, corner());
+    else if (state === 'sit') { g.vx = 0; g.vy = -260; } // a little hop off the box
+    seat = null; flight = null; state = 'roam';
+    liftedAt = performance.now();
+  }
+
+  function startle() {
+    if (state !== 'sit' || !armed) return;
+    armed = false;
+    const box = seat;
+    until = performance.now() + 3000;
+    fly(() => above(box, 0), 520, () => { state = 'startled'; circleFrom = performance.now(); }, { dive: -70, startled: true });
+  }
+
+  const nearGull = (x, y, reach) => Math.hypot(x - g.x, y - (g.y - 20)) < reach;
 
   function step(now) {
     raf = requestAnimationFrame(step);
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const px = g.x, py = g.y;
-    const target = want();
-    const idle = now - lastScroll > o.idleMs;
     let flap = 0, open = 1, brake = 0;
 
-    // decide
-    if (state === 'follow' && target !== 'follow') goTo(target);
-    else if (state === 'follow' && idle) { state = 'leaving'; fly(corner, 1500, () => { state = 'away'; }, { dive: 60 }); }
-    else if ((state === 'card' || state === 'like') && target !== state) goTo(target);
-    else if ((state === 'away' || (state === 'gone' && target !== 'like')) && !idle) { if (state === 'gone') { g.x = corner().x; g.y = corner().y; } goTo(target); }
-    else if (state === 'leaving' && !idle) goTo(target);
+    // decide: the like button wins when it shows; otherwise fly while scrolling, land when the reader pauses
+    const scrolling = now - lastScroll < o.pauseMs;
+    const likeUp = !!end && onScreen(end);
+    if (!likeUp) likeSince = 0; else if (!likeSince) likeSince = now;
+    if (likeUp) {
+      if (now - likeSince > 150 && state !== 'gone' && seat !== end && !(flight && flight.liked)) landOn(end);
+    } else if (scrolling) {
+      if (state !== 'roam' && !(flight && flight.liked)) takeOff();
+    } else if (state === 'roam') {
+      const box = nearest();
+      if (box) landOn(box);
+    }
+    if ((state === 'sit' || state === 'startled') && !onScreen(seat)) takeOff();
 
     if (state === 'flying') {
       const t = clamp((now - flight.t0) / flight.ms, 0, 1);
       const k = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2.4) / 2;
       const to = flight.dest();
       const side = Math.sign(to.x - flight.from.x) || 1;
-      g.x = bez(flight.from.x, lerp(flight.from.x, to.x, 0.25), to.x - side * 130, to.x, k);
+      g.x = bez(flight.from.x, lerp(flight.from.x, to.x, 0.25), to.x - side * (flight.startled ? 20 : 130), to.x, k);
       g.y = bez(flight.from.y, Math.max(flight.from.y, to.y) + flight.dive * (to.y > flight.from.y ? 0.2 : -0.4), to.y + (flight.land ? flight.dive * 0.45 : 0), to.y, k);
       brake = flight.land ? clamp((t - 0.72) / 0.28, 0, 1) : 0;
-      flap = t < 0.28 ? 1 : brake > 0 ? 1 : 0.12;
+      flap = flight.startled || t < 0.28 || brake > 0 ? 1 : 0.12;
       if (t >= 1) { const then = flight.then; flight = null; then(); }
-    } else if (state === 'follow') {
-      const to = route();
-      const catching = clamp((now - chase) / 900, 0.25, 1);
-      const stiff = 14 * catching, damp = 2 * Math.sqrt(stiff) * 0.82;
+    } else if (state === 'roam') {
+      const to = scrolling ? wander(now) : margin(now);
+      const stiff = 9, damp = 2 * Math.sqrt(stiff) * 0.85;
       g.vx += ((to.x - g.x) * stiff - g.vx * damp) * dt;
       g.vy += ((to.y - g.y) * stiff - g.vy * damp) * dt;
       g.x += g.vx * dt; g.y += g.vy * dt;
-      flap = g.vy < -40 ? 1 : Math.abs(g.vx) + Math.abs(g.vy) > 320 ? 0.6 : 0.15;
-    } else if (state === 'card' || state === 'like') {
-      const p = perches[state]();
+      flap = now - liftedAt < 600 || g.vy < -40 ? 1 : Math.abs(g.vx) + Math.abs(g.vy) > 320 ? 0.6 : 0.3;
+    } else if (state === 'startled') {
+      if (now > until) landOn(seat);
+      else { Object.assign(g, above(seat, (now - circleFrom) / 1000)); flap = 1; }
+    } else if (state === 'sit') {
+      const p = spot(seat);
       g.x = p.x; g.y = p.y; open = 0;
       // small signs of life
       const c = now % 7000;
       g.look = c > 2600 && c < 3900 ? -16 : c > 5200 && c < 5900 ? 12 : 0;
-      if (mouse) {
-        const near = Math.hypot(mouse.x - g.x, mouse.y - (g.y - 24));
-        if (near < 34 && now - hopAt > 1400) hopAt = now;
-      }
-      const hop = now - hopAt;
-      if (hop < 520) { g.y -= Math.sin((hop / 520) * Math.PI) * 18; open = 1; flap = 1; }
-      else if (now % 9000 < 420) { open = 1; flap = 0.5; } // a ruffle
-    } else { open = 1; }
+      if (now % 9000 < 420) { open = 1; flap = 0.5; } // a ruffle
+      // the mouse has to leave and come back before it can startle the gull again
+      if (!mouse || !nearGull(mouse.x, mouse.y, 48)) armed = true;
+      else if (nearGull(mouse.x, mouse.y, 30)) startle();
+    }
 
-    if (state === 'flying' || state === 'follow') { g.vx = (g.x - px) / Math.max(dt, 0.001); g.vy = (g.y - py) / Math.max(dt, 0.001); }
+    if (state === 'flying' || state === 'startled') { g.vx = (g.x - px) / Math.max(dt, 0.001); g.vy = (g.y - py) / Math.max(dt, 0.001); }
 
     draw(now, dt, flap, open, brake);
     sea.tick(now);
@@ -169,7 +196,7 @@ export function mountGullScene(options = {}) {
     const flying = open > 0.5;
     g.phase += dt * (flap > 0.8 ? 17 : flap > 0.4 ? 11 : 5);
     if (flying && Math.abs(g.vx) > 30) g.face = Math.sign(g.vx);
-    if (!flying) g.face = state === 'card' ? -1 : 1;
+    if (!flying) g.face = facing;
     const nose = flying ? clamp((g.vy * 0.06), -26, 30) : 0;
     g.tilt += ((brake > 0 ? -28 * brake : nose) - g.tilt) * Math.min(1, dt * 8);
 
@@ -194,7 +221,7 @@ export function mountGullScene(options = {}) {
     }
     el.spread.style.display = el.far.style.display = flying ? '' : 'none';
     el.folded.style.display = flying ? 'none' : '';
-    el.legs.style.display = !flying || brake > 0.15 || state === 'card' || state === 'like' ? '' : 'none';
+    el.legs.style.display = !flying || brake > 0.15 || state === 'sit' ? '' : 'none';
     el.legs.setAttribute('transform', brake > 0 ? `rotate(${f(-24 * brake)} 0 -12)` : '');
 
     let look = 0;
@@ -209,36 +236,38 @@ export function mountGullScene(options = {}) {
 
   const onScroll = () => { lastScroll = performance.now(); if (still) place(); };
   const onMouse = (e) => { mouse = { x: e.clientX, y: e.clientY }; };
+  const onTap = (e) => { if (e.pointerType === 'touch' && nearGull(e.clientX, e.clientY, 36)) { armed = true; startle(); } };
   // a new like sends it away; clicking again (already liked) calls it back, and it stays sitting
-  let leaving = false;
   const onLike = () => {
     if (still) return;
     if (end.getAttribute('aria-pressed') === 'true') {
-      if (state === 'gone' || state === 'away' || state === 'leaving' || leaving) { leaving = false; goTo('like'); }
+      if (seat !== end) landOn(end);
       return;
     }
-    leaving = true;
-    fly(below, 1500, () => { leaving = false; state = 'gone'; lastScroll = 0; }, { dive: -150 });
+    seat = null;
+    fly(below, 1500, () => { state = 'gone'; }, { dive: -150, liked: true });
   };
   addEventListener('scroll', onScroll, { passive: true });
   if (fine) addEventListener('pointermove', onMouse, { passive: true });
+  addEventListener('pointerdown', onTap, { passive: true });
   if (end) end.addEventListener('click', onLike, { capture: true }); // before the page marks it liked
 
   // less motion asked for: the gull simply sits where it belongs
   function place() {
-    const where = want();
-    layer.style.display = where === 'follow' ? 'none' : '';
-    if (where === 'follow') return;
-    state = where;
-    Object.assign(g, perches[where]());
+    const box = end && onScreen(end) ? end : seat && onScreen(seat) ? seat : nearest();
+    layer.style.display = box ? '' : 'none';
+    if (!box) return;
+    if (box !== seat) { along = 0.12 + Math.random() * 0.76; facing = Math.random() < 0.5 ? -1 : 1; }
+    seat = box; state = 'sit';
+    Object.assign(g, spot(box));
     draw(1000, 0, 0, 0, 0);
   }
 
   if (still) { place(); sea.draw(0); }
   else {
     // flies in from the top as the page loads
-    if (want() === 'card') fly(perches.card, 2300, () => { state = 'card'; }, { dive: 150, land: true });
-    else goTo(want());
+    const first = nearest();
+    if (first) landOn(first, 2300, 150);
     raf = requestAnimationFrame(step);
   }
 
@@ -305,6 +334,7 @@ export function mountGullScene(options = {}) {
     cancelAnimationFrame(raf);
     removeEventListener('scroll', onScroll);
     removeEventListener('pointermove', onMouse);
+    removeEventListener('pointerdown', onTap);
     if (end) end.removeEventListener('click', onLike, { capture: true });
     layer.remove(); sea.box.remove(); style.remove();
   };
